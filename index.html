@@ -123,6 +123,49 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 @media(prefers-reduced-motion:reduce){.chip i{animation:none}.bar{transition:none}}
 @media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(max-width:600px){.bar .mid{display:none}}
+
+/* stellar: how it works */
+.how{background:var(--deep);color:#e6dcf3}
+.how h2,.road h2,.tvl h2{font:300 clamp(36px,4.4vw,60px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 18px;max-width:900px}
+.how .lede{max-width:700px;font-size:18px;color:#cbbde0;margin:0 0 44px}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #3c2a5a}
+.stage{padding:26px 26px 10px 0;border-right:1px solid #3c2a5a;position:relative}
+.stage+.stage{padding-left:26px}
+.stage:last-child{border-right:0}
+.stage h3{font:italic 400 28px/1.1 Fraunces,serif;margin:0 0 10px;color:#fff}
+.stage p{margin:0 0 12px;font-size:15px;color:#cbbde0}
+.stage .st{font-size:13px;font-weight:600;color:var(--ember)}
+.stage .st.wait{color:#9d8fb8}
+.how .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px;padding-top:28px;border-top:1px solid #3c2a5a}
+.how .nums b{display:block;font:300 clamp(34px,4vw,54px)/1 Fraunces,serif;color:#fff}
+.how .nums span{font-size:14px;color:#cbbde0}
+.how .note{margin-top:28px;font-size:14px;color:#9d8fb8;max-width:760px}
+.how a{color:#fff}
+/* roadmap */
+.road{background:#fff}
+.road .lede{max-width:680px;color:var(--mute);margin:0 0 36px}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step .when{font-weight:600;font-size:14px}
+.step .when.done{color:#c2410c}
+.step h3{font:400 24px/1.15 Fraunces,serif;margin:0}
+.step p{margin:0;color:var(--mute);font-size:15px}
+/* tvl */
+.tvl .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.tvl .big{font:300 clamp(56px,7vw,104px)/1 Fraunces,serif;letter-spacing:-.03em;margin:8px 0 6px}
+.tvl .sub{color:var(--mute);font-size:15px;margin:0 0 24px}
+.bars{display:grid;gap:12px;margin-bottom:28px}
+.brow{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.brow i{display:block;height:14px;background:var(--ink)}
+.brow b{text-align:right;font-weight:600}
+.chart{margin:0}.chart svg{width:100%;height:190px;display:block}.chart figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.code{background:var(--ink);color:#efe7fa;padding:22px 22px 16px;position:relative}
+.code pre{margin:0;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace}
+.code .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-size:14px;color:#cbbde0}
+.code button{font:600 14px Geist,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.tvl .links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:15px}
+@media(max-width:900px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.stage:nth-child(2){border-right:0}.stage:nth-child(3){padding-left:0}.tvl .wrap{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:100px minmax(0,1fr)}.step p{grid-column:2}}
+@media(max-width:600px){.pipe{grid-template-columns:minmax(0,1fr)}.stage{border-right:0!important;padding-left:0!important;border-bottom:1px solid #3c2a5a}.how .nums{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:110px minmax(0,1fr) 56px}}
 @media(max-width:900px){
  .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
  .grp:nth-child(2){border-right:0}.grp:nth-child(3){padding-left:0}
@@ -147,7 +190,7 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 <header class="hero" id="top">
  <nav>
   <a class="brand" href="#top">zChain</a>
-  <div class="links"><a href="#products">Products</a><a href="#receipts">Receipts</a><a href="#this-week">This week</a><a href="https://diamondzshadow.info">Studio</a></div>
+  <div class="links"><a href="#products">Products</a><a href="#stellar">Stellar chain</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.info">Studio</a></div>
   <a class="btn" href="https://dex.diamondz.one">Open the Dex</a>
  </nav>
  <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
@@ -184,6 +227,68 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
    <div class="tabs" role="tablist" id="tabs"></div>
    <div class="ticket" role="tabpanel" id="ticket"></div>
   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band how" id="stellar">
+ <div class="wrap">
+  <h2>How zChain on Stellar will run.</h2>
+  <p class="lede">zChain is an EVM chain that settles on Stellar. Transactions run like they do on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final. Today our products run on Arbitrum, Base and Robinhood Chain; this is the chain we're building for them.</p>
+  <div class="pipe">
+   <div class="stage"><h3>Execute</h3><p>Transactions run in an EVM, so Solidity contracts and existing wallets work unchanged. At launch zChain runs the sequencer that orders them.</p><span class="st wait">In build</span></div>
+   <div class="stage"><h3>Prove</h3><p>Each batch of blocks is run again inside SP1, a zero-knowledge virtual machine, which outputs one small proof that the batch is correct.</p><span class="st wait">In build</span></div>
+   <div class="stage"><h3>Settle</h3><p>A smart contract on Stellar checks the proof and records the chain's new state. A wrong or tampered proof is rejected.</p><span class="st">Live on Stellar testnet</span></div>
+   <div class="stage"><h3>Bridge</h3><p>Assets move in through the settlement contract on Stellar and come back out only against a state that has been proven.</p><span class="st wait">Planned</span></div>
+  </div>
+  <div class="nums">
+   <div><b>0.0011221 XLM</b><span>Fee to check the first real proof on Stellar testnet</span></div>
+   <div><b>7%</b><span>Of one Stellar transaction's CPU budget used by the check</span></div>
+   <div><b>293 KB</b><span>Memory used, of a 40 MiB limit</span></div>
+  </div>
+  <p class="note">The verifier is a Soroban port of SP1's Groth16 verifier, checked against Succinct's own test proof. See the <a href="https://stellar.expert/explorer/testnet/tx/343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b">proof transaction</a> and the <a href="https://stellar.expert/explorer/testnet/contract/CAC3DYUWPDT3ZSJH5VO7TXKRWPAJQ7HGW3JCXCIYK7NTJZK7OE5X5XFV">verifier contract</a> on Stellar Expert.</p>
+ </div>
+</section>
+
+<section class="band road" id="roadmap">
+ <div class="wrap">
+  <h2>Roadmap.</h2>
+  <p class="lede">What's done, what's next, and what comes after. We add dates when a step is close enough to promise one.</p>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band tvl" id="tvl">
+ <div class="wrap">
+  <div>
+   <h2>Tracked by DefiLlama.</h2>
+   <p class="sub">DefiLlama, the independent DeFi data site, reads the money in Doggy Diamondz straight from our contracts. We can't change the numbers.</p>
+   <div class="big" id="tvlTotal">…</div>
+   <p class="sub" id="tvlNote">Total value locked, live from DefiLlama</p>
+   <div class="bars" id="tvlBars"></div>
+   <figure class="chart"><svg id="tvlChart" role="img" aria-label="Total value locked since DefiLlama started tracking"></svg><figcaption id="tvlCap">TVL history from DefiLlama</figcaption></figure>
+   <div class="links"><a href="https://defillama.com/protocol/doggy-diamondz">Doggy Diamondz on DefiLlama</a><a href="https://defillama.com/protocol/doggy-diamondz-vault">Vault</a><a href="https://defillama.com/protocol/doggy-diamondz-lockz">Lockz</a></div>
+  </div>
+  <div>
+   <div class="code">
+    <div class="top"><span>The code DefiLlama runs to count the Vault</span><button type="button" id="copyCode">Copy</button></div>
+<pre id="adapter"><code>// DefiLlama-Adapters / projects/doggy-diamondz-vault/index.js
+async function tvl(api) {
+  const { baskets = [], bonds = [] } = config[api.chain]
+  if (baskets.length) {
+    // every basket lists the tokens it holds
+    const tokens = await api.multiCall({ abi: 'address[]:tokens', calls: baskets })
+    await api.sumTokens({ ownerTokens: baskets.map((b, i) =&gt; [tokens[i], b]) })
+  }
+  if (bonds.length) {
+    // savings bonds hold shares of one ERC-4626 vault
+    const vaults = await api.multiCall({ abi: 'address:VAULT', calls: bonds })
+    await api.sumTokens({ tokensAndOwners: bonds.map((b, i) =&gt; [vaults[i], b]) })
+  }
+  return api.getBalances()
+}</code></pre>
+   </div>
+   <div class="links"><a href="https://github.com/DefiLlama/DefiLlama-Adapters/tree/main/projects/doggy-diamondz-vault">Vault adapter on GitHub</a><a href="https://github.com/DefiLlama/DefiLlama-Adapters/tree/main/projects/doggy-diamondz-lockz">Lockz adapter</a></div>
   </div>
  </div>
 </section>
@@ -255,6 +360,44 @@ tabsEl.innerHTML = RECEIPTS.map((r, i) => `<button role="tab" id="rt${i}" type="
 tabsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => showReceipt(i)));
 tabsEl.addEventListener('keydown', e => { const cur = RECEIPTS.findIndex((_, i) => tabsEl.children[i].getAttribute('aria-selected') === 'true'); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : RECEIPTS.length - 1)) % RECEIPTS.length; showReceipt(n); tabsEl.children[n].focus(); } });
 showReceipt(0);
+
+
+// roadmap
+const STEPS = [
+ ['Done', true, 'Proof verifier on Stellar testnet', 'A Soroban contract checks SP1 zero-knowledge proofs. The first real proof passed on December 19, 2026.'],
+ ['Next', false, 'Settlement contract on testnet', 'Accepts a proof for a batch of blocks and stores the new state root.'],
+ ['Then', false, 'zChain devnet', 'An EVM node producing blocks, and the first block proven end to end and settled on Stellar testnet.'],
+ ['Then', false, 'Public testnet', 'Open to builders, with a bridge for test assets and a block explorer.'],
+ ['Later', false, 'Audits, then mainnet', 'Independent security audits before real money. Over time, more than one sequencer and prover.'],
+];
+document.getElementById('steps').innerHTML = STEPS.map(s => `<div class="step"><span class="when${s[1] ? ' done' : ''}">${esc(s[0])}</span><h3>${esc(s[2])}</h3><p>${esc(s[3])}</p></div>`).join('');
+// live TVL from DefiLlama's public API
+(async () => {
+ const tot = document.getElementById('tvlTotal'), bars = document.getElementById('tvlBars'), note = document.getElementById('tvlNote');
+ try {
+  const d = await (await fetch('https://api.llama.fi/protocol/doggy-diamondz')).json();
+  const c = d.currentChainTvls || {}, rows = Object.entries(c).filter(([k, v]) => !/-|vesting|borrowed|staking|pool2/i.test(k) && v > 0).sort((a, b) => b[1] - a[1]);
+  const sum = rows.reduce((s, r) => s + r[1], 0), max = Math.max(...rows.map(r => r[1]), 1);
+  const usd = v => '$' + v.toLocaleString('en-US', { maximumFractionDigits: v < 1000 ? 2 : 0 });
+  tot.textContent = usd(sum);
+  note.textContent = 'Total value locked, live from DefiLlama, ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const hist = (d.tvl || []).map(x => [x.date * 1000, x.totalLiquidityUSD]).filter(x => x[1] != null);
+  const svg = document.getElementById('tvlChart'), cap = document.getElementById('tvlCap');
+  const plot = () => {
+   const W = svg.clientWidth || 600, H = 190, p = 8; if (hist.length < 2) { cap.textContent = 'History starts when DefiLlama has more than one day.'; return; }
+   const t0 = hist[0][0], t1 = hist[hist.length - 1][0], vmax = Math.max(...hist.map(h => h[1]), 1);
+   const X = t => p + (t - t0) / (t1 - t0 || 1) * (W - 2 * p), Y = v => H - p - v / vmax * (H - 2 * p);
+   const pts = hist.map(h => `${X(h[0]).toFixed(1)},${Y(h[1]).toFixed(1)}`).join(' ');
+   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+   svg.innerHTML = `<polygon points="${X(t0)},${H - p} ${pts} ${X(t1)},${H - p}" fill="#2a1846" opacity=".12"/><polyline points="${pts}" fill="none" stroke="#2a1846" stroke-width="2"/><circle cx="${X(t1)}" cy="${Y(hist[hist.length - 1][1])}" r="4" fill="#ff7a3d"/>`;
+   const f = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+   cap.textContent = `TVL from ${f(t0)} to ${f(t1)}, daily, from DefiLlama. Peak ${usd(vmax)}.`;
+  };
+  const roC = new ResizeObserver(plot); roC.observe(svg);
+  bars.innerHTML = rows.map(r => `<div class="brow"><span>${esc(r[0])}</span><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i><b>${esc(usd(r[1]))}</b></div>`).join('');
+ } catch (e) { tot.textContent = 'See DefiLlama'; note.textContent = 'The live figure did not load here. The embed and the listing links below show it.'; }
+})();
+document.getElementById('copyCode').addEventListener('click', async e => { try { await navigator.clipboard.writeText(document.getElementById('adapter').textContent); e.target.textContent = 'Copied'; } catch (_) { e.target.textContent = 'Select and copy'; } });
 
 // live countdowns (times in UTC seconds)
 const cds = [...document.querySelectorAll('.cd')];
