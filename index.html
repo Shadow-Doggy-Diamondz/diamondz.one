@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zChain · One chain you can check</title>
+<meta name="description" content="zChain runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract is published and verified, so you can read the code before you put money in.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/"><meta property="og:title" content="zChain · One chain you can check">
+<meta property="og:description" content="Baskets, launches, tokenized assets and giving on one chain. Every contract is published and verified.">
+<meta property="og:image" content="https://diamondz.one/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170'%3E%3Cpath d='M48 8h104l44 46-96 108L4 54z' fill='%232a1846'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#ede7f3;--ink:#2a1846;--deep:#160a28;--ember:#ff7a3d;--mute:#5b4b73;--line:#cbbfd9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,112px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* nav */
+nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px max(5vw,16px)}
+nav .brand{font:italic 400 30px/1 Fraunces,Georgia,serif;text-decoration:none;letter-spacing:-.01em}
+nav .links{display:flex;gap:28px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;min-height:max(100svh,720px);overflow:hidden}
+.hl{position:absolute;z-index:1;font:300 clamp(48px,7vw,132px)/.95 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0;white-space:nowrap}
+.hl em{font-style:italic;font-weight:300}
+#gl{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block}
+.define{position:absolute;z-index:3;left:max(5vw,16px);top:112px;max-width:290px;font-size:15px;color:var(--mute)}
+.define b{font:italic 400 19px Fraunces,serif;color:var(--ink)}
+.pitch{position:absolute;z-index:3;left:max(5vw,16px);bottom:44px;max-width:430px}
+.pitch p{margin:0 0 18px;font-size:17px}
+.pitch .row{display:flex;gap:12px;flex-wrap:wrap}
+.cap{position:absolute;z-index:3;right:max(5vw,16px);bottom:48px;max-width:300px;text-align:right;font-size:13px;color:var(--mute)}
+.tag{position:absolute;z-index:4;pointer-events:none;transition:opacity .25s;display:flex;align-items:center;gap:10px}
+.tag i{width:9px;height:9px;background:var(--ember);flex:none}
+.tag span{background:var(--paper);padding:6px 9px;box-shadow:0 0 0 1px var(--line);font-size:13px;line-height:1.35;white-space:nowrap}
+.tag b{font-weight:600;font-size:14px;display:block}
+.tag.l{flex-direction:row-reverse;text-align:right}
+#lines{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
+.fallback{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(52vh,46vw);display:none}
+
+/* products */
+.prod{background:var(--ink);color:var(--paper)}
+.prod h2,.rec h2,.week h2{font:300 clamp(36px,4.4vw,60px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 48px;max-width:820px}
+.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #4a3768}
+.grp{padding:26px 28px 8px 0;border-right:1px solid #4a3768}
+.grp+.grp{padding-left:28px}
+.grp:last-child{border-right:0}
+.grp h3{font:italic 400 22px Fraunces,serif;margin:0 0 22px;color:#c9b8e6}
+.item{margin-bottom:28px}
+.item a{font-weight:600;font-size:19px;text-decoration:none}
+.item a:hover{text-decoration:underline;text-underline-offset:4px}
+.item p{margin:6px 0 0;color:#d6cce6;font-size:15px}
+.item small{display:block;margin-top:8px;color:var(--ember);font-size:13px;font-weight:500}
+.item.next small{color:#a99bc2}
+
+/* receipt */
+.rec .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:64px;align-items:center}
+.rec p{font-size:17px;max-width:520px;color:var(--mute)}
+.chains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.chains div{padding:18px 0;border-bottom:1px solid var(--line)}
+.chains b{display:block;font:300 44px/1 Fraunces,serif;letter-spacing:-.02em}
+.chains span{font-size:14px;color:var(--mute)}
+.ticket{background:#fff;padding:30px 30px 26px;box-shadow:0 30px 60px -28px rgba(42,24,70,.45);clip-path:polygon(0 0,100% 0,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0 96%)}
+.ticket h3{font:400 28px/1.1 Fraunces,serif;margin:4px 0 18px}
+.ticket .k{font-size:13px;color:var(--mute)}
+.ticket dl{margin:0}
+.ticket dl div{padding:11px 0;border-top:1px dashed var(--line)}
+.ticket dt{font-size:13px;color:var(--mute)}
+.ticket dd{margin:2px 0 0;font-weight:500}
+.ticket code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.ticket .end{margin:16px 0 18px;font:italic 400 17px Fraunces,serif}
+
+/* this week */
+.week{background:var(--ember);color:var(--deep)}
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.offer b{display:block;font:300 clamp(64px,8vw,120px)/.9 Fraunces,serif;letter-spacing:-.04em}
+.offer h3{font-size:20px;margin:18px 0 8px}
+.offer p{margin:0 0 20px;max-width:460px}
+.week .btn{background:var(--deep);color:var(--ember)}
+
+/* footer */
+footer{background:var(--deep);color:var(--paper)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:end}
+footer h2{font:300 clamp(30px,3.4vw,46px)/1.1 Fraunces,serif;margin:0 0 18px}
+footer a.more{font-weight:600}
+footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
+
+/* hero offer chip */
+.chip{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:8px 12px 8px 10px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;font-size:14px}
+.chip i{width:9px;height:9px;background:var(--ember);flex:none;animation:blink 1.6s steps(2) infinite}
+.chip b{font-weight:600}
+@keyframes blink{50%{opacity:.25}}
+/* sticky bar */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(5vw,16px);background:rgba(237,231,243,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);transform:translateY(-110%);transition:transform .3s}
+.bar.on{transform:none}
+.bar .brand{font:italic 400 24px/1 Fraunces,serif;text-decoration:none}
+.bar .mid{font-size:14px;color:var(--mute)}
+/* receipt tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{font:500 15px Geist,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;border-radius:2px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.tabs button:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+.ticket a.chk{font-weight:600}
+/* before you put money in */
+.safe{background:#fff}
+.safe h2{font:300 clamp(32px,3.8vw,52px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 40px;max-width:760px}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.qs h3{font:italic 400 24px/1.2 Fraunces,serif;margin:0 0 10px}
+.qs p{margin:0;color:var(--mute)}
+.when{display:inline-block;margin-bottom:10px;font-weight:600;font-size:15px}
+@media(prefers-reduced-motion:reduce){.chip i{animation:none}.bar{transition:none}}
+@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:600px){.bar .mid{display:none}}
+@media(max-width:900px){
+ .groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grp:nth-child(2){border-right:0}.grp:nth-child(3){padding-left:0}
+ .rec .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ footer small{text-align:left}
+}
+@media(max-width:760px){
+ nav .links{display:none}
+ .hero{min-height:820px}
+ .define{top:84px;max-width:none;right:16px}
+ .cap,.tag,#lines{display:none}
+ .pitch{bottom:28px;right:16px;max-width:none}
+ .offers{grid-template-columns:minmax(0,1fr);gap:40px}
+ .groups{grid-template-columns:minmax(0,1fr)}
+ .grp{border-right:0!important;padding-left:0!important;border-bottom:1px solid #4a3768}
+ .chains{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"><a class="brand" href="#top">zChain</a><span class="mid" id="barmid">One chain you can check.</span><a class="btn" href="https://dex.diamondz.one">Open the Dex</a></div>
+<header class="hero" id="top">
+ <nav>
+  <a class="brand" href="#top">zChain</a>
+  <div class="links"><a href="#products">Products</a><a href="#receipts">Receipts</a><a href="#this-week">This week</a><a href="https://diamondzshadow.info">Studio</a></div>
+  <a class="btn" href="https://dex.diamondz.one">Open the Dex</a>
+ </nav>
+ <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
+ <h1 class="hl" id="h1a">One chain</h1>
+ <h1 class="hl" id="h1b" aria-hidden="true"><em>you can check.</em></h1>
+ <canvas id="gl" aria-label="A brilliant-cut diamond, printed as a two-tone dot pattern, turning slowly"></canvas>
+ <svg class="fallback" id="fb" viewBox="0 0 200 170" aria-hidden="true"><path d="M48 8h104l44 46-96 108L4 54z" fill="#2a1846"/><path d="M48 8l22 46h60l22-46M4 54h192M70 54l30 108 30-108" fill="none" stroke="#ede7f3" stroke-width="2"/></svg>
+ <svg id="lines" aria-hidden="true"></svg>
+ <div id="tags"></div>
+ <div class="pitch">
+  <a class="chip" href="https://dex.diamondz.one/pfp"><i></i><span><b>PFP drop 1</b> · 1,000 dogs · <span class="cd" data-at="1798131600" data-open="minting is open">minting opens soon</span></span></a>
+  <p>Baskets, launches, tokenized assets and giving, on one chain. Each contract is published and verified, so you can read the code before you put money in.</p>
+  <div class="row"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><a class="btn line" href="#receipts">See the receipts</a></div>
+ </div>
+ <p class="cap">Labels on the stone: what is source-verified on each chain, checked December 20, 2026, and the first proof settled on Stellar testnet.</p>
+</header>
+
+<main>
+<section class="band prod" id="products">
+ <div class="wrap">
+  <h2>Seven products, sorted by what you came to do.</h2>
+  <div class="groups" id="groups"></div>
+ </div>
+</section>
+
+<section class="band rec" id="receipts">
+ <div class="wrap">
+  <div>
+   <h2>Every product comes with a receipt.</h2>
+   <p>Before you deposit, you can see which chain it runs on, the full contract address, whether its source code is published, and who checks it. Pick a receipt and check it yourself on the explorer.</p>
+   <div class="chains" id="chains"></div>
+  </div>
+  <div>
+   <div class="tabs" role="tablist" id="tabs"></div>
+   <div class="ticket" role="tabpanel" id="ticket"></div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<section class="band safe" id="before">
+ <div class="wrap">
+  <h2>Before you put money in.</h2>
+  <div class="qs">
+   <div><h3>Can I get my money out?</h3><p>Yes. Basket shares sit in your own wallet, and you can sell them for USDC any time, in one step.</p></div>
+   <div><h3>What does it cost?</h3><p>Every fee is shown in the app before you sign. Nothing is taken that you haven't seen first.</p></div>
+   <div><h3>Who checks it?</h3><p>Each contract's source code is published on an explorer, and Chainlink checks the prices baskets rebalance on.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band week" id="this-week">
+ <div class="wrap">
+  <h2>This week on zChain.</h2>
+  <div class="offers">
+   <div class="offer"><b>1,000 dogs</b><span class="when cd" data-at="1798131600" data-open="Minting is open now">Opens soon</span><h3>Doggy Diamondz PFP, drop 1</h3><p>Minting opens Christmas Eve, December 24 at 17:00 UTC. $5, or $2.50 in SDM, our token. Each exact dog can be minted once.</p><a class="btn" href="https://dex.diamondz.one/pfp">Build your dog</a></div>
+   <div class="offer"><b>$100</b><span class="when cd" data-at="1798761600" data-pre="Ends in " data-open="The contest has ended">Ends soon</span><h3>Trading contest, ends New Year's Eve</h3><p>The highest % gain wins a $100 bond, then $50, $30 and $20 baskets. A $5 buy counts the same as a $5,000 one.</p><a class="btn" href="https://dex.diamondz.one/contest">Enter the contest</a></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div><h2>zChain is built by Shadow Diamondz, the studio behind our games and films.</h2><a class="more" href="https://diamondzshadow.info">Visit the studio</a></div>
+  <small>Prices move both ways. Nothing here is financial advice. © 2026 zChain.</small>
+ </div>
+</footer>
+
+<script>
+{
+// ---------- content ----------
+const groups = [
+ { h: 'Trade', items: [
+  ['Doggy Diamondz Dex', 'https://dex.diamondz.one', 'Swap tokens and buy whole baskets of tokens and stocks in one tap.', 'Live on Arbitrum, Base and Robinhood Chain'],
+  ['Doggy Diamondz Vault', 'https://vault.diamondz.one', 'Baskets that rebalance on their own, checked by Chainlink. Cash out in USDC any time.', 'Live on Arbitrum, Base and Robinhood Chain'],
+  ['Launch', 'https://dex.diamondz.one', "New coins start on a bonding curve, and the creator's own buys stay locked until it graduates.", 'Live']]},
+ { h: 'Real assets and giving', items: [
+  ['Solidara', 'https://solidara.live', 'Tokenize real assets, with investor checks and transfer rules built in.', 'Live for issuers'],
+  ['Crypto 4 A Cause', 'https://crypto4ac.com', 'Give in crypto to checked charities, with a public record of every gift.', 'Live on Arbitrum']]},
+ { h: 'Services', items: [
+  ['Social Autopilot', 'https://diamondzshadow.info', "Your project's posts written, designed and published, each one after you approve it.", 'Service']]},
+ { h: 'Next', items: [
+  ['zChain on Stellar', '#receipts', 'An EVM chain that settles on Stellar. The first proof is verified on testnet.', 'In build', true]]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('groups').innerHTML = groups.map(g =>
+ `<div class="grp"><h3>${esc(g.h)}</h3>${g.items.map(i => `<div class="item${i[4] ? ' next' : ''}"><a href="${esc(i[1])}">${esc(i[0])}</a><p>${esc(i[2])}</p><small>${esc(i[3])}</small></div>`).join('')}</div>`).join('');
+const chains = [['Arbitrum', 'Deposit contract, baskets and PFP mint: source verified'], ['Base', 'Deposit contract, baskets, PFP mint and netting: source verified'], ['Robinhood Chain', 'Deposit contract, baskets and PFP mint: source verified'], ['0.0011 XLM', 'Cost of the first proof checked on Stellar testnet']];
+document.getElementById('chains').innerHTML = chains.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
+
+// receipts you can check on an explorer
+const RECEIPTS = [
+ { tab: 'A basket', title: 'Global Growth basket', rows: [['Chain', 'Arbitrum One'], ['Contract', '0xe5A8B910B0fEC5EC65569eca442d20e062233e03', 1], ['Source code', 'Verified on Blockscout'], ['Rebalance check', 'Chainlink'], ['Deposit fee', 'Shown in the app before you sign']], link: ['Check it on Blockscout', 'https://arbitrum.blockscout.com/address/0xe5A8B910B0fEC5EC65569eca442d20e062233e03'] },
+ { tab: 'Deposits', title: 'Deposit contract (zapper)', rows: [['Chain', 'Base'], ['Contract', '0xe7488c137D2c9E565Dba77f11Ba5A570793AA52e', 1], ['Source code', 'Exact match on Sourcify'], ['What it does', 'Turns your USDC into a whole basket in one step']], link: ['Check it on Basescan', 'https://basescan.org/address/0xe7488c137D2c9E565Dba77f11Ba5A570793AA52e'] },
+ { tab: 'Stellar proof', title: 'First proof on Stellar', rows: [['Network', 'Stellar testnet'], ['Verifier contract', 'CAC3DYUWPDT3ZSJH5VO7TXKRWPAJQ7HGW3JCXCIYK7NTJZK7OE5X5XFV', 1], ['Transaction', '343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b', 1], ['Fee', '0.0011221 XLM'], ['Status', 'Proof verified']], link: ['Check it on Stellar Expert', 'https://stellar.expert/explorer/testnet/tx/343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b'] },
+];
+const tabsEl = document.getElementById('tabs'), ticketEl = document.getElementById('ticket');
+const showReceipt = k => {
+ const r = RECEIPTS[k];
+ tabsEl.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === k));
+ ticketEl.innerHTML = `<div class="k">Receipt · zChain</div><h3>${esc(r.title)}</h3><dl>${r.rows.map(x => `<div><dt>${esc(x[0])}</dt><dd>${x[2] ? `<code>${esc(x[1])}</code>` : esc(x[1])}</dd></div>`).join('')}</dl><p class="end">Every product on zChain has one.</p><a class="btn line chk" href="${esc(r.link[1])}">${esc(r.link[0])}</a>`;
+};
+tabsEl.innerHTML = RECEIPTS.map((r, i) => `<button role="tab" id="rt${i}" type="button">${esc(r.tab)}</button>`).join('');
+tabsEl.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => showReceipt(i)));
+tabsEl.addEventListener('keydown', e => { const cur = RECEIPTS.findIndex((_, i) => tabsEl.children[i].getAttribute('aria-selected') === 'true'); if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : RECEIPTS.length - 1)) % RECEIPTS.length; showReceipt(n); tabsEl.children[n].focus(); } });
+showReceipt(0);
+
+// live countdowns (times in UTC seconds)
+const cds = [...document.querySelectorAll('.cd')];
+const tick = () => {
+ const now = Date.now() / 1000;
+ cds.forEach(el => {
+  const left = +el.dataset.at - now;
+  if (left <= 0) { el.textContent = el.dataset.open; return; }
+  const d = Math.floor(left / 86400), h = Math.floor(left % 86400 / 3600), m = Math.floor(left % 3600 / 60);
+  const span = d > 0 ? `${d}d ${h}h` : `${h}h ${m}m`;
+  el.textContent = el.dataset.pre ? el.dataset.pre + span : (el.classList.contains('when') ? 'Opens in ' + span : 'minting opens in ' + span);
+ });
+};
+tick(); const cdTimer = setInterval(tick, 30000);
+
+// sticky buy bar once the stone is behind you
+const bar = document.getElementById('bar');
+const io = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('on', !e.isIntersecting)), { rootMargin: '-120px 0px 0px 0px' });
+io.observe(document.querySelector('.hero'));
+
+// labels pinned to the stone: [title, line, anchor index]
+const TAGS = [['Arbitrum', 'Deposits, baskets and mint verified', 0], ['Base', 'Deposits, baskets, mint and netting verified', 1], ['Robinhood Chain', 'Deposits, baskets and mint verified', 2], ['Stellar', 'First proof verified on testnet', 3]];
+
+// ---------- colours (shared with the shader) ----------
+const C = { paper: [0xed, 0xe7, 0xf3], ink: [0x2a, 0x18, 0x46], deep: [0x16, 0x0a, 0x28], ember: [0xff, 0x7a, 0x3d] };
+const v3 = a => a.map(x => x / 255);
+
+// ---------- geometry: a brilliant cut ----------
+function gem() {
+ const P = [], N = 16, T = 8;
+ const g = i => { const a = (i % N) / N * Math.PI * 2; return [Math.cos(a), 0, Math.sin(a)]; };
+ const t = i => { const a = (i % T) / T * Math.PI * 2; return [0.56 * Math.cos(a), 0.36, 0.56 * Math.sin(a)]; };
+ const pv = i => { const a = ((i % T) + 0.5) / T * Math.PI * 2; return [0.5 * Math.cos(a), -0.42, 0.5 * Math.sin(a)]; };
+ const top = [0, 0.36, 0], cul = [0, -0.86, 0];
+ const tri = (a, b, c) => P.push([a, b, c]);
+ for (let i = 0; i < T; i++) {
+  tri(top, t(i), t(i + 1));
+  tri(t(i), g(2 * i), g(2 * i + 1)); tri(t(i), g(2 * i + 1), t(i + 1)); tri(t(i + 1), g(2 * i + 1), g(2 * i + 2));
+  tri(g(2 * i), g(2 * i + 1), pv(i)); tri(g(2 * i + 1), g(2 * i + 2), pv(i));
+  tri(pv(i), g(2 * i + 2), pv(i + 1)); tri(pv(i), pv(i + 1), cul);
+ }
+ const pos = [], nor = [], fid = [];
+ P.forEach((f, k) => {
+  const [a, b, c] = f, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+  let n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+  const m = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3, (a[2] + b[2] + c[2]) / 3];
+  let l = Math.hypot(...n); n = n.map(x => x / l);
+  if (n[0] * m[0] + n[1] * (m[1] + 0.05) + n[2] * m[2] < 0) { n = n.map(x => -x); f = [a, c, b]; }
+  f.forEach(p => { pos.push(...p); nor.push(...n); fid.push(k); });
+ });
+ // anchors on the girdle and table, with their outward normals
+ const anc = [[g(2), [Math.cos(2 / N * 6.283), 0.15, Math.sin(2 / N * 6.283)]], [g(7), [Math.cos(7 / N * 6.283), 0.15, Math.sin(7 / N * 6.283)]], [g(11), [Math.cos(11 / N * 6.283), 0.15, Math.sin(11 / N * 6.283)]], [[0.12, 0.36, 0.05], [0, 1, 0]]];
+ return { pos: new Float32Array(pos), nor: new Float32Array(nor), fid: new Float32Array(fid), count: pos.length / 3, anc };
+}
+
+// ---------- tiny matrix helpers (column-major) ----------
+const M = {
+ mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; },
+ persp(f, asp, n, fa) { const t = 1 / Math.tan(f / 2), o = new Float32Array(16); o[0] = t / asp; o[5] = t; o[10] = (fa + n) / (n - fa); o[11] = -1; o[14] = 2 * fa * n / (n - fa); return o; },
+ model(yaw, pitch, s, d) { const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  // rotate Y then X, scale, push back
+  return new Float32Array([cy * s, sy * sp * s, -sy * cp * s, 0, 0, cp * s, sp * s, 0, sy * s, -cy * sp * s, cy * cp * s, 0, 0, 0, -d, 1]); },
+ apply(m, p, w = 1) { return [0, 1, 2, 3].map(r => m[r] * p[0] + m[4 + r] * p[1] + m[8 + r] * p[2] + m[12 + r] * w); },
+};
+
+// ---------- WebGL2 ----------
+const cv = document.getElementById('gl');
+const gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true });
+const hero = document.querySelector('.hero'), h1a = document.getElementById('h1a'), h1b = document.getElementById('h1b');
+const tagsEl = document.getElementById('tags'), linesEl = document.getElementById('lines');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+tagsEl.innerHTML = TAGS.map((t, i) => `<div class="tag" id="tag${i}"><i></i><span><b>${esc(t[0])}</b>${esc(t[1])}</span></div>`).join('');
+linesEl.innerHTML = TAGS.map((t, i) => `<line id="ln${i}" stroke="#2a1846" stroke-width="1"/>`).join('');
+
+if (!gl) { document.getElementById('fb').style.display = 'block'; }
+else {
+ const VS_MESH = `#version 300 es
+ in vec3 p; in vec3 n; in float f;
+ uniform mat4 uM, uP; uniform vec2 uOff;
+ out vec3 vN; out vec3 vV; out float vF;
+ void main(){ vec4 e = uM*vec4(p,1.); vN = normalize(mat3(uM)*n); vV = normalize(-e.xyz); vF = f;
+  gl_Position = uP*e; gl_Position.xy += uOff*gl_Position.w; }`;
+ const FS_MESH = `#version 300 es
+ precision highp float; in vec3 vN; in vec3 vV; in float vF; uniform float uT; out vec4 o;
+ float h(float x){ return fract(sin(x*91.7+7.3)*43758.5); }
+ void main(){ vec3 n = normalize(vN); vec3 L = normalize(vec3(-.45,.75,.55)); vec3 R = reflect(-vV,n);
+  float dif = max(dot(n,L),0.);
+  float env = .5+.5*sin(R.y*7.+R.x*3.5+uT*.25); env = smoothstep(.25,.95,env);
+  float facet = h(vF)*.32;
+  float fr = pow(1.-max(dot(n,vV),0.),3.);
+  float tone = .08 + .42*dif + .38*env*(.55+facet) + .25*fr;
+  float spark = pow(max(dot(R,normalize(vec3(.3,.8,.5))),0.),36.) + pow(max(dot(R,normalize(vec3(-.6,.3,.75))),0.),60.);
+  o = vec4(clamp(tone,0.,1.), clamp(spark,0.,1.), 0., 1.); }`;
+ const VS_Q = `#version 300 es
+ const vec2 q[3] = vec2[](vec2(-1,-1), vec2(3,-1), vec2(-1,3)); void main(){ gl_Position = vec4(q[gl_VertexID],0,1); }`;
+ const FS_COMP = `#version 300 es
+ precision highp float; uniform sampler2D uS; uniform float uCell, uT, uK; uniform vec2 uRes;
+ uniform vec3 uPaper, uInk, uDeep, uEmber; uniform vec3 uTrail[14]; out vec4 o;
+ const float B[16] = float[](0.,8.,2.,10.,12.,4.,14.,6.,3.,11.,1.,9.,15.,7.,13.,5.);
+ float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+ void main(){ vec2 c = floor(gl_FragCoord.xy/uCell); ivec2 ic = ivec2(c);
+  float wk = 0.; vec2 px = (c+.5)*uCell;
+  for(int i=0;i<14;i++){ vec2 d = px-uTrail[i].xy; wk += uTrail[i].z*exp(-dot(d,d)/(uK*uK)); }
+  wk = clamp(wk,0.,1.);
+  float n = h(c+floor(uT*30.));
+  ivec2 sc = ic + ivec2(round((vec2(h(c+.3),h(c+.7))-.5)*wk*6.)) + ivec2(0, int(wk*3.));
+  vec4 s = texelFetch(uS, clamp(sc, ivec2(0), textureSize(uS,0)-1), 0);
+  if (s.a < .5) { if (wk > .2 && wk < 1.5 && n > .992) { o = vec4(uEmber,1.); return; } o = vec4(0.); return; }
+  float b = (B[(ic.y%4)*4 + ic.x%4] + .5)/16.;
+  float th = mix(b, n, wk);
+  float tone = pow(s.r*1.05, 1.05);
+  vec3 col = tone > th ? uPaper : uInk;
+  if (tone < th*.42) col = uDeep;
+  if (s.g > fract(b+.5) || (wk > .15 && n > 1.-wk*.18)) col = uEmber;
+  o = vec4(col,1.); }`;
+ const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; };
+ const prog = (a, b) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, a)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, b)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+ try {
+  const pm = prog(VS_MESH, FS_MESH), pc = prog(VS_Q, FS_COMP);
+  const G = gem();
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  [['p', G.pos], ['n', G.nor], ['f', G.fid]].forEach(([nm, d]) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); const l = gl.getAttribLocation(pm, nm); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, nm === 'f' ? 1 : 3, gl.FLOAT, false, 0, 0); });
+  const U = (p, n) => gl.getUniformLocation(p, n);
+  const tex = gl.createTexture(), fb = gl.createFramebuffer(), rb = gl.createRenderbuffer();
+  let W = 0, H = 0, cw = 0, ch = 0, cell = 3, dpr = 1;
+  const layout = () => {
+   dpr = Math.min(devicePixelRatio || 1, 2); const r = hero.getBoundingClientRect();
+   W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); cv.width = W; cv.height = H;
+   cell = Math.max(2, Math.round(3 * dpr)); cw = Math.ceil(W / cell); ch = Math.ceil(H / cell);
+   gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cw, ch, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+   gl.bindRenderbuffer(gl.RENDERBUFFER, rb); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, cw, ch);
+   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rb);
+   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+   linesEl.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+  };
+  const ro = new ResizeObserver(layout); ro.observe(hero); layout();
+
+  // pointer + trail
+  let mx = 0, my = 0, tx = 0, ty = 0, lx = -1e4, ly = -1e4, speed = 0;
+  const trail = Array.from({ length: 14 }, () => [-1e4, -1e4, 0]); let ti = 0;
+  hero.addEventListener('pointermove', e => {
+   const r = hero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+   tx = (x / r.width - .5) * 2; ty = (y / r.height - .5) * 2;
+   const d = Math.hypot(x - lx, y - ly); speed = Math.min(1, d / 40); lx = x; ly = y;
+   if (!reduce) { trail[ti] = [x * dpr, (r.height - y) * dpr, .35 + .65 * speed]; ti = (ti + 1) % trail.length; }
+  });
+  hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+
+  const t0 = performance.now(); let intro = reduce ? 0 : 1;
+  const frame = now => {
+   const t = (now - t0) / 1000, r = hero.getBoundingClientRect(), wide = r.width > 760;
+   mx += (tx - mx) * .05; my += (ty - my) * .05;
+   const yaw = (reduce ? .6 : t * .22) + mx * .9, pitch = .42 + my * .22;
+   const D = Math.min(r.height * (wide ? .74 : .46), r.width * (wide ? .44 : .82)) * dpr;
+   const fov = .55, dist = 4.2, s = (D / 2) / H * 2 * dist * Math.tan(fov / 2) / 1.0;
+   const dEl = document.querySelector('.define'), topA = dEl.offsetTop + dEl.offsetHeight + 14;
+   const cyFrac = wide ? .5 : (topA + h1a.offsetHeight + D / dpr * .5 + 4) / r.height; const off = [0, (.5 - cyFrac) * 2];
+   const Pm = M.persp(fov, W / H, .1, 20), Mm = M.model(yaw, pitch, s, dist);
+   // headline around the stone
+   const gemL = r.width / 2 - D / dpr * .5, gemR = r.width / 2 + D / dpr * .5, midY = r.height * cyFrac;
+   if (wide) {
+    h1a.style.left = ''; h1a.style.right = (r.width - gemL - D / dpr * .05) + 'px'; h1a.style.top = (midY - h1a.offsetHeight * 1.02) + 'px';
+    h1b.style.right = ''; h1b.style.left = (gemR - D / dpr * .07) + 'px'; h1b.style.top = (midY + 4) + 'px';
+   } else {
+    h1a.style.right = ''; h1a.style.left = '16px'; h1a.style.top = topA + 'px';
+    h1b.style.left = ''; h1b.style.right = '16px'; h1b.style.top = (midY + D / dpr * .5) + 'px';
+   }
+   // mesh pass at cell resolution
+   gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, cw, ch); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+   gl.enable(gl.DEPTH_TEST); gl.useProgram(pm); gl.bindVertexArray(vao);
+   gl.uniformMatrix4fv(U(pm, 'uM'), false, Mm); gl.uniformMatrix4fv(U(pm, 'uP'), false, Pm); gl.uniform2fv(U(pm, 'uOff'), off); gl.uniform1f(U(pm, 'uT'), t);
+   gl.drawArrays(gl.TRIANGLES, 0, G.count);
+   // comp pass
+   gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.disable(gl.DEPTH_TEST); gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.useProgram(pc); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U(pc, 'uS'), 0);
+   gl.uniform1f(U(pc, 'uCell'), cell); gl.uniform1f(U(pc, 'uT'), t); gl.uniform1f(U(pc, 'uK'), 46 * dpr); gl.uniform2f(U(pc, 'uRes'), W, H);
+   gl.uniform3fv(U(pc, 'uPaper'), v3([0xff, 0xfd, 0xff])); gl.uniform3fv(U(pc, 'uInk'), v3(C.ink)); gl.uniform3fv(U(pc, 'uDeep'), v3(C.deep)); gl.uniform3fv(U(pc, 'uEmber'), v3(C.ember));
+   // intro: the whole stone starts as fizzing grain and clears
+   intro = reduce ? 0 : Math.max(0, 1 - t / 1.8);
+   const tr = trail.map(p => { p[2] *= .955; return p; });
+   if (intro > 0) tr[13] = [W / 2, H * (1 - cyFrac), intro * 3.2];
+   gl.uniform3fv(U(pc, 'uTrail'), new Float32Array(tr.flat()));
+   gl.uniform1f(U(pc, 'uK'), (intro > 0 ? 46 + intro * 260 : 46) * dpr);
+   gl.drawArrays(gl.TRIANGLES, 0, 3);
+   // labels pinned to the stone
+   if (wide) G.anc.forEach((a, i) => {
+    const e = M.apply(Mm, a[0]), c = M.apply(Pm, e); const x = (c[0] / c[3] + off[0]) * .5 + .5, y = 1 - ((c[1] / c[3] + off[1]) * .5 + .5);
+    const n = M.apply(Mm, a[1], 0), facing = -(n[0] * e[0] + n[1] * e[1] + n[2] * e[2]) / Math.hypot(e[0], e[1], e[2]) / (Math.hypot(n[0], n[1], n[2]) || 1);
+    const ax = x * r.width, ay = y * r.height, left = ax < r.width / 2, lx2 = left ? ax - 60 : ax + 60, ly2 = left ? Math.max(ay + 38, midY + 44) : Math.min(ay - 64, midY - 52);
+    const tg = document.getElementById('tag' + i), ln = document.getElementById('ln' + i);
+    tg.className = 'tag' + (left ? ' l' : ''); tg.style.top = (ly2 - 14) + 'px';
+    if (left) { tg.style.left = ''; tg.style.right = (r.width - lx2 + 5) + 'px'; } else { tg.style.right = ''; tg.style.left = (lx2 - 5) + 'px'; }
+    const op = Math.max(0, Math.min(1, (facing + .05) * 4)); tg.style.opacity = op;
+    ln.setAttribute('x1', ax); ln.setAttribute('y1', ay); ln.setAttribute('x2', lx2); ln.setAttribute('y2', ly2); ln.setAttribute('opacity', op);
+   });
+   requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+ } catch (err) { document.getElementById('fb').style.display = 'block'; cv.style.display = 'none'; console.error(err); }
+}
+}
+</script>
+</body>
+</html>
