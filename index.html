@@ -190,6 +190,20 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 .how a{color:#fff}
 /* roadmap */
 .road{background:#fff}
+.rnd{background:var(--paper,#f6f2ea)}
+.rnd h2{font:300 clamp(36px,4.4vw,60px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 18px;max-width:900px}
+.rnd .lede{max-width:680px;color:var(--mute);margin:0 0 36px}
+.rnd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid rgba(0,0,0,.14)}
+.rnd-grid article{display:flex;flex-direction:column;gap:10px;padding:26px 26px 22px 0;border-right:1px solid rgba(0,0,0,.14)}
+.rnd-grid article+article{padding-left:26px}
+.rnd-grid article:last-child{border-right:0}
+.rnd-grid .k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rnd-grid h3{font:italic 400 30px/1.1 Fraunces,serif;margin:0}
+.rnd-grid p{margin:0;font-size:15px;color:var(--mute);max-width:420px}
+.rnd-grid .st{font-size:13px;font-weight:600;color:#a63a0b}
+.rnd-grid .nb{font-size:13px;color:var(--mute)}
+.rnd-grid a{font-size:14px;font-weight:600;color:inherit}
+@media(max-width:900px){.rnd-grid{grid-template-columns:minmax(0,1fr)}.rnd-grid article{border-right:0;padding-left:0!important;border-bottom:1px solid rgba(0,0,0,.14)}}
 .road .lede{max-width:680px;color:var(--mute);margin:0 0 36px}
 .steps{border-top:1px solid var(--line)}
 .step{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.2fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -237,7 +251,7 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 <header class="hero" id="top">
  <nav>
   <a class="brand" href="#top">zChain</a>
-  <div class="links"><a href="#products">Products</a><a href="#stellar">Stellar chain</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
+  <div class="links"><a href="#products">Products</a><a href="#stellar">zChain L1</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
   <a class="btn" href="https://dex.diamondz.one">Open the Dex</a>
  </nav>
  <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
@@ -312,8 +326,8 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 
 <section class="band how" id="stellar">
  <div class="wrap">
-  <h2>How zChain on Stellar will run.</h2>
-  <p class="lede">zChain is an EVM chain that settles on Stellar. Transactions run like they do on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final. Today our products run on Arbitrum, Base and Robinhood Chain; this is the chain we're building for them.</p>
+  <h2>zChain L1: how it will run.</h2>
+  <p class="lede">zChain L1 is our own EVM chain, and it settles on Stellar. Transactions run like they do on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final. Today our products run on Arbitrum, Base and Robinhood Chain; this is the chain we're building for them.</p>
   <div class="pipe">
    <div class="stage"><h3>Execute</h3><p>Transactions run in an EVM, so Solidity contracts and existing wallets work unchanged. At launch zChain runs the sequencer that orders them.</p><span class="st wait">In build</span></div>
    <div class="stage"><h3>Prove</h3><p>Each batch of blocks is run again inside SP1, a zero-knowledge virtual machine, which outputs one small proof that the batch is correct.</p><span class="st wait">In build</span></div>
@@ -326,6 +340,35 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
    <div><b>293 KB</b><span>Memory used, of a 40 MiB limit</span></div>
   </div>
   <p class="note">The verifier is a Soroban port of SP1's Groth16 verifier, checked against Succinct's own test proof. See the <a href="https://stellar.expert/explorer/testnet/tx/343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b">proof transaction</a> and the <a href="https://stellar.expert/explorer/testnet/contract/CAC3DYUWPDT3ZSJH5VO7TXKRWPAJQ7HGW3JCXCIYK7NTJZK7OE5X5XFV">verifier contract</a> on Stellar Expert.</p>
+ </div>
+</section>
+
+<section class="band rnd" id="rnd">
+ <div class="wrap">
+  <h2>R&amp;D: what we're building.</h2>
+  <p class="lede">The work that isn't a product yet. Each one says how far it has really got.</p>
+  <div class="rnd-grid">
+   <article>
+    <span class="k">Chain</span>
+    <h3>zChain L1</h3>
+    <p>Our own EVM chain: transactions run like on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final.</p>
+    <span class="st">Proof verifier live on Stellar testnet</span>
+    <a href="#stellar">How it will run &rarr;</a>
+   </article>
+   <article>
+    <span class="k">Security</span>
+    <h3>Diamondz Quantum Shield</h3>
+    <p>A guard for smart wallets against future quantum attacks: every transaction needs a normal signature and a post-quantum one (ML-DSA-44), checked on chain by an ERC-7579 module for Safe and Kernel accounts. A physical NFC ring unlocks the post-quantum key.</p>
+    <span class="st">Live on Arbitrum Sepolia and Robinhood Chain testnet</span>
+    <span class="nb">Testnet only. Not audited yet.</span>
+   </article>
+   <article>
+    <span class="k">Institutions</span>
+    <h3>Canton Network validator</h3>
+    <p>A validator on Canton, the privacy-first network banks use for tokenized assets, with a Canton edition of Tokenize: compliant tokens and investor credentials written in Daml.</p>
+    <span class="st">Validator approved by the Canton Foundation</span>
+   </article>
+  </div>
  </div>
 </section>
 
