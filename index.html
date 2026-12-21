@@ -89,6 +89,38 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .offer h3{font-size:20px;margin:18px 0 8px}
 .offer p{margin:0 0 20px;max-width:460px}
 .week .btn{background:var(--deep);color:var(--ember)}
+/* launch from a post: build the X post, see how the bot reads it */
+.lx{background:var(--paper)}
+.lx .grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.lx h2{font:300 clamp(36px,4.4vw,60px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 20px}
+.lx h2 em{font-style:italic}
+.lx .lede{font-size:17px;max-width:460px;margin:0 0 28px}
+.lx ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lx li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lx li b{font:italic 400 20px Fraunces,serif;color:var(--ember)}
+.lx code{font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;padding:2px 5px;box-shadow:0 0 0 1px var(--line);overflow-wrap:anywhere}
+.lx .small{margin:18px 0 0;font-size:13px;color:var(--mute)}
+.lxform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin-bottom:22px}
+.lxform label{display:grid;gap:6px;font-size:13px;font-weight:600}
+.lxform input,.lxform select{min-height:46px;padding:0 12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:500 16px Geist,system-ui,sans-serif;border-radius:2px}
+.lxform input:focus,.lxform select:focus{outline:3px solid var(--ember);outline-offset:1px}
+.post{background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(42,24,70,.45);padding:22px 24px}
+.post .who{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin-bottom:12px}
+.post .who i{width:36px;height:36px;border-radius:50%;background:var(--line);display:inline-block}
+.post .text{font:400 clamp(20px,2vw,26px)/1.4 Geist,system-ui,sans-serif;color:var(--deep);word-break:break-word;min-height:72px}
+.post .text span{padding:1px 3px;border-radius:2px;transition:background .3s}
+.post .k-at{color:#1d6fd6}.post .k-verb{background:#efe7ff}.post .k-sym{background:#ffe1d2;color:#b2400f;font-weight:600}.post .k-name{background:#e7f0ff}.post .k-pair{background:#e6f6ea}.post .k-chain{background:#fff2c9}
+.reads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.reads div{padding:12px 12px 0 0}
+.reads small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.reads b{font:italic 400 20px Fraunces,serif;overflow-wrap:anywhere}
+.lxcheck{margin:18px 0 0;padding:12px 14px;font-size:14px;border-left:3px solid #2f8f4e;background:#eef7f0}
+.lxcheck.bad{border-left-color:#c3301c;background:#fdeeea}
+.lxact{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.lxact .btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media(max-width:900px){.lx .grid{grid-template-columns:minmax(0,1fr);gap:36px}.reads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.lxform{grid-template-columns:minmax(0,1fr)}}
+
 /* From ShadowTV: the studio's channel wall, read from its public feed */
 .tv{background:var(--deep);color:var(--paper)}
 .tv h2{font:300 clamp(36px,4.4vw,60px)/1.05 Fraunces,serif;letter-spacing:-.02em;margin:0 0 14px;max-width:820px}
@@ -231,6 +263,38 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
  </div>
 </section>
 
+<section class="band lx" id="launch-x">
+ <div class="wrap grid">
+  <div>
+   <h2>Launch a coin <em>from a post.</em></h2>
+   <p class="lede">Post one line on X and our bot launches your coin on Doggy Diamondz Launch, then replies with its page. No wallet needed to start: we pay the gas.</p>
+   <ol>
+    <li><b>1</b><span>Write the post here, or by hand: <code>@DiamondzShadoM launch $TICKER Name, pair dollars, base</code></span></li>
+    <li><b>2</b><span>Post it from your own X account. It needs to be at least 30 days old with 50 or more followers, and each account gets one launch a day.</span></li>
+    <li><b>3</b><span>The bot replies with your coin. Its creator pay goes to your X account: log in with X on dex.diamondz.one to claim it.</span></li>
+   </ol>
+   <p class="small">Pairs from a post: dollars, ETH or gold on Base; dollars or ETH on Arbitrum and Robinhood Chain. Coins paired with stocks launch on the site, where we check the buyer's region.</p>
+  </div>
+  <div>
+   <div class="lxform">
+    <label>Ticker<input id="lxSym" value="PUP" maxlength="11" autocomplete="off" spellcheck="false" aria-describedby="lxCheck"></label>
+    <label>Name<input id="lxName" value="Pup Gold" maxlength="32" autocomplete="off" aria-describedby="lxCheck"></label>
+    <label>Chain<select id="lxChain"><option value="base">Base</option><option value="arbitrum">Arbitrum</option><option value="robinhood">Robinhood Chain</option></select></label>
+    <label>Pair<select id="lxPair"><option value="dollars">Dollars (USDC)</option><option value="eth">ETH</option><option value="gold">Gold (PAXG)</option></select></label>
+   </div>
+   <div class="post" aria-live="polite">
+    <div class="who"><i aria-hidden="true"></i>Your post</div>
+    <div class="text" id="lxText"></div>
+    <div class="reads" aria-label="How the bot reads it">
+     <div><small>Ticker</small><b id="rSym"></b></div><div><small>Name</small><b id="rName"></b></div><div><small>Pair</small><b id="rPair"></b></div><div><small>Chain</small><b id="rChain"></b></div>
+    </div>
+   </div>
+   <p class="lxcheck" id="lxCheck"></p>
+   <div class="lxact"><a class="btn" id="lxGo" href="#" target="_blank" rel="noopener">Open X with this post</a><a class="btn line" href="https://dex.diamondz.one/launch">Launch on the site instead</a></div>
+  </div>
+ </div>
+</section>
+
 <section class="band rec" id="receipts">
  <div class="wrap">
   <div>
@@ -353,7 +417,7 @@ const groups = [
  { h: 'Trade', items: [
   ['Doggy Diamondz Dex', 'https://dex.diamondz.one', 'Swap tokens and buy whole baskets of tokens and stocks in one tap.', 'Live on Arbitrum, Base and Robinhood Chain'],
   ['Doggy Diamondz Vault', 'https://vault.diamondz.one', 'Baskets that rebalance on their own, checked by Chainlink. Cash out in USDC any time.', 'Live on Arbitrum, Base and Robinhood Chain'],
-  ['Launch', 'https://dex.diamondz.one', "New coins start on a bonding curve, and the creator's own buys stay locked until it graduates.", 'Live']]},
+  ['Launch', 'https://dex.diamondz.one', "New coins start on a bonding curve, and the creator's own buys stay locked until it graduates. Launch on the site, or from a post on X.", 'Live']]},
  { h: 'Real assets and giving', items: [
   ['Solidara', 'https://solidara.live', 'Tokenize real assets, with investor checks and transfer rules built in.', 'Live for issuers'],
   ['Crypto 4 A Cause', 'https://crypto4ac.com', 'Give in crypto to checked charities, with a public record of every gift.', 'Live on Arbitrum']]},
@@ -610,6 +674,38 @@ else {
   };
   requestAnimationFrame(frame);
  } catch (err) { document.getElementById('fb').style.display = 'block'; cv.style.display = 'none'; console.error(err); }
+}
+
+// ---------- launch from a post: the same rules the bot checks, before anyone posts ----------
+{
+ const RESERVED = new Set('SDM ZSDM BRX BRMG BILLI CRABBY CRAB CRABS C4C LOCKZ SGAUNT DOGGY DIAMONDZ USD USDC USDG USDT DAI USDS PYUSD EURC ETH WETH BTC WBTC CBBTC PAXG XAUT GLD SLV SOL ARB OP BASE LINK UNI AAVE MORPHO PEPE DOGE SHIB BNB HYPE TRUMP XRP ADA TON AVAX MATIC POL SUI APT NVDA TSLA COIN META PLTR SPCX AMD GOOGL GOOG MSFT AAPL AMZN SPY QQQ HOOD'.split(' '));
+ const PROTECTED = /(diamond|doggy|shadow|solidara|billionaire|crabby|c4c|lockz|robinhood|coinbase|uniswap|chainlink|tether|circle|official|airdrop|support|admin)/i;
+ const CHAIN = { base: 'Base', arbitrum: 'Arbitrum', robinhood: 'Robinhood Chain' };
+ const PAIR = { dollars: 'Dollars', eth: 'ETH', gold: 'Gold' };
+ const $l = id => document.getElementById(id);
+ const sym = $l('lxSym'), nm = $l('lxName'), ch = $l('lxChain'), pr = $l('lxPair');
+ const run = () => {
+  // a gold pair a post may use exists on Base only
+  const goldOk = ch.value === 'base';
+  pr.querySelector('option[value=gold]').disabled = !goldOk;
+  if (!goldOk && pr.value === 'gold') pr.value = 'dollars';
+  const S = sym.value.trim().replace(/^\$/, '').toUpperCase(), N = nm.value.trim().replace(/\s+/g, ' ');
+  let why = '';
+  if (!/^[A-Z][A-Z0-9]{1,9}$/.test(S)) why = 'Tickers are 2 to 10 letters or numbers and start with a letter.';
+  else if (RESERVED.has(S)) why = 'That ticker passes for one of ours or a major coin, so the bot won’t launch it.';
+  else if (!N) why = 'Give the coin a name.';
+  else if (/[,"“”]/.test(N)) why = 'Leave commas and quote marks out of the name: the bot uses them to split the post.';
+  else if (PROTECTED.test(N)) why = 'That name uses a word people would read as official, so the bot won’t launch it.';
+  const text = `@DiamondzShadoM launch $${S || 'TICKER'} ${N || 'Name'}, pair ${pr.value}, ${ch.value}`;
+  $l('lxText').innerHTML = `<span class="k-at">@DiamondzShadoM</span> <span class="k-verb">launch</span> <span class="k-sym">$${esc(S || 'TICKER')}</span> <span class="k-name">${esc(N || 'Name')}</span>, <span class="k-pair">pair ${esc(pr.value)}</span>, <span class="k-chain">${esc(ch.value)}</span>`;
+  $l('rSym').textContent = S ? '$' + S : '—'; $l('rName').textContent = N || '—'; $l('rPair').textContent = PAIR[pr.value]; $l('rChain').textContent = CHAIN[ch.value];
+  const c = $l('lxCheck'); c.className = 'lxcheck' + (why ? ' bad' : '');
+  c.textContent = why || 'The bot will read this as a launch. Post it from an X account that’s at least 30 days old with 50 or more followers.';
+  const go = $l('lxGo'); go.setAttribute('aria-disabled', why ? 'true' : 'false');
+  go.href = why ? '#' : 'https://x.com/intent/post?text=' + encodeURIComponent(text);
+ };
+ [sym, nm, ch, pr].forEach(el => el.addEventListener('input', run));
+ run();
 }
 
 // ---------- From ShadowTV: the channel wall's public feed; the section stays hidden until there are posts ----------
