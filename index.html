@@ -692,9 +692,10 @@ else {
   const S = sym.value.trim().replace(/^\$/, '').toUpperCase(), N = nm.value.trim().replace(/\s+/g, ' ');
   let why = '';
   if (!/^[A-Z][A-Z0-9]{1,9}$/.test(S)) why = 'Tickers are 2 to 10 letters or numbers and start with a letter.';
-  else if (RESERVED.has(S)) why = 'That ticker passes for one of ours or a major coin, so the bot won’t launch it.';
+  else if (RESERVED.has(S) || PROTECTED.test(S)) why = 'That ticker passes for one of ours, a major coin or an official account, so the bot won’t launch it.';
   else if (!N) why = 'Give the coin a name.';
-  else if (/[,"“”]/.test(N)) why = 'Leave commas and quote marks out of the name: the bot uses them to split the post.';
+  else if (/[^A-Za-z0-9 '&-]/.test(N)) why = 'Use letters, numbers, spaces and \' & - in the name. The bot drops anything else.';
+  else if (/\b(with|pair|paired|on)\b/i.test(N)) why = 'Leave the words “with”, “pair” and “on” out of the name: the bot reads them as the pair and the chain.';
   else if (PROTECTED.test(N)) why = 'That name uses a word people would read as official, so the bot won’t launch it.';
   const text = `@DiamondzShadoM launch $${S || 'TICKER'} ${N || 'Name'}, pair ${pr.value}, ${ch.value}`;
   $l('lxText').innerHTML = `<span class="k-at">@DiamondzShadoM</span> <span class="k-verb">launch</span> <span class="k-sym">$${esc(S || 'TICKER')}</span> <span class="k-name">${esc(N || 'Name')}</span>, <span class="k-pair">pair ${esc(pr.value)}</span>, <span class="k-chain">${esc(ch.value)}</span>`;
