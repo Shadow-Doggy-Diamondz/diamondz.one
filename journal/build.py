@@ -145,7 +145,7 @@ def main():
                f"{SITE}/journal/", f"{SITE}/og.png", "website") + nav(True) + f"""
 <main class="list"><h1>Journal</h1><p class="lede">What we built on zChain, how it works, what it costs and where it stands, written by the people who run it. Every claim points at a contract you can check.</p>
 <div class="entries">{rows}</div>
-<section class="press" id="press"><div><h2>For press</h2><p>Writing about Doggy Diamondz, Solidara or Crypto 4 A Cause? Ask us for figures, screenshots or an interview, and we'll answer with the contract addresses behind every number.</p><p>Message <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM on X</a>.</p></div>
+<section class="press" id="press"><div><h2>For press</h2><p>Writing about Doggy Diamondz, Solidara or Crypto 4 A Cause? Ask us for figures, screenshots or an interview, and we'll answer with the contract addresses behind every number.</p><p>Email <a href="mailto:labz@diamondz.one">labz@diamondz.one</a> or message <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM on X</a>.</p></div>
 <div><h2>Fact sheet</h2><p>zChain runs three products: Doggy Diamondz (baskets, bonds, Launch and Lockz on Arbitrum, Base and Robinhood Chain), Solidara (tokenized real assets with live checks) and Crypto 4 A Cause (giving on Arbitrum). Every contract is published and verified; the list is on the <a href="/#receipts">homepage</a>.</p></div></section>
 </main>{FOOT}</body></html>"""
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(idx)
