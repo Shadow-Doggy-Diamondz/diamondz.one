@@ -21,6 +21,12 @@ The fee is shown before you sign. It pays for checking every charity, the server
 - **Bitcoin, two ways.** The charity chooses: kept as Bitcoin in its own two-key vault, or converted to dollars on arrival. A vault takes Bitcoin from any wallet, exchange or Cash App; a conversion is sent from your own wallet. 2.5% supports the platform either way.
 - **C4C.** Straight to the charity's wallet, no fee.
 
+## Give with Face ID
+
+You don't need crypto to give. Face ID or a fingerprint makes a wallet in one step, with no app and no seed phrase. If it has no USDC yet, card or Apple Pay adds it straight to that wallet. Then the gift is one signature: a USDC permit sent with the gift in a single transaction.
+
+If you'd rather hold your own key, choose a Coinbase Smart Wallet instead. Its one owner is your passkey, checked by the wallet's own contract on Arbitrum, which verifies passkey signatures natively. Nobody else holds a key, not even us.
+
 ## Every charity is checked before it can receive
 
 Nobody is listed without asking to be. A charity's own representative signs up and accepts the listing agreement. Then three checks have to pass:
