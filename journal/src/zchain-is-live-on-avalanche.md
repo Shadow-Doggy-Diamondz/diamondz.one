@@ -28,9 +28,9 @@ Add those to any EVM wallet and you're on zChain.
 
 ## What comes next
 
-1. **Our own validator and a block explorer.** A zChain node we run ourselves, next to the managed one, and a Blockscout explorer so anyone can read every block and every contract.
-2. **SDM as gas.** Avalanche's token bridge can take a token from the C-Chain and make it a chain's gas coin. That's how fees on zChain will be paid in SDM.
-3. **An open testnet for builders,** with our products deployed on it, test assets, quests and a faucet.
-4. **Audits, then mainnet.** Nothing on zChain holds real money until independent auditors have been through it.
+- **Our own validator and a block explorer.** A zChain node we run ourselves, next to the managed one, and a Blockscout explorer so anyone can read every block and every contract.
+- **SDM as gas.** Avalanche's token bridge can take a token from the C-Chain and make it a chain's gas coin. That's how fees on zChain will be paid in SDM.
+- **An open testnet for builders,** with our products deployed on it, test assets, quests and a faucet.
+- **Audits, then mainnet.** Nothing on zChain holds real money until independent auditors have been through it.
 
 This is a testnet. ZCHN has no value, and the chain can be reset while we build.
