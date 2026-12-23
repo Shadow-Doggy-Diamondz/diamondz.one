@@ -1,1 +1,3 @@
 __pycache__/
+build/wallet/
+wallet-src/node_modules/

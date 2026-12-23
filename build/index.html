@@ -61,9 +61,15 @@ pre.code{margin:0;border:1.5px solid var(--ink);background:#fff;padding:16px;fon
 footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.draw{border-right:0;border-bottom:2px solid var(--ink)}.grid2{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tb div:nth-child(3){border-right:0}.tb div:nth-child(-n+3){border-bottom:1.5px solid var(--ink)}}
 @media(prefers-reduced-motion:reduce){svg .flash{transition:none}}
+.wc{min-height:46px;display:inline-flex}
+.wrow{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr)) auto;border-top:1.5px solid var(--ink);font:500 12px "IBM Plex Mono";background:#fff}
+.wrow>div{border-right:1.5px solid var(--ink);padding:8px 10px}.wrow>div:last-child{border-right:0}.wrow b{display:block;font:600 14px "IBM Plex Mono";margin-top:2px;overflow-wrap:anywhere}.wrow>div:first-child b{font-size:12px}
+.wrow b.ok{color:#1f7a45}.wrow b.bad{color:var(--red)}.wrow.wrong{outline:2px solid var(--red);outline-offset:-2px}
+.wrow .act{display:flex;align-items:center}.wrow .act a,.wrow .act button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--ink);color:var(--vel);font:600 13px "IBM Plex Mono";text-decoration:none;cursor:pointer}
+@media(max-width:900px){.wrow{grid-template-columns:repeat(2,minmax(0,1fr))}.wrow>div{border-bottom:1px solid var(--rule)}}
 </style></head><body>
 <div class="sheet">
-<header class="top"><a class="b" href="/">zChain</a><nav><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a></nav></header>
+<header class="top"><a class="b" href="/">zChain</a><nav><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a></nav><span id="wallet-connect" class="wc"></span></header>
 
 <div class="frame" id="s1"><div class="zone" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
  <div class="hero">
@@ -105,6 +111,7 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
   </div>
  </div>
  <div class="tb"><div>PROJECT<b>zChain testnet</b></div><div>DRAWING<b>BLD-878317-01</b></div><div>REVISION<b>2026-12-23</b></div><div>NETWORK<b>Avalanche Fuji</b></div><div>LAST BLOCK<b class="red" id="tb-block">—</b></div><div>SHEET<b>1 of 4</b></div></div>
+ <div id="wallet-row"></div>
 </div>
 
 <div class="frame" id="s2">
@@ -230,15 +237,28 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 $("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("code").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1500)});
 
 /* wallet, faucet, kyc */
-$("addnet").addEventListener("click",async()=>{const m=$("addmsg");if(!window.ethereum){m.textContent="No wallet here. Chain ID 878317, RPC https://rpc.diamondz.one.";return}
- try{await ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0xd66ed",chainName:"zChain Testnet",nativeCurrency:{name:"ZCHN",symbol:"ZCHN",decimals:18},rpcUrls:[RPC],blockExplorerUrls:["https://explorer.diamondz.one"]}]});m.textContent="zChain is in your wallet."}catch(e){m.textContent=e&&e.code===4001?"Cancelled.":"Your wallet said no. Chain ID 878317."}});
-$("fmine").addEventListener("click",async()=>{if(!window.ethereum)return;try{const[a]=await ethereum.request({method:"eth_requestAccounts"});if(a)$("fa").value=a}catch(e){}});
+/* pick a real wallet: EIP-6963 names each installed wallet; window.ethereum can be any extension posing as MetaMask */
+const wallets=[];addEventListener("eip6963:announceProvider",e=>{if(!wallets.some(w=>w.info.uuid===e.detail.info.uuid))wallets.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+const PREF=["io.metamask","app.core.extension","app.core","io.rabby","com.coinbase.wallet","com.okex.wallet"];
+const pickWallet=()=>{for(const r of PREF){const w=wallets.find(x=>x.info.rdns===r);if(w)return w}if(wallets[0])return wallets[0];return window.ethereum?{provider:window.ethereum,info:{name:"your browser wallet"}}:null};
+const ZPARAMS={chainId:"0xd66ed",chainName:"zChain Testnet",nativeCurrency:{name:"ZCHN",symbol:"ZCHN",decimals:18},rpcUrls:[RPC],blockExplorerUrls:["https://explorer.diamondz.one"]};
+$("addnet").addEventListener("click",async()=>{const m=$("addmsg"),w=pickWallet();if(!w){m.textContent="No wallet here. Chain ID 878317, RPC https://rpc.diamondz.one, or use Connect wallet above.";return}
+ m.textContent=`Asking ${w.info.name}…`;
+ try{await w.provider.request({method:"wallet_addEthereumChain",params:[ZPARAMS]});
+  try{await w.provider.request({method:"wallet_switchEthereumChain",params:[{chainId:"0xd66ed"}]})}catch(_){}
+  m.textContent=`zChain is in ${w.info.name}.`}
+ catch(e){m.textContent=e&&e.code===4001?`${w.info.name} cancelled it. If no window opened, another wallet extension may be answering: try Connect wallet above.`:`${w.info.name} said no (${String(e&&e.message||e).slice(0,80)}). Chain ID 878317, RPC https://rpc.diamondz.one.`}});
+$("fmine").addEventListener("click",async()=>{const w=pickWallet();if(!w)return;try{const[a]=await w.provider.request({method:"eth_requestAccounts"});if(a)$("fa").value=a}catch(e){}});
 $("faucet").addEventListener("submit",async e=>{e.preventDefault();const o=$("fout");o.style.color="";if(!LIVE){o.textContent="Preview: the live page sends 5 ZCHN here.";return}o.textContent="Issuing…";$("fgo").disabled=true;
  try{const r=await fetch("/api/faucet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({address:$("fa").value.trim()})});const j=await r.json().catch(()=>({}));
   if(r.ok&&j.tx){o.textContent="Issued 5 ZCHN · ";const l=document.createElement("a");l.href="https://explorer.diamondz.one/tx/"+encodeURIComponent(j.tx);l.rel="noopener";l.textContent="see the receipt";o.append(l)}
   else{o.style.color="var(--red)";o.textContent=j.error||"The faucet didn't answer. Try again in a minute."}}catch(_){o.style.color="var(--red)";o.textContent="The faucet didn't answer. Try again in a minute."}$("fgo").disabled=false});
 $("kyc").addEventListener("submit",async e=>{e.preventDefault();const a=$("ka").value.trim(),o=$("kout");if(!/^0x[0-9a-fA-F]{40}$/.test(a)){o.style.color="var(--red)";o.textContent="That isn't a 0x address.";return}
  try{const y=await read.kyc(a);o.style.color=y?"#1f7a45":"var(--red)";o.textContent=y?"Passed: verified on zChain.":"Not verified (yet)."}catch(_){o.textContent="Couldn't reach zChain."}});
+
+/* connected wallet (from /build/wallet/wallet.js) fills the faucet and KYC forms */
+addEventListener("zchain:wallet",e=>{const a=e.detail&&e.detail.address;if(!a||!/^0x[0-9a-fA-F]{40}$/.test(a))return;for(const id of ["fa","ka"]){const i=$(id);if(i&&!i.value)i.value=a}});
 }
 </script>
+<script type="module" src="/build/wallet/wallet.js?v=476ea97496"></script>
 </body></html>
