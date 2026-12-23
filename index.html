@@ -265,7 +265,7 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 <header class="hero" id="top">
  <nav>
   <a class="brand" href="#top">zChain</a>
-  <div class="links"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#stellar">zChain L1</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
+  <div class="links"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
   <a class="btn" href="https://dex.diamondz.one">Open the Dex</a>
  </nav>
  <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
@@ -280,7 +280,7 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
   <p>Baskets, launches, tokenized assets and giving, on one chain. Each contract is published and verified, so you can read the code before you put money in.</p>
   <div class="row"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><a class="btn line" href="#receipts">See the receipts</a></div>
  </div>
- <p class="cap">Labels on the stone: what is source-verified on each chain, checked December 20, 2026, and the first proof settled on Stellar testnet.</p>
+ <p class="cap">Labels on the stone: what is source-verified on each chain, checked December 20, 2026, and zChain, live on Avalanche testnet since December 23.</p>
 </header>
 
 <main>
@@ -338,22 +338,22 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
  </div>
 </section>
 
-<section class="band how" id="stellar">
+<section class="band how" id="zchain">
  <div class="wrap">
-  <h2>zChain L1: how it will run.</h2>
-  <p class="lede">zChain L1 is our own EVM chain, and it settles on Stellar. Transactions run like they do on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final. Today our products run on Arbitrum, Base and Robinhood Chain; this is the chain we're building for them.</p>
+  <h2>zChain: live on Avalanche testnet.</h2>
+  <p class="lede">zChain is our own EVM chain, launched on December 23, 2026 as an Avalanche L1 on the Fuji testnet. Solidity contracts and existing wallets work unchanged; it has its own gas coin, its own fees and its own validators, and it can message the rest of Avalanche. Today our products run on Arbitrum, Base and Robinhood Chain; this is the chain we're building for them.</p>
   <div class="pipe">
-   <div class="stage"><h3>Execute</h3><p>Transactions run in an EVM, so Solidity contracts and existing wallets work unchanged. At launch zChain runs the sequencer that orders them.</p><span class="st wait">In build</span></div>
-   <div class="stage"><h3>Prove</h3><p>Each batch of blocks is run again inside SP1, a zero-knowledge virtual machine, which outputs one small proof that the batch is correct.</p><span class="st wait">In build</span></div>
-   <div class="stage"><h3>Settle</h3><p>A smart contract on Stellar checks the proof and records the chain's new state. A wrong or tampered proof is rejected.</p><span class="st">Live on Stellar testnet</span></div>
-   <div class="stage"><h3>Bridge</h3><p>Assets move in through the settlement contract on Stellar and come back out only against a state that has been proven.</p><span class="st wait">Planned</span></div>
+   <div class="stage"><h3>Run</h3><p>An EVM chain of our own: blocks, gas in ZCHN, and the same tools developers use on Ethereum. Add it to a wallet with the details below.</p><span class="st">Live on Fuji testnet</span></div>
+   <div class="stage"><h3>Validate</h3><p>Proof of Authority: we approve the validators, through a Validator Manager contract on Avalanche's C-Chain. Next, our own validator next to the managed one.</p><span class="st">Live · own validator next</span></div>
+   <div class="stage"><h3>Connect</h3><p>Avalanche's cross-chain messaging (ICM) is switched on, so zChain can talk to the C-Chain and other Avalanche L1s and bridge tokens between them.</p><span class="st wait">Switched on · relayer next</span></div>
+   <div class="stage"><h3>Pay gas in SDM</h3><p>Avalanche's token bridge can turn a C-Chain token into a chain's gas coin. That's how SDM becomes what you pay fees with on zChain.</p><span class="st wait">Planned</span></div>
   </div>
   <div class="nums">
-   <div><b>0.0011221 XLM</b><span>Fee to check the first real proof on Stellar testnet</span></div>
-   <div><b>7%</b><span>Of one Stellar transaction's CPU budget used by the check</span></div>
-   <div><b>293 KB</b><span>Memory used, of a 40 MiB limit</span></div>
+   <div><b>878317</b><span>zChain's EVM chain ID</span></div>
+   <div><b>48 s</b><span>From the first transaction to a running chain</span></div>
+   <div><b>~1.33 AVAX</b><span>A month per validator, Avalanche's fee for an L1 validator</span></div>
   </div>
-  <p class="note">The verifier is a Soroban port of SP1's Groth16 verifier, checked against Succinct's own test proof. See the <a href="https://stellar.expert/explorer/testnet/tx/343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b">proof transaction</a> and the <a href="https://stellar.expert/explorer/testnet/contract/CAC3DYUWPDT3ZSJH5VO7TXKRWPAJQ7HGW3JCXCIYK7NTJZK7OE5X5XFV">verifier contract</a> on Stellar Expert.</p>
+  <p class="note">RPC: <code>https://managed-nodes.avax.network/ext/bc/Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M/rpc</code> · Validator Manager on Fuji C-Chain: <a href="https://testnet.snowtrace.io/address/0x2bec67eead9cb9f7e048d411644e727e6db082be"><code>0x2bec67eead9cb9f7e048d411644e727e6db082be</code></a>. Case study: <a href="/journal/a-zero-knowledge-proof-on-stellar/">how we checked a zero-knowledge proof on Stellar</a>.</p>
  </div>
 </section>
 
@@ -364,10 +364,10 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
   <div class="rnd-grid">
    <article>
     <span class="k">Chain</span>
-    <h3>zChain L1</h3>
-    <p>Our own EVM chain: transactions run like on Ethereum, a zero-knowledge proof shows they ran correctly, and Stellar checks that proof before anything is final.</p>
-    <span class="st">Proof verifier live on Stellar testnet</span>
-    <a href="#stellar">How it will run &rarr;</a>
+    <h3>zChain</h3>
+    <p>Our own EVM chain, an Avalanche L1 with its own gas coin, fees and validators. Live on the Fuji testnet since December 23, 2026.</p>
+    <span class="st">Live on Avalanche Fuji testnet</span>
+    <a href="#zchain">How it runs &rarr;</a>
    </article>
    <article>
     <span class="k">Security</span>
@@ -456,7 +456,7 @@ async function tvl(api) {
  <div class="wrap">
   <div class="jrhead"><h2 id="jr-h">From the <em>Journal</em></h2><a class="btn line" href="/journal/">All articles</a></div>
   <p class="lede">What we built, how it works, what it costs and where it stands. Every claim points at a contract you can check.</p>
-  <div class="jrposts"><!-- journal:start --><a class="jrpost" href="/journal/dont-dump-it-bond-it/"><time datetime="2026-12-22">December 22, 2026</time><b>Don’t dump it. Bond it.</b><p>How a project can raise dollars without selling into its own chart, and why every Doggy Diamondz bond leaves a deeper pool behind it.</p><span>Read →</span></a><a class="jrpost" href="/journal/a-coin-backed-by-nvidia/"><time datetime="2026-12-22">December 22, 2026</time><b>A new coin, backed by Nvidia.</b><p>On Doggy Diamondz Launch, every new token starts life paired with something real: dollars, ETH, gold, a stock token or a whole basket. 34 backing assets on three chains, and nobody has used one yet.</p><span>Read →</span></a><a class="jrpost" href="/journal/give-to-causes-you-can-check/"><time datetime="2026-12-22">December 22, 2026</time><b>A gift should travel like a sealed letter.</b><p>Crypto 4 A Cause sends 97.5% of every USDC and Bitcoin gift to the charity, holds nothing in between, and lets anyone check the whole path on Arbitrum. The new crypto4ac.com is live, and the first charities are in review.</p><span>Read →</span></a><!-- journal:end --></div>
+  <div class="jrposts"><!-- journal:start --><a class="jrpost" href="/journal/zchain-is-live-on-avalanche/"><time datetime="2026-12-23">December 23, 2026</time><b>zChain is live.</b><p>Our own EVM chain went up on Avalanche’s Fuji testnet on December 23, 2026: chain ID 878317, its own gas coin, its own validators. It took 48 seconds.</p><span>Read →</span></a><a class="jrpost" href="/journal/one-chain-for-everything-we-build/"><time datetime="2026-12-23">December 23, 2026</time><b>One chain for everything we build.</b><p>Baskets, launches, tokenized property, giving and a quantum guard for wallets now run on three different chains. zChain puts them on one, paid for in SDM.</p><span>Read →</span></a><a class="jrpost" href="/journal/a-zero-knowledge-proof-on-stellar/"><time datetime="2026-12-23">December 23, 2026</time><b>A zero-knowledge proof, checked on Stellar.</b><p>Case study. We ported SP1’s proof verifier to Stellar and checked a real proof for 0.0011 XLM, using 7% of one transaction’s CPU budget. Here’s what it showed, and why zChain launched on Avalanche.</p><span>Read →</span></a><!-- journal:end --></div>
   <p class="small">Writing about us? <a href="/journal/#press">For press</a>.</p>
  </div>
 </section>
@@ -492,19 +492,19 @@ const groups = [
   ['ShadowTV', 'https://shadowtv.diamondz.one', 'Live shows from creators. Each channel can launch its own coin, and holders get into Backstage, a private chat during the show.', 'Live, coins on Base, Arbitrum and Robinhood Chain'],
   ['Social Autopilot', 'https://diamondzshadow.net/pricing', "Your project's posts written, designed and published, each one after you approve it.", 'Service']]},
  { h: 'Next', items: [
-  ['zChain on Stellar', '#receipts', 'An EVM chain that settles on Stellar. The first proof is verified on testnet.', 'In build', true]]},
+  ['zChain', '#zchain', 'Our own EVM chain, an Avalanche L1. Live on the Fuji testnet.', 'Testnet live', true]]},
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('groups').innerHTML = groups.map(g =>
  `<div class="grp"><h3>${esc(g.h)}</h3>${g.items.map(i => `<div class="item${i[4] ? ' next' : ''}"><a href="${esc(i[1])}">${esc(i[0])}</a><p>${esc(i[2])}</p><small>${esc(i[3])}</small></div>`).join('')}</div>`).join('');
-const chains = [['Arbitrum', 'Deposit contract, baskets and PFP mint: source verified'], ['Base', 'Deposit contract, baskets, PFP mint and netting: source verified'], ['Robinhood Chain', 'Deposit contract, baskets and PFP mint: source verified'], ['0.0011 XLM', 'Cost of the first proof checked on Stellar testnet']];
+const chains = [['Arbitrum', 'Deposit contract, baskets and PFP mint: source verified'], ['Base', 'Deposit contract, baskets, PFP mint and netting: source verified'], ['Robinhood Chain', 'Deposit contract, baskets and PFP mint: source verified'], ['878317', 'zChain testnet, live on Avalanche Fuji']];
 document.getElementById('chains').innerHTML = chains.map(c => `<div><b>${esc(c[0])}</b><span>${esc(c[1])}</span></div>`).join('');
 
 // receipts you can check on an explorer
 const RECEIPTS = [
  { tab: 'A basket', title: 'Global Growth basket', rows: [['Chain', 'Arbitrum One'], ['Contract', '0xe5A8B910B0fEC5EC65569eca442d20e062233e03', 1], ['Source code', 'Verified on Blockscout'], ['Rebalance check', 'Chainlink'], ['Deposit fee', 'Shown in the app before you sign']], link: ['Check it on Blockscout', 'https://arbitrum.blockscout.com/address/0xe5A8B910B0fEC5EC65569eca442d20e062233e03'] },
  { tab: 'Deposits', title: 'Deposit contract (zapper)', rows: [['Chain', 'Base'], ['Contract', '0xe7488c137D2c9E565Dba77f11Ba5A570793AA52e', 1], ['Source code', 'Exact match on Sourcify'], ['What it does', 'Turns your USDC into a whole basket in one step']], link: ['Check it on Basescan', 'https://basescan.org/address/0xe7488c137D2c9E565Dba77f11Ba5A570793AA52e'] },
- { tab: 'Stellar proof', title: 'First proof on Stellar', rows: [['Network', 'Stellar testnet'], ['Verifier contract', 'CAC3DYUWPDT3ZSJH5VO7TXKRWPAJQ7HGW3JCXCIYK7NTJZK7OE5X5XFV', 1], ['Transaction', '343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b', 1], ['Fee', '0.0011221 XLM'], ['Status', 'Proof verified']], link: ['Check it on Stellar Expert', 'https://stellar.expert/explorer/testnet/tx/343a39b2f0bd0a35c2c84fe1e32f0bfc83f8676375e6cafdd4d8d092e9141c8b'] },
+ { tab: 'zChain testnet', title: 'zChain on Avalanche Fuji', rows: [['Network', 'Avalanche Fuji testnet (L1)'], ['EVM chain ID', '878317'], ['Gas coin', 'ZCHN'], ['Validator Manager', '0x2bec67eead9cb9f7e048d411644e727e6db082be', 1], ['Validation', 'Proof of Authority'], ['Launched', 'December 23, 2026']], link: ['Check it on Snowtrace', 'https://testnet.snowtrace.io/address/0x2bec67eead9cb9f7e048d411644e727e6db082be'] },
 ];
 const tabsEl = document.getElementById('tabs'), ticketEl = document.getElementById('ticket');
 const showReceipt = k => {
@@ -520,11 +520,11 @@ showReceipt(0);
 
 // roadmap
 const STEPS = [
- ['Done', true, 'Proof verifier on Stellar testnet', 'A Soroban contract checks SP1 zero-knowledge proofs. The first real proof passed on December 19, 2026.'],
- ['Next', false, 'Settlement contract on testnet', 'Accepts a proof for a batch of blocks and stores the new state root.'],
- ['Then', false, 'zChain devnet', 'An EVM node producing blocks, and the first block proven end to end and settled on Stellar testnet.'],
- ['Then', false, 'Public testnet', 'Open to builders, with a bridge for test assets and a block explorer.'],
- ['Later', false, 'Audits, then mainnet', 'Independent security audits before real money. Over time, more than one sequencer and prover.'],
+ ['Done', true, 'zChain testnet on Avalanche', 'An EVM chain of our own, launched as an Avalanche L1 on Fuji on December 23, 2026: chain ID 878317, gas coin ZCHN.'],
+ ['Next', false, 'Our own validator and a block explorer', 'A zChain validator we run ourselves, and a Blockscout explorer so anyone can read every block.'],
+ ['Then', false, 'SDM as gas, and a bridge', "Avalanche's token bridge turns SDM into zChain's gas coin, with cross-chain messaging to the C-Chain."],
+ ['Then', false, 'Open testnet for builders', 'Our products deployed on zChain, with test assets, quests and a faucet.'],
+ ['Later', false, 'Audits, then mainnet', 'Independent security audits before real money, and more validators.'],
 ];
 document.getElementById('steps').innerHTML = STEPS.map(s => `<div class="step"><span class="when${s[1] ? ' done' : ''}">${esc(s[0])}</span><h3>${esc(s[2])}</h3><p>${esc(s[3])}</p></div>`).join('');
 // live TVL from DefiLlama's public API
@@ -562,7 +562,7 @@ const io = new IntersectionObserver(es => es.forEach(e => bar.classList.toggle('
 io.observe(document.querySelector('.hero'));
 
 // labels pinned to the stone: [title, line, anchor index]
-const TAGS = [['Arbitrum', 'Deposits, baskets and mint verified', 0], ['Base', 'Deposits, baskets, mint and netting verified', 1], ['Robinhood Chain', 'Deposits, baskets and mint verified', 2], ['Stellar', 'First proof verified on testnet', 3]];
+const TAGS = [['Arbitrum', 'Deposits, baskets and mint verified', 0], ['Base', 'Deposits, baskets, mint and netting verified', 1], ['Robinhood Chain', 'Deposits, baskets and mint verified', 2], ['Avalanche', 'zChain testnet live on Fuji', 3]];
 
 // ---------- colours (shared with the shader) ----------
 const C = { paper: [0xed, 0xe7, 0xf3], ink: [0x2a, 0x18, 0x46], deep: [0x16, 0x0a, 0x28], ember: [0xff, 0x7a, 0x3d] };
