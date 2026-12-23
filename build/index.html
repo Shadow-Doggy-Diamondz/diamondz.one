@@ -1,130 +1,244 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build on zChain · zChain</title><meta name="description" content="Everything a developer needs to build on zChain, our Avalanche L1 testnet: network details, deploy and verify, the contracts already live, what we want built, and how to reach us.">
+<title>Build on zChain · zChain</title>
+<meta name="description" content="Build on zChain, our Avalanche L1 testnet: network details, deploy and verify, USDC, Chainlink prices and a KYC check already live, a free faucet, the testnet plan, and how to reach us.">
 <link rel="canonical" href="https://diamondz.one/build/"><meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/build/"><meta property="og:title" content="Build on zChain">
-<meta property="og:description" content="Network details, deploy and verify, USDC, Chainlink prices and KYC-once already live on zChain testnet."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
-<link rel="icon" href="/brand/zchain-coin-64.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--paper:#ede7f3;--ink:#2a1846;--deep:#160a28;--ember:#ff7a3d;--mute:#5b4b73;--line:#cbbfd9}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif}
-a{color:inherit}a:focus-visible,.btn:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
-nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
-nav .brand{font:italic 400 28px/1 Fraunces,Georgia,serif;text-decoration:none}nav .links{display:flex;gap:26px;flex-wrap:wrap}
-nav .links a{text-decoration:none;font-weight:500;font-size:15px}nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
-.kick{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#b4471a}
-article{max-width:720px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
-article h1{font:300 clamp(44px,6.2vw,84px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:18px 0 24px}
-.dek{font:italic 300 clamp(20px,2.2vw,25px)/1.45 Fraunces,Georgia,serif;color:var(--mute);margin:0 0 28px}
-.by{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:14px 0;border-block:1px solid var(--line);margin-bottom:44px}
-article h2{font:400 clamp(26px,2.8vw,34px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:52px 0 14px}
-article p{margin:0 0 20px}article ul{margin:0 0 24px;padding:0;list-style:none;border-top:1px solid var(--line)}
-article li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
-article li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;background:var(--ember)}
-article p a,article li a{text-decoration-color:var(--ember);text-underline-offset:3px;overflow-wrap:anywhere}
-.cta{margin-top:40px}.more{border-top:1px solid var(--line);margin-top:72px;padding-top:28px}
-.more h3{font:italic 400 22px Fraunces,serif;margin:0 0 12px}.more a{display:block;padding:10px 0;font:400 22px/1.25 Fraunces,serif;text-decoration:none}
-.more a:hover{color:var(--ember)}
-.list{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
-.list h1{font:300 clamp(56px,8vw,128px)/.95 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0 0 18px}
-.list .lede{max-width:560px;color:var(--mute);margin:0 0 56px;font-size:18px}
-.entries{border-top:1.5px solid var(--ink)}
-.entry{display:grid;grid-template-columns:160px minmax(0,1fr) 120px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.entry time,.entry .rt{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:10px}
-.entry .rt{text-align:right}.entry b{display:block;font:300 clamp(30px,3.4vw,46px)/1.05 Fraunces,serif;letter-spacing:-.02em}
-.entry p{margin:10px 0 0;color:var(--mute);max-width:680px}.entry:hover b{color:var(--ember)}
-.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:88px;padding-top:28px;border-top:1px solid var(--line)}
-.press h2{font:400 30px/1.1 Fraunces,serif;margin:0 0 12px}.press p{margin:0 0 12px;color:var(--mute)}
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}.entry .rt{text-align:left;padding-top:0}.press{grid-template-columns:minmax(0,1fr)}}
-.specs{width:100%;border-collapse:collapse;margin:0 0 28px;font-size:15.5px}.specs th,.specs td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.specs th{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);width:34%;padding-top:14px}
-code,pre{font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}code{background:#e2d9ec;padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
-pre{background:var(--deep);color:#efe8f7;padding:18px 20px;overflow-x:auto;margin:0 0 26px;border-radius:2px}pre code{background:none;padding:0;color:inherit}
-.add{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:0 0 36px}.add .btn{border:0;cursor:pointer;font-family:inherit}.add .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-#addmsg{font-size:14px;color:var(--mute)}.toc{font-size:15px;color:var(--mute);margin:0 0 8px}.toc a{margin-right:18px}
+<meta property="og:description" content="Network details, faucet, USDC, Chainlink prices and KYC once, live on zChain testnet."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="icon" href="/brand/zchain-coin-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vel:#F4F4F0;--ink:#1E2229;--pen:#2F6FDB;--red:#D93A22;--rule:#C9CDD3;--mute:#5D6470}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--vel);color:var(--ink);font:16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(rgba(47,111,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,219,.07) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}code,.m{font-family:"IBM Plex Mono",ui-monospace,monospace}code{font-size:13px;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+.sheet{max-width:1240px;margin:0 auto;padding:0 16px}
+.frame{border:2px solid var(--ink);margin:28px 0;background:rgba(244,244,240,.86);position:relative}
+.frame>.zone{position:absolute;top:-1px;left:0;right:0;display:flex;justify-content:space-around;font:500 11px "IBM Plex Mono";color:var(--mute);transform:translateY(-100%);padding-bottom:4px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;gap:16px;flex-wrap:wrap}
+header.top a.b{font:700 26px "IBM Plex Sans Condensed";text-decoration:none;letter-spacing:-.01em}header.top nav{display:flex;gap:20px;flex-wrap:wrap;font:500 13px "IBM Plex Mono"}header.top nav a{text-decoration:none}header.top nav a:hover{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-bottom:2px solid var(--ink)}
+.draw{border-right:2px solid var(--ink);padding:18px;position:relative}
+.draw svg{width:100%;height:auto;display:block}
+.draw .lbl{position:absolute;left:18px;top:14px;font:600 12px "IBM Plex Mono";color:var(--mute)}
+.side{padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px}
+h1{font:700 clamp(40px,5.2vw,68px)/.98 "IBM Plex Sans Condensed";letter-spacing:-.02em;margin:0}
+.side p{margin:0;color:var(--mute)}
+.detail{border:1.5px solid var(--ink);padding:16px 16px 18px;min-height:188px;background:var(--vel)}
+.detail .n{font:600 12px "IBM Plex Mono";color:var(--mute)}.detail h2{font:700 24px/1.1 "IBM Plex Sans Condensed";margin:6px 0 8px}
+.detail .live{font:600 30px/1.1 "IBM Plex Mono";color:var(--red);margin:4px 0 6px}.detail p{font-size:15px}
+.hint{font:500 12px "IBM Plex Mono";color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2px solid var(--ink);background:var(--ink);color:var(--vel);font:600 14px "IBM Plex Mono";cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+svg .ln{stroke:var(--ink);stroke-width:1.6;fill:none}svg .th{stroke:var(--ink);stroke-width:.8;fill:none;opacity:.6}svg .dim{stroke:var(--pen);stroke-width:1;fill:none}
+svg .dt{font:500 12px "IBM Plex Mono";fill:var(--pen)}svg .cap{font:600 12px "IBM Plex Mono";fill:var(--mute)}
+svg .bal circle{fill:var(--vel);stroke:var(--ink);stroke-width:1.6}svg .bal text{font:600 14px "IBM Plex Mono";fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+svg .bal{cursor:pointer}svg .bal:hover circle,svg .bal.on circle{fill:var(--red);stroke:var(--red)}svg .bal:hover text,svg .bal.on text{fill:#fff}svg .bal:focus{outline:none}svg .bal:focus-visible circle{stroke:var(--pen);stroke-width:3}
+svg .lead{stroke:var(--ink);stroke-width:1;fill:none}svg .flash{fill:var(--red);opacity:0;transition:opacity 1.6s}svg .flash.on{opacity:.35;transition:none}
+.tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font:500 12px "IBM Plex Mono"}
+.tb div{border-right:1.5px solid var(--ink);padding:8px 10px}.tb div:last-child{border-right:0}.tb b{display:block;font:600 14px "IBM Plex Mono";margin-top:2px}.tb .red{color:var(--red)}
+.sec{padding:26px 26px 30px}.sec+.sec{border-top:2px solid var(--ink)}
+.sec h2{font:700 clamp(30px,3.4vw,44px)/1 "IBM Plex Sans Condensed";letter-spacing:-.015em;margin:0 0 6px}.sec>.sub{color:var(--mute);margin:0 0 22px;max-width:640px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;border-top:1px solid var(--rule);padding:12px 12px 12px 0}
+th{font:600 12px "IBM Plex Mono";color:var(--mute);border-top:1.5px solid var(--ink)}td.v{font:600 16px "IBM Plex Mono";color:var(--red);white-space:nowrap}
+.stamp{display:inline-block;font:700 12px "IBM Plex Mono";padding:3px 8px;border:2px solid currentColor;transform:rotate(-3deg)}
+.s-live{color:#1f7a45}.s-next{color:var(--pen)}.s-plan{color:var(--mute)}.s-req{color:var(--red)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.tabs{display:flex;gap:0;border:1.5px solid var(--ink);border-bottom:0;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{background:transparent;border:0;border-right:1.5px solid var(--ink);font:600 13px "IBM Plex Mono";padding:10px 14px;cursor:pointer;color:var(--ink);min-height:44px}.tabs button:last-child{border-right:0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--vel)}
+pre.code{margin:0;border:1.5px solid var(--ink);background:#fff;padding:16px;font:13px/1.7 "IBM Plex Mono"}
+.copy{margin-top:8px}
+.wo{border:1.5px solid var(--ink);background:#fff}.wo .h{display:flex;justify-content:space-between;border-bottom:1.5px solid var(--ink);padding:8px 12px;font:600 12px "IBM Plex Mono"}
+.wo form{padding:14px 12px;display:flex;flex-direction:column;gap:10px}.wo label{font:600 12px "IBM Plex Mono";color:var(--mute)}
+.wo input{font:16px "IBM Plex Mono";padding:10px;border:0;border-bottom:1.5px solid var(--ink);background:repeating-linear-gradient(transparent 0 38px,rgba(47,111,219,.15) 38px 39px);outline:none}
+#fout,#kout{font:500 14px "IBM Plex Mono";min-height:1.5em;margin:0}
+.notes{counter-reset:n;list-style:none;margin:0;padding:0}.notes li{counter-increment:n;padding:12px 0 12px 44px;border-top:1px solid var(--rule);position:relative}
+.notes li::before{content:counter(n);position:absolute;left:0;top:10px;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px "IBM Plex Mono"}
+.notes b{font-weight:700}
+footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.draw{border-right:0;border-bottom:2px solid var(--ink)}.grid2{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tb div:nth-child(3){border-right:0}.tb div:nth-child(-n+3){border-bottom:1.5px solid var(--ink)}}
+@media(prefers-reduced-motion:reduce){svg .flash{transition:none}}
 </style></head><body>
-<nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/" aria-current="page">Build</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></div></nav>
-<article><div class="kick">zChain testnet · for builders</div><h1>Build on zChain.</h1>
-<p class="dek">zChain is our own EVM chain, an Avalanche L1 on the Fuji testnet. USDC, Chainlink prices and a KYC-once check are already on it. Bring a contract and ship it today.</p>
-<div class="add"><button class="btn" id="addnet" type="button">Add zChain to your wallet</button><a class="btn ghost" href="https://explorer.diamondz.one" rel="noopener">Open the explorer</a><span id="addmsg" role="status"></span></div>
-<p class="toc"><a href="#network">Network</a><a href="#deploy">Deploy</a><a href="#contracts">What’s live</a><a href="#wanted">What we want</a><a href="#talk">Talk to us</a></p>
+<div class="sheet">
+<header class="top"><a class="b" href="/">zChain</a><nav><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a></nav></header>
 
-<h2 id="network">The network</h2>
-<table class="specs"><tbody>
-<tr><th>Network</th><td>zChain Testnet, an Avalanche L1 on Fuji</td></tr>
-<tr><th>EVM chain ID</th><td><code>878317</code> (<code>0xd66ed</code>)</td></tr>
-<tr><th>RPC</th><td><code>https://rpc.diamondz.one</code></td></tr>
-<tr><th>Builder RPC</th><td><code>https://dev-rpc.diamondz.one</code>, with debug tracing (callTracer, prestateTracer)</td></tr>
-<tr><th>Explorer</th><td><a href="https://explorer.diamondz.one" rel="noopener">explorer.diamondz.one</a> (Blockscout, contract verification on)</td></tr>
-<tr><th>Gas coin</th><td>ZCHN, 18 decimals. A test coin with no value.</td></tr>
-<tr><th>Fees</th><td>Minimum base fee 0.01 gwei: a transfer costs about 0.00000021 ZCHN. Fees rise on their own when blocks fill.</td></tr>
-<tr><th>Block gas limit</th><td>100,000,000</td></tr>
-<tr><th>Client</th><td>Avalanche Subnet-EVM v1.15.4. Solidity, Foundry, Hardhat, viem, ethers and MetaMask work unchanged.</td></tr>
-<tr><th>Validators</th><td>Proof of Authority, run by us. The Validator Manager lives on Fuji C-Chain at <a href="https://testnet.snowtrace.io/address/0x2bec67eead9cb9f7e048d411644e727e6db082be" rel="noopener"><code>0x2bec67eead9cb9f7e048d411644e727e6db082be</code></a>.</td></tr>
-<tr><th>RPC limits</th><td>Public: 600 calls a minute per IP, logs up to 2,000 blocks a call. Builder: 3,000 a minute, logs up to 20,000 blocks.</td></tr>
-</tbody></table>
-<p><b>Test ZCHN:</b> we send it by hand while the faucet is being built. Email us your address (below) and say what you’re building.</p>
+<div class="frame" id="s1"><div class="zone" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+ <div class="hero">
+  <div class="draw"><span class="lbl">GENERAL ARRANGEMENT · SCALE 1:1 BLOCK</span>
+   <svg id="dwg" viewBox="0 0 760 520" role="img" aria-label="Technical drawing of a brilliant-cut diamond, side elevation and plan, with numbered callouts for zChain's parts">
+    <g transform="translate(40,60)">
+     <!-- side elevation -->
+     <polygon class="flash" id="fl" points="110,40 290,40 400,120 200,380 0,120"/>
+     <polyline class="ln" points="110,40 290,40 400,120 200,380 0,120 110,40"/>
+     <line class="ln" x1="0" y1="120" x2="400" y2="120"/>
+     <polyline class="th" points="110,40 60,120 160,40 150,120 200,40 250,120 240,40 340,120 290,40"/>
+     <polyline class="th" points="0,120 200,380 60,120 200,380 150,120 200,380 250,120 200,380 340,120 200,380 400,120"/>
+     <!-- dimensions -->
+     <line class="dim" x1="0" y1="430" x2="400" y2="430"/><line class="dim" x1="0" y1="420" x2="0" y2="440"/><line class="dim" x1="400" y1="420" x2="400" y2="440"/>
+     <text class="dt" x="200" y="452" text-anchor="middle">GAS LIMIT 100,000,000</text>
+     <line class="dim" x1="110" y1="10" x2="290" y2="10"/><line class="dim" x1="110" y1="2" x2="110" y2="18"/><line class="dim" x1="290" y1="2" x2="290" y2="18"/>
+     <text class="dt" x="200" y="-2" text-anchor="middle">CHAIN ID 878317</text>
+     <line class="dim" x1="-22" y1="120" x2="-22" y2="380"/><line class="dim" x1="-30" y1="380" x2="-14" y2="380"/><line class="dim" x1="-30" y1="120" x2="-14" y2="120"/>
+     <text class="dt" transform="translate(-30,250) rotate(-90)" text-anchor="middle" id="dim-block">BLOCK #—</text>
+     <text class="cap" x="200" y="478" text-anchor="middle">ELEVATION</text>
+     <!-- plan view -->
+     <g transform="translate(560,170)">
+      <circle class="ln" r="130"/>
+      <polygon class="ln" id="tbl" points=""/>
+      <g id="star" class="th"></g>
+      <text class="cap" y="168" text-anchor="middle">PLAN</text>
+     </g>
+     <!-- balloons + leaders -->
+     <g id="bals"></g>
+    </g>
+   </svg>
+  </div>
+  <div class="side">
+   <h1>Build on zChain.</h1>
+   <p>Our EVM chain on Avalanche’s Fuji testnet, drawn part by part. Click a numbered part to read it off the chain.</p>
+   <div class="detail" id="detail" aria-live="polite"></div>
+   <div class="row"><button class="btn" id="addnet" type="button">Add zChain to wallet</button><a class="btn o" href="#s4">Get test ZCHN</a></div>
+   <p class="hint" id="addmsg" role="status"></p>
+  </div>
+ </div>
+ <div class="tb"><div>PROJECT<b>zChain testnet</b></div><div>DRAWING<b>BLD-878317-01</b></div><div>REVISION<b>2026-12-23</b></div><div>NETWORK<b>Avalanche Fuji</b></div><div>LAST BLOCK<b class="red" id="tb-block">—</b></div><div>SHEET<b>1 of 4</b></div></div>
+</div>
 
-<h2 id="deploy">Deploy and verify</h2>
-<p>With Foundry, keep your key in an encrypted keystore (<code>cast wallet import builder --interactive</code>), then:</p>
-<pre><code>forge create src/MyContract.sol:MyContract \
-  --rpc-url https://rpc.diamondz.one --account builder --broadcast
+<div class="frame" id="s2">
+ <div class="sec"><h2>Interfaces</h2><p class="sub">What a contract on zChain can call today. Red figures are read off the chain.</p>
+  <table><thead><tr><th>Part</th><th>Address</th><th>Reading</th><th>Call</th></tr></thead><tbody>
+   <tr><td>AVAX/USD price (Chainlink)</td><td><a href="https://explorer.diamondz.one/address/0x4bAd7c7257016f0b94144775f53C5BdF97219ED0" rel="noopener"><code>0x4bAd7c7257016f0b94144775f53C5BdF97219ED0</code></a></td><td class="v" id="i-price">—</td><td><code>latestPrice("AVAX/USD")</code></td></tr>
+   <tr><td>USDC, 6 decimals</td><td><a href="https://explorer.diamondz.one/address/0x0271468f8c1a09c88f517c13eeee38d6be7aedc5" rel="noopener"><code>0x0271468f8c1a09c88f517c13eeee38d6be7aedc5</code></a></td><td class="v" id="i-usdc">—</td><td><code>totalSupply()</code></td></tr>
+   <tr><td>KYC check</td><td><a href="https://explorer.diamondz.one/address/0xf2c311b13C671F16c2d8C0c94a546c2e58798b81" rel="noopener"><code>0xf2c311b13C671F16c2d8C0c94a546c2e58798b81</code></a></td><td class="v">yes / no</td><td><code>hasClaim(wallet, keccak256("KYC_VERIFIED"))</code></td></tr>
+   <tr><td>Verified-only token</td><td><a href="https://explorer.diamondz.one/address/0xC5a69D0d88d66FCe9087bF2aE8cFbFaF965749b6" rel="noopener"><code>0xC5a69D0d88d66FCe9087bF2aE8cFbFaF965749b6</code></a></td><td class="v">FUND</td><td><code>ERC-20, moves only between verified wallets</code></td></tr>
+   <tr><td>Messages (Teleporter)</td><td><code>0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf</code></td><td class="v">ICM</td><td><code>sendCrossChainMessage(...)</code></td></tr>
+  </tbody></table>
+  <div class="grid2" style="margin-top:30px">
+   <div><div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="foundry">Foundry</button><button role="tab" aria-selected="false" data-t="hardhat">Hardhat</button><button role="tab" aria-selected="false" data-t="viem">viem</button></div><pre class="code" id="code"></pre><button class="btn o copy" id="copy" type="button">Copy</button></div>
+   <div><table><tbody>
+    <tr><th>RPC</th><td><code>https://rpc.diamondz.one</code></td></tr><tr><th>Builder RPC</th><td><code>https://dev-rpc.diamondz.one</code>, tracing</td></tr>
+    <tr><th>Explorer</th><td><a href="https://explorer.diamondz.one" rel="noopener">explorer.diamondz.one</a></td></tr><tr><th>Base fee</th><td class="v" id="i-fee">—</td></tr>
+    <tr><th>Client</th><td>Subnet-EVM v1.15.4</td></tr><tr><th>Limits</th><td>600 calls/min public, 3,000 builder</td></tr></tbody></table></div>
+  </div>
+ </div>
+</div>
 
-forge verify-contract &lt;address&gt; src/MyContract.sol:MyContract \
-  --chain-id 878317 --verifier blockscout \
-  --verifier-url https://explorer.diamondz.one/api/</code></pre>
-<p>With Hardhat, store the key encrypted (<code>npx hardhat keystore set ZCHAIN_PRIVATE_KEY</code>) and add the network:</p>
-<pre><code>networks: {
-  zchain: { type: "http", url: "https://rpc.diamondz.one", chainId: 878317, accounts: [configVariable("ZCHAIN_PRIVATE_KEY")] }
-}</code></pre>
-<p>Use a fresh testnet key, never one for a wallet that holds real funds.</p>
-<p>And with viem: <code>defineChain({ id: 878317, name: "zChain Testnet", nativeCurrency: { name: "ZCHN", symbol: "ZCHN", decimals: 18 }, rpcUrls: { default: { http: ["https://rpc.diamondz.one"] } } })</code>.</p>
+<div class="frame" id="s3">
+ <div class="sec"><h2>Revision schedule: the testnet plan</h2><p class="sub">Each revision is a change to the chain. Stamped when it ships.</p>
+  <table><thead><tr><th>Rev</th><th>When</th><th>Change</th><th>Status</th></tr></thead><tbody id="revs"></tbody></table>
+ </div>
+</div>
 
-<h2 id="contracts">What’s already live</h2>
-<table class="specs"><tbody>
-<tr><th>USDC</th><td><a href="https://explorer.diamondz.one/address/0x0271468f8c1a09c88f517c13eeee38d6be7aedc5" rel="noopener"><code>0x0271468f8c1a09c88f517c13eeee38d6be7aedc5</code></a>, 6 decimals. Test USDC bridged from Fuji C-Chain with Avalanche’s token bridge, or from Base Sepolia through Chainlink CCIP in one transaction.</td></tr>
-<tr><th>AVAX/USD price</th><td><a href="https://explorer.diamondz.one/address/0x4bAd7c7257016f0b94144775f53C5BdF97219ED0" rel="noopener"><code>0x4bAd7c7257016f0b94144775f53C5BdF97219ED0</code></a>. Chainlink’s feed, carried over from Fuji. Refreshed every hour.</td></tr>
-<tr><th>KYC check</th><td><a href="https://explorer.diamondz.one/address/0xf2c311b13C671F16c2d8C0c94a546c2e58798b81" rel="noopener"><code>0xf2c311b13C671F16c2d8C0c94a546c2e58798b81</code></a>. A yes-or-no record that a wallet passed KYC, with no personal data on chain.</td></tr>
-<tr><th>Verified-only token</th><td><a href="https://explorer.diamondz.one/address/0xC5a69D0d88d66FCe9087bF2aE8cFbFaF965749b6" rel="noopener"><code>0xC5a69D0d88d66FCe9087bF2aE8cFbFaF965749b6</code></a>. An example ERC-20 that only moves between verified wallets.</td></tr>
-<tr><th>Cross-chain messages</th><td>TeleporterMessenger <code>0x253b2784c75e510dD0fF1da844684a1aC0aa5fcf</code>, registry <code>0x5c45a7a4fe3a28fa8d55521f8f501173312c20e4</code>. Our relayer delivers between zChain and Fuji C-Chain.</td></tr>
-</tbody></table>
-<p>Read them from any contract:</p>
-<pre><code>interface IPrice { function latestPrice(string calldata feed) external view returns (int256 price, uint256 updatedAt); }
-interface IKyc   { function hasClaim(address who, bytes32 claim) external view returns (bool); }
-
-// price has 8 decimals; refuse anything older than you can live with
-(int256 p, uint256 at) = IPrice(0x4bAd7c7257016f0b94144775f53C5BdF97219ED0).latestPrice("AVAX/USD");
-
-bool ok = IKyc(0xf2c311b13C671F16c2d8C0c94a546c2e58798b81).hasClaim(msg.sender, keccak256("KYC_VERIFIED"));</code></pre>
-
-<h2 id="wanted">What we want built</h2>
-<ul>
-<li><b>Payments in USDC.</b> Checkouts, tips, payouts and subscriptions that settle on zChain for a fraction of a cent.</li>
-<li><b>Bonds and notes for verified holders.</b> Tokens that use the KYC check, so only verified wallets can buy, hold or receive them.</li>
-<li><b>Products priced on chain.</b> Baskets, vaults and games that read the Chainlink price instead of trusting a server.</li>
-<li><b>Giving you can check.</b> Donations that move in USDC with every step visible on the explorer.</li>
-<li><b>Tools for the next builder.</b> A faucet, indexers, wallet support, templates and tutorials.</li>
-</ul>
-<p>What we like to see: contracts verified on the explorer, tests, a README a stranger can follow, and code that does one thing well. Open source gets our attention first.</p>
-
-<h2 id="talk">Talk to us</h2>
-<p>Tell us what you’re building, ask for test ZCHN or USDC, or report a bug. We read everything.</p>
-<ul>
-<li><b>Email:</b> <a href="mailto:labz@diamondz.one?subject=Building%20on%20zChain">labz@diamondz.one</a>. Include your wallet address and a link to your code.</li>
-<li><b>X:</b> <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a>, DMs open.</li>
-<li><b>Updates:</b> follow the <a href="/journal/">zChain Journal</a> (<a href="/journal/feed.xml">RSS</a>). Chain changes and resets are announced there first.</li>
-</ul>
-<p>This is a testnet. ZCHN and the test USDC have no value, and the chain can be reset while we build.</p>
-</article>
-<footer><span>zChain · Diamondz</span><span><a href="/journal/">Journal</a> · <a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></span></footer>
+<div class="frame" id="s4">
+ <div class="sec"><div class="grid2">
+  <div><h2>Notes</h2><p class="sub">What we want built, and how to reach us.</p><ol class="notes">
+   <li><b>USDC payments.</b> Checkouts, tips, payouts and subscriptions for a fraction of a cent.</li>
+   <li><b>Verified-only bonds.</b> Notes only KYC-checked wallets can buy, hold or receive.</li>
+   <li><b>Priced on chain.</b> Baskets, vaults and games that read Chainlink, not a server.</li>
+   <li><b>Giving you can check.</b> Donations in USDC, every step on the explorer.</li>
+   <li><b>Builder tools.</b> Indexers, wallet support, templates and tutorials.</li>
+   <li><b>Talk to us:</b> labz@diamondz.one (<a href="mailto:labz@diamondz.one?subject=Building%20on%20zChain">email</a>) or <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a> on X. Updates in the <a href="/journal/">zChain Journal</a>.</li>
+  </ol></div>
+  <div style="display:flex;flex-direction:column;gap:22px">
+   <div class="wo"><div class="h"><span>WORK ORDER · TEST ZCHN</span><span>5 ZCHN / wallet / day</span></div>
+    <form id="faucet"><label for="fa">Deliver to address</label><input id="fa" placeholder="0x…" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" type="submit" id="fgo">Issue 5 ZCHN</button><button class="btn o" type="button" id="fmine">Use my wallet</button></div><p id="fout" role="status"></p></form></div>
+   <div class="wo"><div class="h"><span>INSPECTION · KYC</span><span>no personal data</span></div>
+    <form id="kyc"><label for="ka">Is this wallet verified on zChain?</label><input id="ka" placeholder="0x…" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" type="submit">Inspect</button></div><p id="kout" role="status"></p></form></div>
+  </div>
+ </div></div>
+</div>
+<footer><span>zChain testnet. ZCHN and test USDC have no value; the chain can be reset while we build.</span><span id="mode"></span></footer>
+</div>
 <script>
-document.getElementById("addnet").addEventListener("click", async () => {
-  const msg = document.getElementById("addmsg");
-  if (!window.ethereum) { msg.textContent = "No wallet found. Add it by hand with the details below."; return; }
-  try {
-    await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: "0xd66ed", chainName: "zChain Testnet",
-      nativeCurrency: { name: "ZCHN", symbol: "ZCHN", decimals: 18 }, rpcUrls: ["https://rpc.diamondz.one"],
-      blockExplorerUrls: ["https://explorer.diamondz.one"], iconUrls: ["https://diamondz.one/brand/zchain-coin-256.png"] }] });
-    msg.textContent = "zChain is in your wallet.";
-  } catch (e) { msg.textContent = e && e.code === 4001 ? "Cancelled." : "Your wallet said no. Add it by hand with the details below."; }
-});
+{
+const RPC="https://rpc.diamondz.one",PRICE="0x4bAd7c7257016f0b94144775f53C5BdF97219ED0",USDC="0x0271468f8c1a09c88f517c13eeee38d6be7aedc5",GATE="0xf2c311b13C671F16c2d8C0c94a546c2e58798b81";
+const PRICE_CALL="0x7c5c756e00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000008415641582f555344000000000000000000000000000000000000000000000000";
+const CLAIM="fe61b4d82542c9af53021e45cfdb4bc0b40b2f293957106d3572541400a5b17b";
+const SNAP={"block": 27, "price": 5.63808947, "priceAt": 1798034905, "usdc": 5.5};
+const LIVE=location.hostname==="diamondz.one";
+const $=id=>document.getElementById(id);
+const fmt=(n,d=2)=>Number(n).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const ago=s=>s<90?`${s}s ago`:s<5400?`${Math.round(s/60)} min ago`:`${Math.round(s/3600)} h ago`;
+let simN=SNAP.block;
+const rpc=async(m,p=[])=>{const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:m,params:p})});const j=await r.json();if(j.error)throw j.error;return j.result};
+const read={
+ block:async()=>LIVE?Number(BigInt(await rpc("eth_blockNumber"))):simN,
+ fee:async()=>LIVE?Number(BigInt((await rpc("eth_getBlockByNumber",["latest",false])).baseFeePerGas))/1e9:0.01,
+ price:async()=>{if(!LIVE)return[SNAP.price,SNAP.priceAt];const r=await rpc("eth_call",[{to:PRICE,data:PRICE_CALL},"latest"]);return[Number(BigInt.asIntN(256,BigInt("0x"+r.slice(2,66))))/1e8,Number(BigInt("0x"+r.slice(66,130)))]},
+ usdc:async()=>LIVE?Number(BigInt(await rpc("eth_call",[{to:USDC,data:"0x18160ddd"},"latest"])))/1e6:SNAP.usdc,
+ kyc:async a=>{if(!LIVE)return a.toLowerCase()==="0xc5d133296e17ba25df0409a6c31607bf3b78e3e3";const r=await rpc("eth_call",[{to:GATE,data:"0xcad7baa5"+a.slice(2).toLowerCase().padStart(64,"0")+CLAIM},"latest"]);return BigInt(r)===1n}
+};
+$("mode").textContent=LIVE?"Read live from zChain.":`Concept B preview: a real zChain snapshot (block #${SNAP.block}); later blocks are simulated. The live page reads zChain directly.`;
+if(!LIVE)setInterval(()=>simN++,6000);
+
+/* plan view geometry */
+const tbl=[...Array(8)].map((_,i)=>{const a=i/8*Math.PI*2+Math.PI/8;return[Math.cos(a)*70,Math.sin(a)*70]});
+$("tbl").setAttribute("points",tbl.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" "));
+$("star").innerHTML=[...Array(16)].map((_,i)=>{const a=i/16*Math.PI*2,g=[Math.cos(a)*130,Math.sin(a)*130],t=tbl[Math.floor(i/2)%8];return`<line x1="${t[0].toFixed(1)}" y1="${t[1].toFixed(1)}" x2="${g[0].toFixed(1)}" y2="${g[1].toFixed(1)}"/>`}).join("");
+
+/* parts */
+const PARTS=[
+ {n:1,x:200,y:40,bx:150,by:-40,t:"Table · network",live:async()=>"878317",p:"EVM chain ID 878317 (0xd66ed). RPC https://rpc.diamondz.one; builders use dev-rpc.diamondz.one for tracing."},
+ {n:2,x:330,y:80,bx:470,by:20,t:"Crown · fees",live:async()=>fmt(await read.fee(),3)+" gwei",p:"The minimum base fee. A transfer costs about 0.0000002 ZCHN; fees rise on their own when blocks fill."},
+ {n:3,x:400,y:120,bx:470,by:150,t:"Girdle · messages",live:async()=>"Fuji ↔ zChain",p:"Avalanche messaging (ICM) through Teleporter, delivered by our own relayer in seconds."},
+ {n:4,x:300,y:250,bx:440,by:300,t:"Pavilion · USDC",live:async()=>fmt(await read.usdc())+" USDC",p:"USDC on zChain, bridged from Fuji C-Chain or from Base Sepolia through Chainlink CCIP in one transaction."},
+ {n:5,x:200,y:380,bx:300,by:420,t:"Culet · validator",live:async()=>"#"+(await read.block()).toLocaleString("en-US"),p:"Proof of Authority on our own node. The Validator Manager lives on Fuji C-Chain at 0x2bec67eead9cb9f7e048d411644e727e6db082be."},
+ {n:6,x:490,y:100,bx:500,by:-40,t:"Facets · prices",live:async()=>{const[p,at]=await read.price();return"$"+fmt(p)+" · "+ago(Math.max(0,Math.round(Date.now()/1000-at)))},p:"Chainlink AVAX/USD, carried from Fuji and refreshed hourly. Read latestPrice(\"AVAX/USD\")."},
+ {n:7,x:620,y:240,bx:700,by:330,t:"Plan · KYC once",live:async()=>"yes / no",p:"A wallet that passed KYC on Fuji is recognized here, with no personal data on chain. Inspect any wallet in sheet 4."}
+];
+$("bals").innerHTML=PARTS.map(q=>`<line class="lead" x1="${q.x}" y1="${q.y}" x2="${q.bx}" y2="${q.by}"/><g class="bal" tabindex="0" role="button" aria-label="Part ${q.n}: ${q.t}" data-n="${q.n}" transform="translate(${q.bx},${q.by})"><circle r="16"/><text>${q.n}</text></g>`).join("");
+async function pick(n){const q=PARTS.find(p=>p.n===n);document.querySelectorAll(".bal").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
+ const d=$("detail");d.innerHTML=`<div class="n">PART ${q.n}</div><h2></h2><div class="live">…</div><p></p>`;d.querySelector("h2").textContent=q.t;d.querySelector("p").textContent=q.p;
+ try{d.querySelector(".live").textContent=await q.live()}catch(e){d.querySelector(".live").textContent="unavailable"}}
+document.querySelectorAll(".bal").forEach(b=>{b.addEventListener("click",()=>pick(+b.dataset.n));b.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(+b.dataset.n)}})});
+pick(6);
+
+/* live block marks */
+let last=0;async function tick(){try{const n=await read.block();$("tb-block").textContent="#"+n.toLocaleString("en-US");$("dim-block").textContent="BLOCK #"+n.toLocaleString("en-US");
+ if(last&&n>last){const f=$("fl");f.classList.add("on");setTimeout(()=>f.classList.remove("on"),60)}last=n;$("i-fee").textContent=fmt(await read.fee(),3)+" gwei"}catch(e){}}
+async function slow(){try{const[p,at]=await read.price();$("i-price").textContent="$"+fmt(p)+" · "+ago(Math.max(0,Math.round(Date.now()/1000-at)))}catch(e){}try{$("i-usdc").textContent=fmt(await read.usdc())}catch(e){}}
+tick();slow();setInterval(tick,3000);setInterval(slow,60000);
+
+/* revision schedule */
+const REVS=[["A","Dec 23","Chain, own validator, public and builder RPCs, Blockscout explorer","live"],["B","Dec 23","USDC in from Fuji C-Chain and from Base Sepolia (Chainlink CCIP)","live"],["C","Dec 23","Chainlink AVAX/USD hourly; KYC once, recognized on zChain","live"],["D","Dec 23","Faucet: 5 ZCHN per wallet per day","live"],
+ ["E","This week","Verified organizations from Crypto 4 A Cause (checked by Didit) recognized on zChain; ETH and BTC prices","next"],["F","January","A second validator, so zChain survives one node going down","next"],["G","January","First app: a Solidara test bond in USDC, verified wallets only","plan"],["H","Later","SDM becomes zChain’s gas coin","plan"],["I","Before mainnet","Independent audits; a multisig holds every admin key. Nothing holds real money before both","req"]];
+const ST={live:["SHIPPED","s-live"],next:["NEXT","s-next"],plan:["PLANNED","s-plan"],req:["REQUIRED","s-req"]};
+$("revs").innerHTML=REVS.map(r=>`<tr><td class="m">${r[0]}</td><td class="m">${r[1]}</td><td>${r[2]}</td><td><span class="stamp ${ST[r[3]][1]}">${ST[r[3]][0]}</span></td></tr>`).join("");
+
+/* code tabs */
+const CODE={foundry:`# key in an encrypted keystore
+cast wallet import builder --interactive
+forge create src/My.sol:My --rpc-url https://rpc.diamondz.one \\
+  --account builder --broadcast
+forge verify-contract <address> src/My.sol:My --chain-id 878317 \\
+  --verifier blockscout --verifier-url https://explorer.diamondz.one/api/`,
+hardhat:`// npx hardhat keystore set ZCHAIN_PRIVATE_KEY  (fresh testnet key only)
+networks: {
+  zchain: { type: "http", url: "https://rpc.diamondz.one", chainId: 878317,
+            accounts: [configVariable("ZCHAIN_PRIVATE_KEY")] }
+}`,
+viem:`export const zchain = defineChain({
+  id: 878317, name: "zChain Testnet",
+  nativeCurrency: { name: "ZCHN", symbol: "ZCHN", decimals: 18 },
+  rpcUrls: { default: { http: ["https://rpc.diamondz.one"] } },
+});`};
+const show=t=>{$("code").textContent=CODE[t];document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t))};show("foundry");
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.t)));
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("code").textContent);$("copy").textContent="Copied"}catch(e){$("copy").textContent="Select and copy"}setTimeout(()=>$("copy").textContent="Copy",1500)});
+
+/* wallet, faucet, kyc */
+$("addnet").addEventListener("click",async()=>{const m=$("addmsg");if(!window.ethereum){m.textContent="No wallet here. Chain ID 878317, RPC https://rpc.diamondz.one.";return}
+ try{await ethereum.request({method:"wallet_addEthereumChain",params:[{chainId:"0xd66ed",chainName:"zChain Testnet",nativeCurrency:{name:"ZCHN",symbol:"ZCHN",decimals:18},rpcUrls:[RPC],blockExplorerUrls:["https://explorer.diamondz.one"]}]});m.textContent="zChain is in your wallet."}catch(e){m.textContent=e&&e.code===4001?"Cancelled.":"Your wallet said no. Chain ID 878317."}});
+$("fmine").addEventListener("click",async()=>{if(!window.ethereum)return;try{const[a]=await ethereum.request({method:"eth_requestAccounts"});if(a)$("fa").value=a}catch(e){}});
+$("faucet").addEventListener("submit",async e=>{e.preventDefault();const o=$("fout");o.style.color="";if(!LIVE){o.textContent="Preview: the live page sends 5 ZCHN here.";return}o.textContent="Issuing…";$("fgo").disabled=true;
+ try{const r=await fetch("/api/faucet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({address:$("fa").value.trim()})});const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.tx){o.textContent="Issued 5 ZCHN · ";const l=document.createElement("a");l.href="https://explorer.diamondz.one/tx/"+encodeURIComponent(j.tx);l.rel="noopener";l.textContent="see the receipt";o.append(l)}
+  else{o.style.color="var(--red)";o.textContent=j.error||"The faucet didn't answer. Try again in a minute."}}catch(_){o.style.color="var(--red)";o.textContent="The faucet didn't answer. Try again in a minute."}$("fgo").disabled=false});
+$("kyc").addEventListener("submit",async e=>{e.preventDefault();const a=$("ka").value.trim(),o=$("kout");if(!/^0x[0-9a-fA-F]{40}$/.test(a)){o.style.color="var(--red)";o.textContent="That isn't a 0x address.";return}
+ try{const y=await read.kyc(a);o.style.color=y?"#1f7a45":"var(--red)";o.textContent=y?"Passed: verified on zChain.":"Not verified (yet)."}catch(_){o.textContent="Couldn't reach zChain."}});
+}
 </script>
 </body></html>
