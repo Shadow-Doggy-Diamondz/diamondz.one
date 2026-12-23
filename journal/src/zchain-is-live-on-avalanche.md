@@ -20,7 +20,8 @@ An Avalanche L1 is a blockchain of its own: it sets its own gas coin, its own fe
 
 - **Network:** Avalanche Fuji testnet
 - **EVM chain ID:** 878317
-- **RPC:** https://managed-nodes.avax.network/ext/bc/Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M/rpc
+- **RPC:** https://rpc.diamondz.one (developers: https://dev-rpc.diamondz.one, with tracing)
+- **Explorer:** [explorer.diamondz.one](https://explorer.diamondz.one)
 - **Gas coin:** ZCHN
 - **Validator Manager (Fuji C-Chain):** [0x2bec67eead9cb9f7e048d411644e727e6db082be](https://testnet.snowtrace.io/address/0x2bec67eead9cb9f7e048d411644e727e6db082be)
 
