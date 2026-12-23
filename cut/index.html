@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cut your diamond · zChain testnet</title>
+<meta name="description" content="zChain testnet Season 1: 57 facets, one for each thing you do on zChain. Every facet is checked on chain. Perks for verified testers.">
+<link rel="canonical" href="https://diamondz.one/cut/"><meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/cut/"><meta property="og:title" content="Cut your diamond · zChain testnet">
+<meta property="og:description" content="57 facets, one for each thing you do on zChain testnet. Checked on chain."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="icon" href="/brand/zchain-coin-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("cut-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* day = build sheet (option A) · night = night stone (option B) */
+:root{--bg:#F4F4F0;--ink:#1E2229;--mute:#5D6470;--line:#C9CDD3;--frame:#1E2229;--hot:#D93A22;--soft:#F6C8BE;--ok:#1F7A45;--pen:#2F6FDB;--card:#FFFFFF;
+--disp:"IBM Plex Sans Condensed",system-ui,sans-serif;--body:"IBM Plex Sans Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--fw:700;--bw:2px;--r:0px;
+--t1:#D93A22;--t2:#D93A22;--t3:#D93A22;--t4:#D93A22;--t5:#D93A22}
+:root[data-theme=dark]{--bg:#06060A;--ink:#E8EBF0;--mute:#878D9C;--line:#23252F;--frame:#23252F;--hot:#E8EBF0;--soft:rgba(232,235,240,.16);--ok:#7DFFB2;--pen:#6AD7FF;--card:#0E0F15;
+--disp:"Instrument Serif",Georgia,serif;--body:"JetBrains Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace;--fw:400;--bw:1px;--r:999px;
+--t1:#6AD7FF;--t2:#7DFFB2;--t3:#F8FF7A;--t4:#FFC371;--t5:#FF6AD5}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#06060A;--ink:#E8EBF0;--mute:#878D9C;--line:#23252F;--frame:#23252F;--hot:#E8EBF0;--soft:rgba(232,235,240,.16);--ok:#7DFFB2;--pen:#6AD7FF;--card:#0E0F15;
+--disp:"Instrument Serif",Georgia,serif;--body:"JetBrains Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace;--fw:400;--bw:1px;--r:999px;
+--t1:#6AD7FF;--t2:#7DFFB2;--t3:#F8FF7A;--t4:#FFC371;--t5:#FF6AD5}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;transition:background .3s,color .3s}
+body.day{background-image:linear-gradient(rgba(47,111,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,219,.07) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}code,.m{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
+header .b{font:var(--fw) 26px var(--disp);text-decoration:none}body.night header .b{font-style:italic}
+header nav{display:flex;gap:22px;flex-wrap:wrap;font:500 13px var(--mono)}header nav a{text-decoration:none;color:var(--mute)}header nav a[aria-current]{color:var(--hot)}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:transparent;color:var(--ink);font:500 13px var(--mono);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);font:600 14px var(--mono);cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink)}body.night .btn.o{border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.sheet{border:var(--bw) solid var(--frame);margin:0 0 28px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+body.night .sheet{border-left:0;border-right:0;background:transparent}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+body.night .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);direction:rtl}body.night .hero>*{direction:ltr}
+.draw{padding:22px;border-right:var(--bw) solid var(--frame);display:flex;flex-direction:column;gap:12px}
+body.night .draw{border:0;align-items:center;justify-content:center}
+.lbl{font:600 12px var(--mono);color:var(--mute)}
+.views{display:flex;gap:26px;align-items:center;flex-wrap:wrap;justify-content:center}.views figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.views figcaption{font:600 12px var(--mono);color:var(--mute)}
+#crown{width:min(100%,420px);height:auto}#pav{width:min(100%,250px);height:auto}body.night #pav,body.night #pavfig{display:none}body.night #crown{width:min(100%,540px)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:500 12px var(--mono)}.legend i{display:inline-block;width:13px;height:13px;border:1.2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+body.night .legend{display:none}
+.side{padding:28px;display:flex;flex-direction:column;gap:16px}
+h1{font:var(--fw) clamp(48px,6vw,104px)/.92 var(--disp);letter-spacing:-.02em;margin:0}
+.lede{color:var(--mute);margin:0;max-width:540px}
+.stats{display:flex;gap:36px;flex-wrap:wrap}.stats b{display:block;font:var(--fw) clamp(34px,4vw,60px)/1 var(--disp)}.stats span{font:13px var(--mono);color:var(--mute)}
+.bar{height:14px;border:1.5px solid var(--ink);background:var(--card)}.bar i{display:block;height:100%;background:var(--hot)}body.night .bar{display:none}
+.next{border:1.5px solid var(--ink);padding:16px 18px;background:var(--bg)}body.night .next{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.next .k{font:600 12px var(--mono);color:var(--mute)}.next h2{font:var(--fw) 26px/1.1 var(--disp);margin:6px 0}.next p{margin:0;color:var(--mute)}.next .plus{font:600 15px var(--mono);color:var(--hot);margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.who{display:flex;gap:8px;flex-wrap:wrap}.who input{flex:1 1 280px;min-height:46px;padding:0 12px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--card);color:var(--ink);font:15px var(--mono)}
+body.night .who input{border-color:var(--line)}
+#msg{font:14px var(--mono);color:var(--mute);min-height:1.5em;margin:0}
+.tb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:var(--bw) solid var(--frame);font:500 11px var(--mono);color:var(--mute)}
+.tb div{padding:8px 10px;border-right:1.5px solid var(--frame)}.tb div:last-child{border-right:0}.tb b{display:block;font:600 14px var(--mono);color:var(--ink);overflow-wrap:anywhere}.tb .hot{color:var(--hot)}
+body.night .tb{display:none}
+.strip{display:none;padding:26px 22px;border-top:1px solid var(--line)}body.night .strip{display:block}
+.strip .cells{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));gap:3px;margin:12px 0}.strip .cells i{height:44px;border-radius:3px;border:1px solid var(--c);opacity:.35}
+.strip .cells i.on{background:var(--c);opacity:1}.strip .cells i.nx{border:2px solid var(--ink);opacity:1}
+.strip .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:13px var(--mono);color:var(--mute)}.strip .top span i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin:0 6px 0 14px}
+.sec{padding:26px}.sec h2{font:var(--fw) clamp(30px,3.6vw,52px)/1 var(--disp);margin:0 0 6px}.sec .sub{color:var(--mute);margin:0 0 20px}
+.tracks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:var(--bw) solid var(--frame)}
+.trk{padding:12px 14px;border-right:1px solid var(--line)}.trk:last-child{border-right:0}
+.trk h3{font:600 12px var(--mono);color:var(--mute);margin:0 0 10px;text-transform:uppercase}body.night .trk h3{font:400 30px var(--disp);color:var(--ink);text-transform:none}
+body.night .trk h3::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:10px;vertical-align:4px}
+.trk ul{list-style:none;margin:0;padding:0}.trk li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.st{font:600 11px var(--mono);padding:2px 6px;border:1.5px solid currentColor;transform:rotate(-3deg);white-space:nowrap}.st.cut{color:var(--ok)}.st.nx{color:var(--pen)}.st.op{color:var(--mute)}.st.lk{color:var(--mute);opacity:.6}
+body.night .st{border:0;transform:none;padding:0}body.night li.cut{color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 10px 10px 0;border-top:1px solid var(--line);vertical-align:top}th{font:600 12px var(--mono);color:var(--mute);border-top:1.5px solid var(--ink)}
+td.n{font:600 16px var(--mono);color:var(--hot)}td code{font-size:12px;overflow-wrap:anywhere}tr.me td{background:var(--soft)}
+.perks div{padding:10px 0;border-top:1px solid var(--line)}.perks b{display:block;font:600 18px var(--body)}body.night .perks b{font:400 16px var(--mono)}.perks span{color:var(--mute);font-size:15px}
+.pool{font:600 14px var(--mono);color:var(--hot);margin-top:12px}body.night .pool{font:italic 22px var(--disp);color:var(--t3)}
+footer{font:12px var(--mono);color:var(--mute);padding:6px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero,body.night .hero{grid-template-columns:minmax(0,1fr);direction:ltr}.draw{border-right:0;border-bottom:var(--bw) solid var(--frame)}.tracks{grid-template-columns:minmax(0,1fr)}.trk{border-right:0}.split{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .cells{grid-template-columns:repeat(19,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+</style></head><body>
+<div class="wrap">
+<header><a class="b" href="/">zChain</a><nav><a href="/build/">Build</a><a href="/cut/" aria-current="page">Cut</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav><button class="tog" id="tog" type="button" aria-label="Switch day or night look"></button></header>
+
+<section class="sheet" aria-label="Your diamond">
+ <div class="hero">
+  <div class="draw"><span class="lbl" id="dlbl">YOUR DIAMOND · PLAN VIEWS · 1 FACET = 1 QUEST</span>
+   <div class="views"><figure><svg id="crown" viewBox="0 0 400 400" role="img" aria-label="Crown view, facets 1 to 33"></svg><figcaption>CROWN · FACETS 1–33</figcaption></figure>
+   <figure id="pavfig"><svg id="pav" viewBox="0 0 260 260" role="img" aria-label="Pavilion view, facets 34 to 57"></svg><figcaption>PAVILION · FACETS 34–57</figcaption></figure></div>
+   <div class="legend"><span><i style="background:var(--hot)"></i>Cut</span><span><i style="background:var(--soft)"></i>Next</span><span><i></i>Not yet</span></div>
+  </div>
+  <div class="side">
+   <span class="lbl" id="season"></span>
+   <h1>Cut your diamond.</h1>
+   <p class="lede">57 facets, one for each thing you do on zChain testnet. The chain checks every one; there’s nothing to screenshot.</p>
+   <div class="stats"><div><b id="s-cut">0</b><span>of 57 cut</span></div><div><b id="s-rank">—</b><span id="s-of">rank</span></div><div><b id="s-kyc">—</b><span>verified</span></div></div>
+   <div class="bar" aria-hidden="true"><i id="bar" style="width:0"></i></div>
+   <div class="next" id="next"></div>
+   <form class="who" id="who"><label class="lbl" for="addr" style="flex-basis:100%">Your wallet address</label><input id="addr" placeholder="0x…" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Show my diamond</button><button class="btn o" type="button" id="connect">Connect wallet</button></form>
+   <p id="msg" role="status"></p>
+  </div>
+ </div>
+ <div class="tb"><div>TESTER<b id="tb-a">connect a wallet</b></div><div>SEASON<b id="tb-s"></b></div><div>FACETS<b class="hot" id="tb-f">0 / 57</b></div><div>RANK<b class="hot" id="tb-r">—</b></div><div>VERIFIED<b id="tb-v">—</b></div><div>UPDATED<b id="tb-u">—</b></div></div>
+ <div class="strip"><div class="top"><span>All 57 facets</span><span id="lg"></span></div><div class="cells" id="cells" aria-hidden="true"></div><div class="m" id="snext"></div></div>
+</section>
+
+<section class="sheet sec" aria-labelledby="sched"><h2 id="sched">Facet schedule</h2><p class="sub">Five tracks. A facet is cut the moment zChain shows you did it, within 10 minutes. The leaderboard shows public wallet addresses and whether each is verified, which is already public on zChain.</p><div class="tracks" id="tracks"></div></section>
+
+<section class="sheet sec"><div class="split">
+ <div><h2>Leaderboard</h2><p class="sub" id="lbsub"></p><table><thead><tr><th>Rank</th><th>Tester</th><th>Facets</th><th>Verified</th></tr></thead><tbody id="lb"></tbody></table></div>
+ <div class="perks"><h2>Season 1 perks</h2><p class="sub">For verified testers.</p>
+  <div><b>Founding tester badge</b><span>Verified, with 10 facets cut.</span></div>
+  <div><b>Doggy Diamondz PFP traits</b><span>Diamond-cut traits for the top 500.</span></div>
+  <div><b>First in line for the Solidara test bond</b><span>Verified testers buy first.</span></div>
+  <div><b>Builder spotlight</b><span>A Journal feature and an X post for wanted-list apps.</span></div>
+  <p class="pool">An SDM pool for verified testers will be announced before mainnet.</p>
+ </div>
+</div></section>
+<footer><span>zChain testnet. ZCHN and test USDC have no value; the chain can be reset while we build.</span><span><a href="/build/">How to build on zChain</a></span></footer>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const TR = ["Start","Money","Prove","Build","Bring people"], TC = n => `var(--t${TR.indexOf(n)+1})`;
+let data = null, me = null;
+
+/* theme: follows the system; the switch remembers a choice */
+const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+const night = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+function applyTheme(){ document.body.classList.toggle("night", night()); document.body.classList.toggle("day", !night()); $("tog").textContent = night() ? "☀ Day" : "☾ Night"; $("dlbl").textContent = night() ? "" : "YOUR DIAMOND · PLAN VIEWS · 1 FACET = 1 QUEST"; render(); }
+$("tog").addEventListener("click", () => { root.dataset.theme = night() ? "light" : "dark"; try { localStorage.setItem("cut-theme", root.dataset.theme) } catch(e){} applyTheme(); });
+mq.addEventListener("change", applyTheme);
+
+/* geometry: crown 33 + pavilion 24 = 57 */
+const P = (r,d) => [Math.cos(d*Math.PI/180)*r, Math.sin(d*Math.PI/180)*r];
+const Tt=i=>P(.55,i*45),S=i=>P(.8,i*45+22.5),G=j=>P(1,j*22.5),L=i=>P(.6,i*45+22.5);
+const crown=[[0,1,2,3,4,5,6,7].map(Tt)],pav=[];
+for(let i=0;i<8;i++)crown.push([Tt(i),Tt((i+1)%8),S(i)]);
+for(let i=0;i<8;i++)crown.push([Tt(i),S((i+7)%8),G(2*i),S(i)]);
+for(let i=0;i<8;i++){crown.push([S(i),G(2*i),G(2*i+1)]);crown.push([S(i),G(2*i+1),G((2*i+2)%16)])}
+for(let i=0;i<8;i++)pav.push([[0,0],L((i+7)%8),G(2*i),L(i)]);
+for(let i=0;i<8;i++){pav.push([L(i),G(2*i),G(2*i+1)]);pav.push([L(i),G(2*i+1),G((2*i+2)%16)])}
+const trackOf = n => data ? data.facets[n-1].track : (n<=5?"Start":n<=20?"Money":n<=30?"Prove":n<=50?"Build":"Bring people");
+function drawGem(svg, list, start, size){
+  const cut = new Set(me ? me.cut : []), nx = nextFacet(), R = size/2-8, c = size/2, dark = night();
+  svg.innerHTML = (dark ? `<defs><radialGradient id="glow"><stop offset="0" stop-color="#6AD7FF" stop-opacity=".22"/><stop offset="1" stop-color="#06060A" stop-opacity="0"/></radialGradient></defs><circle cx="${c}" cy="${c}" r="${c}" fill="url(#glow)"/>` : "") +
+   list.map((poly,k)=>{const n=start+k, on=cut.has(n), isN=n===nx, pts=poly.map(([x,y])=>`${(c+x*R).toFixed(1)},${(c+y*R).toFixed(1)}`).join(" ");
+    const fill = on ? (dark ? TC(trackOf(n)) : "var(--hot)") : isN ? "var(--soft)" : (dark ? "rgba(255,255,255,.03)" : "transparent");
+    return `<polygon points="${pts}" style="fill:${fill}" fill-opacity="${on ? (dark ? .8 : .85) : 1}" stroke="${dark ? "rgba(232,235,240,.5)" : "#1E2229"}" stroke-width="${isN ? 2.2 : 1.1}" stroke-linejoin="round"><title>Facet ${n}: ${data ? data.facets[n-1].label.replace(/[<&]/g,"") : ""}</title></polygon>`}).join("");
+}
+function nextFacet(){ if (!data) return 1; const cut = new Set(me ? me.cut : []); const f = data.facets.find(f => f.open && !cut.has(f.n)); return f ? f.n : 0; }
+
+function render(){
+  if (!data) return;
+  drawGem($("crown"), crown, 1, 400); drawGem($("pav"), pav, 34, 260);
+  const cut = new Set(me ? me.cut : []), nx = nextFacet(), nf = data.facets[nx-1];
+  const rank = me ? data.board.findIndex(b => b.a === me.a) + 1 : 0;
+  $("s-cut").textContent = cut.size; $("bar").style.width = (cut.size/57*100).toFixed(1)+"%";
+  $("s-rank").textContent = rank ? "#"+rank : "—"; $("s-of").textContent = `of ${data.testers.toLocaleString("en-US")} testers`;
+  $("s-kyc").textContent = me ? (me.kyc ? "yes" : "not yet") : "—";
+  $("tb-a").textContent = me ? me.a : "connect a wallet"; $("tb-f").textContent = `${cut.size} / 57`; $("tb-r").textContent = rank ? `#${rank} of ${data.testers}` : "—";
+  $("tb-v").textContent = me ? (me.kyc ? "Yes" : "Not yet · facet 21") : "—"; $("tb-u").textContent = "block #" + data.block;
+  const nb = $("next"); nb.innerHTML = `<div class="k"></div><h2></h2><p></p><div class="plus">+1 facet · counts automatically</div>`;
+  nb.querySelector(".k").textContent = nf ? `NEXT · FACET ${nf.n} · ${nf.track.toUpperCase()}` : "ALL OPEN FACETS CUT";
+  nb.querySelector("h2").textContent = nf ? nf.label : "You’ve cut every facet that’s open. Invites open in week 2.";
+  nb.querySelector("p").textContent = nf ? HOW[nf.n] || HOWT[nf.track] : "";
+  // strip
+  $("cells").innerHTML = data.facets.map(f => `<i class="${cut.has(f.n) ? "on" : ""} ${f.n === nx ? "nx" : ""}" style="--c:${TC(f.track)}"></i>`).join("");
+  $("lg").innerHTML = TR.map(t => `<span style="--c:${TC(t)}"><i></i>${t}</span>`).join("");
+  $("snext").textContent = nf ? `NEXT · FACET ${nf.n} · ${nf.label}` : "";
+  // tracks
+  $("tracks").innerHTML = TR.map(t => { const fs = data.facets.filter(f => f.track === t), n = fs.filter(f => cut.has(f.n)).length;
+    return `<div class="trk" style="--c:${TC(t)}"><h3>${t} · ${Number(fs[0]?.n)}–${Number(fs[fs.length-1]?.n)}</h3><p class="lbl" style="margin:0 0 6px">${n} of ${fs.length} cut</p><ul>${fs.map(f => { const s = cut.has(f.n) ? ["cut","CUT"] : f.n === nx ? ["nx","NEXT"] : f.open ? ["op","OPEN"] : ["lk","WEEK 2"];
+      return `<li class="${s[0]}"><span></span><span class="st ${s[0]}">${night() ? (s[0]==="cut" ? "◆" : s[0]==="nx" ? "◇" : "·") : s[1]}</span></li>` }).join("")}</ul></div>` }).join("");
+  const flat = TR.flatMap(t => data.facets.filter(f => f.track === t)); document.querySelectorAll("#tracks li").forEach((li, i) => li.firstChild.textContent = flat[i].label);
+  // leaderboard
+  $("lbsub").textContent = data.board.length ? `Updated ${new Date(data.updated).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})} · block #${data.block}` : "No one has cut a facet yet. The first wallet to do it takes #1.";
+  const tb = $("lb"); tb.innerHTML = ""; data.board.slice(0, 20).forEach((b, i) => { const tr = document.createElement("tr"); if (me && b.a === me.a) tr.className = "me";
+    [String(i+1), b.a, String(b.n), b.kyc ? "yes" : "not yet"].forEach((v, k) => { const td = document.createElement("td"); if (k === 1) { const c = document.createElement("code"); c.textContent = v; td.append(c) } else td.textContent = v; if (k === 2) td.className = "n"; tr.append(td) }); tb.append(tr); });
+}
+const HOW = { 1: "Get 5 test ZCHN from the faucet on the Build page.", 2: "Send any transaction on zChain: a ZCHN transfer counts.", 6: "Receive test USDC: bridge it in, or have a friend pay you.", 7: "Bridge test USDC from Fuji or Base Sepolia. Steps are on the Build page.", 21: "Pass KYC once with Didit, then show it on zChain.", 31: "Deploy any contract to zChain. Commands are on the Build page." };
+const HOWT = { Start: "A few transactions on zChain.", Money: "Move test USDC on zChain.", Prove: "Verify once, then use zChain as a verified person.", Build: "Ship contracts people use.", "Bring people": "Opens in week 2 with invite links." };
+
+async function load(){ try { const r = await fetch("/cut/scores.json", { cache: "no-store" }); data = await r.json(); } catch(e) { $("msg").textContent = "Scores didn’t load. Try again in a minute."; return; }
+  const s = data.season; const start = new Date(s.start+"T00:00:00Z"), end = new Date(s.end+"T00:00:00Z"), now = new Date();
+  const fmt = d => d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  $("season").textContent = now < start ? `${s.name} starts ${fmt(start)} · facets you cut now already count` : `${s.name} · ${fmt(start)} – ${fmt(end)} · ${Math.max(0, Math.ceil((end-now)/864e5))} days left`;
+  $("tb-s").textContent = `1 · ${fmt(start)} – ${fmt(end)}`;
+  pick(location.hash.slice(1)); }
+function pick(a){ a = (a || "").trim().toLowerCase(); if (!/^0x[0-9a-f]{40}$/.test(a)) { me = null; render(); return; }
+  me = { a, ...(data && data.scores[a] || { cut: [], kyc: false }) }; $("addr").value = a; if (location.hash.slice(1).toLowerCase() !== a) history.replaceState(null, "", "#" + a);
+  $("msg").textContent = data && data.scores[a] ? "" : "No facets yet for this wallet. Start with the next facet; scores update every 10 minutes."; render(); }
+$("who").addEventListener("submit", e => { e.preventDefault(); const a = $("addr").value.trim(); if (!/^0x[0-9a-fA-F]{40}$/.test(a)) { $("msg").textContent = "That isn’t a 0x address."; return } pick(a); });
+$("connect").addEventListener("click", async () => { if (!window.ethereum) { $("msg").textContent = "No wallet found. Paste your address instead."; return } try { const [a] = await ethereum.request({ method: "eth_requestAccounts" }); pick(a) } catch(e) { $("msg").textContent = "Your wallet didn’t share an address." } });
+addEventListener("hashchange", () => pick(location.hash.slice(1)));
+applyTheme(); load(); setInterval(load, 300000);
+}
+</script>
+</body></html>
