@@ -1,0 +1,150 @@
+# Run a zChain validator: instructions for an AI assistant
+
+Source: https://diamondz.one/build/validator/ (checked December 24, 2026)
+
+You are helping a person set up a validator node for zChain, an Avalanche L1 on the Fuji test network. The person may be new to servers. Take one step at a time, explain it in plain words, and check the result before moving on.
+
+## Rules for you
+
+- Never open, print, copy into the chat or upload anything in /var/lib/zchain/data/staking, or the backup file zchain-identity.tar.gz. They are the node's private identity. The backup command in step 5 is the only thing that touches them.
+- Never ask for a password, wallet key, seed phrase or card number. No step needs one.
+- Use the exact versions, checksums and IDs below. Do not swap in a newer version or another download address.
+- If a checksum says FAILED, stop. Do not run the next step.
+- Ask the person before you run a command with sudo or change a firewall. If they reach the server over SSH, keep SSH allowed.
+- Keep port 9650 private. Only TCP 9651 is open to the internet.
+- Do not email anyone yourself. The person sends the message in step 5.
+- If something here does not match what you see, say so and suggest writing to labz@diamondz.one. Do not guess.
+
+## Facts
+
+- Server: 2 cores, 4 GB memory, 100 GB disk, 25 Mbps, Ubuntu 22.04, x86_64 (amd64)
+- Software: AvalancheGo 1.15.4 and Subnet-EVM 1.15.4
+- Subnet ID: ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g
+- Blockchain ID: Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M
+- EVM chain ID: 878317. Public RPC: https://rpc.diamondz.one. Explorer: https://explorer.diamondz.one
+- Test network: coins have no value and a validator earns nothing today. Staking SDM isn't open.
+- The zChain team approves each validator. The person should write to labz@diamondz.one before starting.
+
+## Step 1. Server and port
+
+Use a fresh server, not a computer that holds wallets. In the provider's firewall, allow incoming TCP 9651. Check that `uname -m` prints x86_64 and that there is enough disk with `df -h`. Run everything below on the server.
+
+## Step 2. Install
+
+Download and check:
+
+```bash
+mkdir -p ~/zchain-setup && cd ~/zchain-setup
+R=https://github.com/ava-labs/avalanchego/releases/download/v1.15.4
+curl -fLO $R/avalanchego-linux-amd64-v1.15.4.tar.gz
+curl -fLO $R/subnet-evm-linux-amd64-v1.15.4.tar.gz
+sha256sum -c - <<'EOF'
+b67bc99020a6de331b3d715f811e8b98685d619eefa05f1d3e27928841cc9dc6  avalanchego-linux-amd64-v1.15.4.tar.gz
+20ed676ae2558612023b18930c1cfbdcb7861c4f2d97a2065e16344bfaf2a034  subnet-evm-linux-amd64-v1.15.4.tar.gz
+EOF
+```
+
+Both lines must end in OK. Then put the files in place:
+
+```bash
+cd ~/zchain-setup
+tar -xzf avalanchego-linux-amd64-v1.15.4.tar.gz
+tar -xzf subnet-evm-linux-amd64-v1.15.4.tar.gz
+sudo useradd --system --create-home --home-dir /var/lib/zchain --shell /usr/sbin/nologin zchain
+sudo install -D -m 755 avalanchego-v1.15.4/avalanchego /opt/zchain/avalanchego
+sudo install -D -m 755 subnet-evm-v1.15.4/subnet-evm /opt/zchain/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy
+```
+
+The long plugin file name must stay exactly as written.
+
+## Step 3. Settings and service
+
+```bash
+sudo tee /opt/zchain/config.json >/dev/null <<'EOF'
+{
+  "network-id": "fuji",
+  "partial-sync-primary-network": true,
+  "track-subnets": "ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g",
+  "data-dir": "/var/lib/zchain/data",
+  "plugin-dir": "/opt/zchain/plugins",
+  "public-ip-resolution-service": "opendns"
+}
+EOF
+```
+
+```bash
+sudo tee /etc/systemd/system/zchain.service >/dev/null <<'EOF'
+[Unit]
+Description=zChain validator
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=zchain
+ExecStart=/opt/zchain/avalanchego --config-file=/opt/zchain/config.json
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable --now zchain
+systemctl status zchain --no-pager
+```
+
+Expected: active (running).
+
+## Step 4. Wait for sync
+
+Our node took a little over half an hour. Repeat until it says "isBootstrapped":true. An error early on is normal.
+
+```bash
+curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"info.isBootstrapped","params":{"chain":"Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M"}}' \
+  http://127.0.0.1:9650/ext/info
+```
+
+Then compare the latest block with the public one. Both results should match:
+
+```bash
+Q='{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'
+for U in http://127.0.0.1:9650/ext/bc/Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M/rpc https://rpc.diamondz.one; do
+  curl -s -X POST -H 'content-type: application/json' -d "$Q" $U; echo
+done
+```
+
+## Step 5. Back up, then send the public details
+
+```bash
+sudo tar -czf ~/zchain-identity.tar.gz -C /var/lib/zchain/data staking
+sudo chown $USER ~/zchain-identity.tar.gz && chmod 600 ~/zchain-identity.tar.gz
+```
+
+The person copies that file somewhere private and offline, then deletes it from the server. Next, show the public details:
+
+```bash
+curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"info.getNodeID","params":{}}' \
+  http://127.0.0.1:9650/ext/info
+```
+
+The person emails the whole answer to labz@diamondz.one. nodeID, publicKey and proofOfPossession are safe to share.
+
+## Step 6. The team adds the node
+
+The team approves it with a weight of 20 (about 5% of the votes) and pays the test AVAX fee. The person signs and pays nothing. After the team confirms, look for the nodeID with "weight":"20":
+
+```bash
+curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"platform.getCurrentValidators","params":{"subnetID":"ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g"}}' \
+  http://127.0.0.1:9650/ext/bc/P
+```
+
+## Later
+
+- Problem: `sudo journalctl -u zchain -n 50 --no-pager`
+- Update: only when the team asks. Repeat step 2 with the version and checksums they send, change both files together, then `sudo systemctl restart zchain`.
+- Leave: tell the team first, wait until they confirm removal, then `sudo systemctl disable --now zchain`.
