@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run a zChain validator</title>
+<meta name="description" content="Run a validator for zChain, our Avalanche L1 testnet: the server you need, every command, what to send us, backup, updates and leaving.">
+<link rel="canonical" href="https://diamondz.one/build/validator/"><meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/build/validator/"><meta property="og:title" content="Run a zChain validator">
+<meta property="og:description" content="One small server, about an hour, every command included."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/zchain-coin-64.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--vel:#F4F4F0;--ink:#1E2229;--pen:#2F6FDB;--red:#D93A22;--rule:#C9CDD3;--mute:#5D6470}
+body{margin:0;background:var(--vel);color:var(--ink);font:18px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(rgba(47,111,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,219,.07) 1px,transparent 1px);background-size:24px 24px}
+.w{max-width:1240px;margin:0 auto;padding-left:16px;padding-right:16px}a{color:inherit;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px}.top>a{font:700 26px "IBM Plex Sans Condensed",sans-serif;text-decoration:none}.top nav{display:flex;gap:20px;font:500 14px "IBM Plex Mono",monospace}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover{color:var(--red)}
+.frame{border:2px solid var(--ink);margin:20px 0 0;background:rgba(244,244,240,.86)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-bottom:2px solid var(--ink)}.hero>div{padding:36px 28px;border-right:2px solid var(--ink)}.hero svg{padding:22px}
+h1{font:700 clamp(42px,5.4vw,70px)/.98 "IBM Plex Sans Condensed",sans-serif;letter-spacing:-.02em;margin:0 0 18px}h2{font:700 30px/1.1 "IBM Plex Sans Condensed",sans-serif;margin:0 0 10px}
+p{margin:0 0 14px;max-width:68ch}.lede{font-size:21px;line-height:1.45}
+svg{width:100%;height:auto;display:block}svg text{font:500 14px "IBM Plex Mono",monospace;fill:var(--ink)}svg .big{font:600 30px "IBM Plex Mono",monospace}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:2px solid var(--ink)}dl div{padding:16px 28px}dl div+div{border-left:1px solid var(--rule)}dt{color:var(--mute)}dd{margin:2px 0 0;font-weight:700;font-size:20px;line-height:1.2}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:34px 28px;border-bottom:1px solid var(--rule)}
+.no{width:40px;height:40px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 18px "IBM Plex Mono",monospace}
+.code{position:relative;margin:14px 0 18px;border:1.5px solid var(--ink);background:#fff}.code span{position:absolute;top:12px;left:16px;color:var(--mute);font-size:16px}
+.code button{position:absolute;top:0;right:0;min-height:44px;padding:0 16px;border:0;border-left:1.5px solid var(--ink);background:var(--ink);color:var(--vel);font:600 14px "IBM Plex Mono",monospace;cursor:pointer}
+pre{margin:0;padding:58px 16px 16px;overflow-x:auto;font:14px/1.6 "IBM Plex Mono",ui-monospace,monospace}code{font:15px "IBM Plex Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+button:focus-visible,a:focus-visible,pre:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+ul{padding-left:20px;margin:0 0 14px;max-width:66ch}li{margin:6px 0}.never{border:2px solid var(--red);padding:16px 18px 4px;margin:18px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;padding:34px 28px}footer{padding-top:18px;padding-bottom:40px;color:var(--mute);font-size:16px}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.hero>div{border-right:0;border-bottom:1px solid var(--rule);padding:26px 16px}dl{grid-template-columns:repeat(2,minmax(0,1fr))}dl div{padding:14px 16px}dl div+div{border-left:0}.step{grid-template-columns:minmax(0,1fr);padding:28px 16px}.two{padding:28px 16px}}
+</style></head><body>
+<header class="w top"><a href="/">zChain</a><nav><a href="/build/">Build</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav></header>
+<main class="w"><div class="frame"><div class="hero"><div><h1>Run a zChain validator</h1>
+<p class="lede">You keep one small server online. It checks every zChain block and votes on it. You need about an hour, most of it waiting, and no money or wallet.</p>
+<p>zChain is an Avalanche chain on the Fuji test network. Today one node, ours, runs it. Yours would be the second, and the first run by someone else.</p><p><b>Write to us before you start</b> at <a href="mailto:labz@diamondz.one?subject=Running%20a%20zChain%20validator">labz@diamondz.one</a>. We approve each validator ourselves.</p></div>
+<svg viewBox="0 0 420 330" role="img" aria-label="A diamond showing voting power: zChain's node has 404 of 424, about 95 percent. Your node starts with 20, about 5 percent."><path d="M120 50H300L370 120 210 290 50 120Z" fill="#fff" stroke="#1E2229" stroke-width="2.5"/><path d="M300 50 370 120H290L265 50Z" fill="#D93A22"/><path d="M50 120H370M120 50 150 120 210 290 290 120 265 50" fill="none" stroke="#1E2229" stroke-width="1.6"/><text class="big" x="220" y="165" text-anchor="middle">404</text><text x="220" y="188" text-anchor="middle">our node</text><text class="big" x="372" y="62">20</text><text x="372" y="84">yours</text><text x="210" y="320" text-anchor="middle">Voting power at the start: about 95% and 5%</text></svg></div>
+<dl><div><dt>Server</dt><dd>2 cores, 4 GB memory, 100 GB disk</dd></div><div><dt>System</dt><dd>Ubuntu 22.04, Intel or AMD (64-bit)</dd></div><div><dt>Internet</dt><dd>25 Mbps, port 9651 open</dd></div><div><dt>Your cost</dt><dd>The server only</dd></div></dl>
+<section class="step"><div class="no">1</div><div><h2>Get a server and open one port</h2>
+<p>Any cloud server or home machine that stays on works. Use a fresh one, not a computer that holds your wallets.</p>
+<p>In your provider's firewall, allow incoming TCP on port <b>9651</b>. Other validators reach you there. Leave port 9650 closed: it controls the node and stays private on the server.</p>
+<p>Log in to the server and run every command below there.</p></div></section>
+<section class="step"><div class="no">2</div><div><h2>Install the node</h2>
+<p>This downloads Avalanche's official node software and its chain plugin, version 1.15.4, the same version we run. The last lines check both files against their published checksums.</p>
+<div class="code"><span>Download and check</span><button>Copy</button><pre tabindex="0">mkdir -p ~/zchain-setup &amp;&amp; cd ~/zchain-setup
+R=https://github.com/ava-labs/avalanchego/releases/download/v1.15.4
+curl -fLO $R/avalanchego-linux-amd64-v1.15.4.tar.gz
+curl -fLO $R/subnet-evm-linux-amd64-v1.15.4.tar.gz
+sha256sum -c - &lt;&lt;'EOF'
+b67bc99020a6de331b3d715f811e8b98685d619eefa05f1d3e27928841cc9dc6  avalanchego-linux-amd64-v1.15.4.tar.gz
+20ed676ae2558612023b18930c1cfbdcb7861c4f2d97a2065e16344bfaf2a034  subnet-evm-linux-amd64-v1.15.4.tar.gz
+EOF</pre></div>
+<p>Both lines must end in <b>OK</b>. If one says FAILED, stop there and tell us.</p>
+<div class="code"><span>Put the files in place</span><button>Copy</button><pre tabindex="0">cd ~/zchain-setup
+tar -xzf avalanchego-linux-amd64-v1.15.4.tar.gz
+tar -xzf subnet-evm-linux-amd64-v1.15.4.tar.gz
+sudo useradd --system --create-home --home-dir /var/lib/zchain --shell /usr/sbin/nologin zchain
+sudo install -D -m 755 avalanchego-v1.15.4/avalanchego /opt/zchain/avalanchego
+sudo install -D -m 755 subnet-evm-v1.15.4/subnet-evm /opt/zchain/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy</pre></div>
+<p>The long name on the last line is how the node recognizes zChain's plugin. Keep it exactly.</p></div></section>
+<section class="step"><div class="no">3</div><div><h2>Point it at zChain and start it</h2>
+<div class="code"><span>Settings</span><button>Copy</button><pre tabindex="0">sudo tee /opt/zchain/config.json &gt;/dev/null &lt;&lt;'EOF'
+{
+  "network-id": "fuji",
+  "partial-sync-primary-network": true,
+  "track-subnets": "ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g",
+  "data-dir": "/var/lib/zchain/data",
+  "plugin-dir": "/opt/zchain/plugins",
+  "public-ip-resolution-service": "opendns"
+}
+EOF</pre></div>
+<div class="code"><span>Keep it running, also after a restart</span><button>Copy</button><pre tabindex="0">sudo tee /etc/systemd/system/zchain.service &gt;/dev/null &lt;&lt;'EOF'
+[Unit]
+Description=zChain validator
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=zchain
+ExecStart=/opt/zchain/avalanchego --config-file=/opt/zchain/config.json
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable --now zchain
+systemctl status zchain --no-pager</pre></div>
+<p>You should see <b>active (running)</b>.</p></div></section>
+<section class="step"><div class="no">4</div><div><h2>Wait for it to catch up</h2>
+<p>The node first reads Avalanche's list of validators, then zChain itself. Ours took a little over half an hour.</p>
+<div class="code"><span>Is it caught up?</span><button>Copy</button><pre tabindex="0">curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"info.isBootstrapped","params":{"chain":"Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M"}}' \
+  http://127.0.0.1:9650/ext/info</pre></div>
+<p>Repeat until it says <code>"isBootstrapped":true</code>. An error early on is normal. Then compare your copy with ours:</p>
+<div class="code"><span>Same latest block?</span><button>Copy</button><pre tabindex="0">Q='{"jsonrpc":"2.0","id":1,"method":"eth_blockNumber","params":[]}'
+for U in http://127.0.0.1:9650/ext/bc/Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZfxZ7K2M/rpc https://rpc.diamondz.one; do
+  curl -s -X POST -H 'content-type: application/json' -d "$Q" $U; echo
+done</pre></div>
+<p>Both lines should show the same <code>result</code>.</p></div></section>
+<section class="step"><div class="no">5</div><div><h2>Back up your node's identity, then send us its public details</h2>
+<p>Three files make your node yours. Without them, a rebuilt server is a different node and has to be approved again.</p>
+<div class="code"><span>Make a backup file</span><button>Copy</button><pre tabindex="0">sudo tar -czf ~/zchain-identity.tar.gz -C /var/lib/zchain/data staking
+sudo chown $USER ~/zchain-identity.tar.gz &amp;&amp; chmod 600 ~/zchain-identity.tar.gz</pre></div>
+<p>Copy <code>zchain-identity.tar.gz</code> to somewhere private and offline, then delete it from the server.</p>
+<div class="code"><span>Show the public details</span><button>Copy</button><pre tabindex="0">curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"info.getNodeID","params":{}}' \
+  http://127.0.0.1:9650/ext/info</pre></div>
+<p>Email the whole answer to labz@diamondz.one. It holds your <code>nodeID</code>, <code>publicKey</code> and <code>proofOfPossession</code>, and all three are safe to share.</p>
+<div class="never"><p><b>Never send the backup file or anything from the <code>staking</code> folder.</b> We will never ask for those, or for a password, a wallet key or access to your server.</p></div></div></section>
+<section class="step"><div class="no">6</div><div><h2>We add you</h2>
+<p>We check that your node answers, approve it on zChain's validator list with a weight of 20, and pay its test AVAX fee to Avalanche. You don't sign or pay for anything. When we tell you it's done, look for yourself:</p>
+<div class="code"><span>Am I on the list?</span><button>Copy</button><pre tabindex="0">curl -s -X POST -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"platform.getCurrentValidators","params":{"subnetID":"ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g"}}' \
+  http://127.0.0.1:9650/ext/bc/P</pre></div>
+<p>Find your <code>nodeID</code> with <code>"weight":"20"</code>. You're a zChain validator.</p></div></section>
+<section class="two"><div><h2>Looking after it</h2><ul>
+<li><b>Stay online.</b> Short restarts are fine. At this weight zChain keeps going without you.</li>
+<li><b>Update when we ask.</b> Repeat step 2 with the new version and checksums we send, then run <code>sudo systemctl restart zchain</code>. Always change both files together.</li>
+<li><b>Something wrong?</b> Email us the last lines of <code>sudo journalctl -u zchain -n 50 --no-pager</code>.</li></ul></div>
+<div><h2>Leaving</h2><p>Leave whenever you like. Tell us first so we can take you off the list, then run <code>sudo systemctl disable --now zchain</code>.</p>
+<h2>What this is and isn't</h2><p>This is a test network. The coins have no value and running a validator pays nothing today. Staking SDM to become a validator is being tested and isn't open.</p></div></section>
+</div></main>
+<footer class="w">Chain ID 878317. Explorer: <a href="https://explorer.diamondz.one">explorer.diamondz.one</a>. Hardware figures are Avalanche's minimums for a validator of its own chain, from its <a href="https://build.avax.network/docs/nodes/system-requirements">system requirements</a>. Checked against our node on December 24, 2026.</footer>
+<script>{document.querySelectorAll('.code button').forEach(b=>b.addEventListener('click',async()=>{const p=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)}))}</script>
+</body></html>
