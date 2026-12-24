@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A jury for scam coins. · zChain Journal</title><meta name="description" content="Someone reports a token on Avalanche. A jury on zChain votes in secret. The verdict travels back and settles the bounty. Today it ran from end to end on testnet."><link rel="canonical" href="https://diamondz.one/journal/a-jury-for-scam-coins/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://diamondz.one/journal/a-jury-for-scam-coins/"><meta property="og:title" content="A jury for scam coins. · zChain Journal"><meta property="og:description" content="Someone reports a token on Avalanche. A jury on zChain votes in secret. The verdict travels back and settles the bounty. Today it ran from end to end on testnet.">
+<meta property="og:image" content="https://diamondz.one/journal/a-jury-for-scam-coins/card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="alternate" type="application/rss+xml" title="zChain Journal" href="https://diamondz.one/journal/feed.xml"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170'%3E%3Cpath d='M48 8h104l44 46-96 108L4 54z' fill='%232a1846'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--paper:#ede7f3;--ink:#2a1846;--deep:#160a28;--ember:#ff7a3d;--mute:#5b4b73;--line:#cbbfd9}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif}
+a{color:inherit}a:focus-visible,.btn:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .brand{font:italic 400 28px/1 Fraunces,Georgia,serif;text-decoration:none}nav .links{display:flex;gap:26px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px}nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+.kick{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#b4471a}
+article{max-width:720px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
+article h1{font:300 clamp(44px,6.2vw,84px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:18px 0 24px}
+.dek{font:italic 300 clamp(20px,2.2vw,25px)/1.45 Fraunces,Georgia,serif;color:var(--mute);margin:0 0 28px}
+.by{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:14px 0;border-block:1px solid var(--line);margin-bottom:44px}
+article h2{font:400 clamp(26px,2.8vw,34px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:52px 0 14px}
+article p{margin:0 0 20px}article ul{margin:0 0 24px;padding:0;list-style:none;border-top:1px solid var(--line)}
+article li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
+article li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;background:var(--ember)}
+article p a,article li a{text-decoration-color:var(--ember);text-underline-offset:3px;overflow-wrap:anywhere}
+.cta{margin-top:40px}.more{border-top:1px solid var(--line);margin-top:72px;padding-top:28px}
+.more h3{font:italic 400 22px Fraunces,serif;margin:0 0 12px}.more a{display:block;padding:10px 0;font:400 22px/1.25 Fraunces,serif;text-decoration:none}
+.more a:hover{color:var(--ember)}
+.list{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
+.list h1{font:300 clamp(56px,8vw,128px)/.95 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0 0 18px}
+.list .lede{max-width:560px;color:var(--mute);margin:0 0 56px;font-size:18px}
+.entries{border-top:1.5px solid var(--ink)}
+.entry{display:grid;grid-template-columns:160px minmax(0,1fr) 120px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.entry time,.entry .rt{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:10px}
+.entry .rt{text-align:right}.entry b{display:block;font:300 clamp(30px,3.4vw,46px)/1.05 Fraunces,serif;letter-spacing:-.02em}
+.entry p{margin:10px 0 0;color:var(--mute);max-width:680px}.entry:hover b{color:var(--ember)}
+.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:88px;padding-top:28px;border-top:1px solid var(--line)}
+.press h2{font:400 30px/1.1 Fraunces,serif;margin:0 0 12px}.press p{margin:0 0 12px;color:var(--mute)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}.entry .rt{text-align:left;padding-top:0}.press{grid-template-columns:minmax(0,1fr)}}</style></head><body><nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/" aria-current="page">Journal</a><a href="/#receipts">Receipts</a></div></nav>
+<article><div class="kick">Scam Mercenaries on zChain</div><h1>A jury for scam coins.</h1><p class="dek">Someone reports a token on Avalanche. A jury on zChain votes in secret. The verdict travels back and settles the bounty. Today it ran from end to end on testnet.</p>
+<div class="by"><span>zChain Journal</span><time datetime="2026-12-24">December 24, 2026</time><span>2 min read</span></div>
+<p>Anyone can copy a coin’s name and ticker in a minute. The people who spot the copy first usually get nothing for it but an argument. We think finding a scam is work, and that calling something a scam should take more than one person’s word. So we built a place for both: a bounty desk, and a jury.</p>
+<p>It runs on testnet with test money, and today it handled its first cases from start to finish.</p>
+<h2>How a case works</h2>
+<ul><li><b>Report.</b> The person reporting, a Merc, puts down a small stake and names the token, with evidence.</li><li><b>Carry.</b> Avalanche’s own messaging takes the case from its C-Chain test network to zChain.</li><li><b>Seal.</b> Jurors vote in secret. Each vote is sealed, so nobody can copy a neighbor.</li><li><b>Open.</b> The votes are revealed together. More than two thirds of the jury has to agree.</li><li><b>Settle.</b> The verdict travels back. If it’s a scam, the Merc gets the stake back plus the bounty. If the report was wrong, the stake goes into the pool for the next case. If the jury can’t agree, the stake goes home.</li></ul>
+<h2>Three cases, three endings</h2>
+<p>We played every part ourselves, to see whether the machine holds.</p>
+<ul><li><b>A copied token.</b> Three of four jurors said scam. The Merc was paid. We also crashed our own script on purpose halfway through, and the case picked up where it stopped.</li><li><b>A wrong report.</b> Three of four said it wasn’t a scam. The Merc lost the stake.</li><li><b>A split jury.</b> Two against two. No bounty, and the stake went back.</li></ul>
+<p>Each case took under three minutes, and the desk’s balance matched what it owed at the end.</p>
+<h2>What a fair jury still needs</h2>
+<p>A working machine isn’t a fair court yet. Before real money goes near it, we have to solve a few things in the open.</p>
+<ul><li><b>Jurors who aren’t us.</b> Today’s four jurors were our own test wallets.</li><li><b>Proof that someone was hurt.</b> Otherwise a person could make a bad coin, report it and collect.</li><li><b>More than one validator.</b> zChain has one today, and it’s ours. A verdict is only as independent as the chain it’s written on.</li></ul>
+<h2>Next: validators who stake SDM</h2>
+<p>That last one is what we’re working on now. The plan is for people to lock SDM, run a zChain validator and get their SDM back when they stop.</p>
+<p>We rehearsed it on a private copy of Avalanche’s test network, using our real validator list. The rehearsal was worth it: with the standard setup, one large holder could have pushed every other validator out at once. So we wrote a gate that sits in front of the list. It’s designed so that new validators are approved at first, join one at a time, and always get their stake back.</p>
+<p>Staking isn’t open yet. The contracts are in review, and testnet comes first.</p>
+<h2>Check it yourself</h2>
+<ul><li><b>The bounty desk (Fuji C-Chain):</b> <a href="https://testnet.snowtrace.io/address/0xC0a6FBbe088de391b6a80A56B3473973F1f6a75C" rel="noopener">0xC0a6FBbe088de391b6a80A56B3473973F1f6a75C</a></li><li><b>The jury (zChain):</b> <a href="https://explorer.diamondz.one/address/0x02612F9A15E93675b468a4D6A5ddAaB339d817AF" rel="noopener">0x02612F9A15E93675b468a4D6A5ddAaB339d817AF</a></li></ul>
+<p>Want to sit on the jury, or run a validator when staking opens on testnet? Tell us on <a href="https://x.com/DiamondzShadoM" rel="noopener">X</a>.</p>
+<p class="cta"><a class="btn" href="https://diamondz.one/build/">Build on zChain →</a></p>
+<div class="more"><h3>More from the Journal</h3><a href="/journal/zchain-is-live-on-avalanche/">zChain is live.</a><a href="/journal/one-chain-for-everything-we-build/">One chain for everything we build.</a><a href="/journal/a-zero-knowledge-proof-on-stellar/">A zero-knowledge proof, checked on Stellar.</a><a href="/journal/dont-dump-it-bond-it/">Don’t dump it. Bond it.</a><a href="/journal/a-coin-backed-by-nvidia/">A new coin, backed by Nvidia.</a><a href="/journal/give-to-causes-you-can-check/">A gift should travel like a sealed letter.</a><a href="/journal/">All articles →</a></div></article><footer><span>zChain · Doggy Diamondz · Solidara · Crypto 4 A Cause</span><span><a href="/journal/feed.xml">RSS</a> · <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a></span></footer></body></html>
