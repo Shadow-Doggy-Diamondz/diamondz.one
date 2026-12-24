@@ -30,8 +30,8 @@ The contract works in our tests. It isn't live yet, and it only means something 
 
 ## Where it goes next
 
-- **Creators prove their numbers from anywhere.** With zkTLS, a creator can prove their YouTube or Spotify stats straight from the platform's own dashboard, without handing us a password, and put them on zChain.
-- **More platforms for fans.** TikTok quests around fans' own videos, after ShadowTV and Twitch.
+- **Creators prove their own numbers.** We're researching ways for a creator to prove their stats from other platforms without handing us a password. Each platform has its own rules about its data, so we'll add them one at a time, as those rules allow.
+- **More places to test.** ShadowTV comes first, because there we can count for ourselves.
 - **Rights that travel with the work.** A record on zChain of who made a show or a track, and who shares in what it earns.
 
 Media has always been counted. Until now, the counting happened behind someone else's door. On zChain it's in the open, and soon it won't be just us counting.
