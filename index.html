@@ -82,6 +82,16 @@ nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
 .ticket code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
 .ticket .end{margin:16px 0 18px;font:italic 400 17px Fraunces,serif}
 
+/* chainlink */
+.cl{grid-column:1/-1;border-top:1px solid var(--line);padding-top:36px;display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1fr);gap:40px 56px;align-items:start}
+.cl .mark{width:250px;max-width:none;height:auto;display:block;margin:-76px 0 -78px -45px;pointer-events:none}
+.cl h3{font:400 28px/1.15 Fraunces,serif;margin:0 0 10px}
+.cl p{margin:0 0 14px}
+.cl a.t{font-weight:600;text-underline-offset:4px}
+.cl .badges{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:20px}
+.cl .badges img{height:60px;width:auto;display:block}
+@media(max-width:900px){.cl{grid-template-columns:minmax(0,1fr);gap:28px}.cl .badges{grid-column:auto}}
+
 /* this week */
 .week{background:var(--ember);color:var(--deep)}
 .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
@@ -333,6 +343,12 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
   <div>
    <div class="tabs" role="tablist" id="tabs"></div>
    <div class="ticket" role="tabpanel" id="ticket"></div>
+  </div>
+  <div class="cl" id="chainlink">
+   <img class="mark" src="/assets/chainlink/chainlink-logo-blue.svg" width="385" height="317" alt="Chainlink">
+   <div><h3>Chainlink runs the check.</h3><p>Three of our baskets, Global Growth, Global Shield and Base Growth, are rebalanced by workflows on the Chainlink Runtime Environment (CRE). The code is public.</p><a class="t" href="https://github.com/DiamondzShadow/doggy-diamondz-rebalance-workflow" target="_blank" rel="noopener">Read the workflow code</a></div>
+   <div><h3>SDM is in Chainlink's directory.</h3><p>Our token moves between six networks over Chainlink CCIP: Arbitrum, Avalanche, Base, OP Mainnet, Polygon and Robinhood Chain.</p><a class="t" href="https://docs.chain.link/ccip/directory/mainnet/token/SDM" target="_blank" rel="noopener">See the SDM listing</a></div>
+   <div class="badges"><a href="https://chain.link/data-feeds" target="_blank" rel="noopener"><img src="/assets/chainlink/market-data-secured.svg" width="730" height="200" alt="Market data secured with Chainlink"></a><a href="https://chain.link/cross-chain" target="_blank" rel="noopener"><img src="/assets/chainlink/ccip-secured.svg" width="292" height="80" alt="CCIP secured with Chainlink"></a></div>
   </div>
   </div>
  </div>
