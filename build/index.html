@@ -151,8 +151,8 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
    <li><b>Talk to us:</b> labz@diamondz.one (<a href="mailto:labz@diamondz.one?subject=Building%20on%20zChain">email</a>) or <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a> on X. Updates in the <a href="/journal/">zChain Journal</a>.</li>
   </ol></div>
   <div style="display:flex;flex-direction:column;gap:22px">
-   <div class="wo"><div class="h"><span>WORK ORDER · TEST ZCHN</span><span>5 ZCHN / wallet / day</span></div>
-    <form id="faucet"><label for="fa">Deliver to address</label><input id="fa" placeholder="0x…" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" type="submit" id="fgo">Issue 5 ZCHN</button><button class="btn o" type="button" id="fmine">Use my wallet</button></div><p id="fout" role="status"></p></form></div>
+   <div class="wo"><div class="h"><span>WORK ORDER · TEST COINS</span><span>5 ZCHN / day + 0.002 AVAX once</span></div>
+    <form id="faucet"><label for="fa">Deliver to address</label><input id="fa" placeholder="0x…" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" type="submit" id="fgo">Issue test coins</button><button class="btn o" type="button" id="fmine">Use my wallet</button></div><p id="fout" role="status"></p></form></div>
    <div class="wo"><div class="h"><span>INSPECTION · KYC</span><span>no personal data</span></div>
     <form id="kyc"><label for="ka">Is this wallet verified on zChain?</label><input id="ka" placeholder="0x…" autocomplete="off" spellcheck="false"><div class="row"><button class="btn" type="submit">Inspect</button></div><p id="kout" role="status"></p></form></div>
   </div>
@@ -211,7 +211,7 @@ async function slow(){try{const[p,at]=await read.price();$("i-price").textConten
 tick();slow();setInterval(tick,3000);setInterval(slow,60000);
 
 /* revision schedule */
-const REVS=[["A","Dec 23","Chain, own validator, public and builder RPCs, Blockscout explorer","live"],["B","Dec 23","USDC in from Fuji C-Chain and from Base Sepolia (Chainlink CCIP)","live"],["C","Dec 23","Chainlink AVAX/USD hourly; KYC once, recognized on zChain","live"],["D","Dec 23","Faucet: 5 ZCHN per wallet per day","live"],
+const REVS=[["A","Dec 23","Chain, own validator, public and builder RPCs, Blockscout explorer","live"],["B","Dec 23","USDC in from Fuji C-Chain and from Base Sepolia (Chainlink CCIP)","live"],["C","Dec 23","Chainlink AVAX/USD hourly; KYC once, recognized on zChain","live"],["D","Dec 23","Faucet: 5 ZCHN per wallet per day, plus 0.002 test AVAX once","live"],
  ["E","This week","Verified organizations from Crypto 4 A Cause (checked by Didit) recognized on zChain; ETH and BTC prices","next"],["F","January","A second validator, so zChain survives one node going down","next"],["G","January","First app: a Solidara test bond in USDC, verified wallets only","plan"],["H","Later","SDM becomes zChain’s gas coin","plan"],["I","Before mainnet","Independent audits; a multisig holds every admin key. Nothing holds real money before both","req"]];
 const ST={live:["SHIPPED","s-live"],next:["NEXT","s-next"],plan:["PLANNED","s-plan"],req:["REQUIRED","s-req"]};
 $("revs").innerHTML=REVS.map(r=>`<tr><td class="m">${r[0]}</td><td class="m">${r[1]}</td><td>${r[2]}</td><td><span class="stamp ${ST[r[3]][1]}">${ST[r[3]][0]}</span></td></tr>`).join("");
@@ -250,9 +250,9 @@ $("addnet").addEventListener("click",async()=>{const m=$("addmsg"),w=pickWallet(
   m.textContent=`zChain is in ${w.info.name}.`}
  catch(e){m.textContent=e&&e.code===4001?`${w.info.name} cancelled it. If no window opened, another wallet extension may be answering: try Connect wallet above.`:`${w.info.name} said no (${String(e&&e.message||e).slice(0,80)}). Chain ID 878317, RPC https://rpc.diamondz.one.`}});
 $("fmine").addEventListener("click",async()=>{const w=pickWallet();if(!w)return;try{const[a]=await w.provider.request({method:"eth_requestAccounts"});if(a)$("fa").value=a}catch(e){}});
-$("faucet").addEventListener("submit",async e=>{e.preventDefault();const o=$("fout");o.style.color="";if(!LIVE){o.textContent="Preview: the live page sends 5 ZCHN here.";return}o.textContent="Issuing…";$("fgo").disabled=true;
+$("faucet").addEventListener("submit",async e=>{e.preventDefault();const o=$("fout");o.style.color="";if(!LIVE){o.textContent="Preview: the live page sends test coins here.";return}o.textContent="Issuing…";$("fgo").disabled=true;
  try{const r=await fetch("/api/faucet",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({address:$("fa").value.trim()})});const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.tx){o.textContent="Issued 5 ZCHN · ";const l=document.createElement("a");l.href="https://explorer.diamondz.one/tx/"+encodeURIComponent(j.tx);l.rel="noopener";l.textContent="see the receipt";o.append(l)}
+  if(r.ok&&(j.tx||j.avaxTx)){o.textContent="Issued ";[[j.tx,"5 ZCHN on zChain","https://explorer.diamondz.one/tx/"],[j.avaxTx,"0.002 test AVAX on Fuji","https://testnet.snowtrace.io/tx/"]].filter(x=>x[0]).forEach((x,i)=>{if(i)o.append(" and ");const l=document.createElement("a");l.href=x[2]+encodeURIComponent(x[0]);l.rel="noopener";l.textContent=x[1];o.append(l)});o.append(".")}
   else{o.style.color="var(--red)";o.textContent=j.error||"The faucet didn't answer. Try again in a minute."}}catch(_){o.style.color="var(--red)";o.textContent="The faucet didn't answer. Try again in a minute."}$("fgo").disabled=false});
 $("kyc").addEventListener("submit",async e=>{e.preventDefault();const a=$("ka").value.trim(),o=$("kout");if(!/^0x[0-9a-fA-F]{40}$/.test(a)){o.style.color="var(--red)";o.textContent="That isn't a 0x address.";return}
  try{const y=await read.kyc(a);o.style.color=y?"#1f7a45":"var(--red)";o.textContent=y?"Passed: verified on zChain.":"Not verified (yet)."}catch(_){o.textContent="Couldn't reach zChain."}});
