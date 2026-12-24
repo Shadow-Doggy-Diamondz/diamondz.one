@@ -10,6 +10,7 @@ import { avalancheFuji } from "thirdweb/chains";
 import { ThirdwebProvider, ConnectButton, useActiveAccount, useActiveWalletChain, useSwitchActiveWalletChain, lightTheme } from "thirdweb/react";
 import { createWallet, inAppWallet } from "thirdweb/wallets";
 import { IdSteps } from "./id.jsx";
+import { JoinSteps } from "./join.jsx";
 
 const client = createThirdwebClient({ clientId: "b1c4d85a2601e8268c98039ccb1de1db" });
 const zchain = defineChain({ id: 878317, name: "zChain Testnet", rpc: "https://rpc.diamondz.one", testnet: true,
@@ -18,7 +19,7 @@ const USDC = getContract({ client, chain: zchain, address: "0x0271468f8c1a09c88f
 const IDPASS = getContract({ client, chain: avalancheFuji, address: "0x6bBbfce818397fBb809b5e82D3c2106B893dDea1" });
 const wallets = [
   inAppWallet({ auth: { options: ["email", "google", "x", "apple", "discord", "telegram", "passkey"] } }),
-  createWallet("io.metamask"), createWallet("core"), createWallet("io.rabby"), createWallet("com.coinbase.wallet"), createWallet("walletConnect"),
+  createWallet("io.metamask"), createWallet("app.core.extension"), createWallet("io.rabby"), createWallet("com.coinbase.wallet"), createWallet("walletConnect"),
 ];
 const ink = "#1E2229", vel = "#F4F4F0", red = "#D93A22";
 const theme = lightTheme({ colors: { accentButtonBg: ink, accentButtonText: vel, primaryButtonBg: ink, primaryButtonText: vel, modalBg: vel, borderColor: ink, accentText: red } });
@@ -26,7 +27,7 @@ const theme = lightTheme({ colors: { accentButtonBg: ink, accentButtonText: vel,
 function Connect() {
   const account = useActiveAccount();
   useEffect(() => { window.dispatchEvent(new CustomEvent("zchain:wallet", { detail: { address: account?.address || null } })); }, [account?.address]);
-  return <ConnectButton client={client} wallets={wallets} chain={zchain} chains={[zchain, avalancheFuji]} theme={theme}
+  return <ConnectButton client={client} wallets={wallets} chain={document.getElementById("join-steps") ? avalancheFuji : zchain} chains={[zchain, avalancheFuji]} theme={theme}
     connectButton={{ label: "Connect wallet", style: { borderRadius: 0, background: ink, color: vel, fontFamily: "IBM Plex Mono, monospace", fontWeight: 600, fontSize: 14, minHeight: 46 } }}
     detailsButton={{ style: { borderRadius: 0, border: `2px solid ${ink}`, background: vel, color: ink } }}
     connectModal={{ size: "compact", title: "Connect to zChain", showThirdwebBranding: false }} appMetadata={{ name: "zChain", url: "https://diamondz.one" }} />;
@@ -62,7 +63,7 @@ function Row() {
 }
 
 // one provider for both spots, so they share the same connection
-const btnEl = document.getElementById("wallet-connect"), rowEl = document.getElementById("wallet-row"), idEl = document.getElementById("id-steps");
-if (idEl) idEl.replaceChildren(); // the static placeholder steps give way to the live ones
+const btnEl = document.getElementById("wallet-connect"), rowEl = document.getElementById("wallet-row"), idEl = document.getElementById("id-steps"), joinEl = document.getElementById("join-steps");
+for (const el of [idEl, joinEl]) el?.replaceChildren(); // the static placeholder steps give way to the live ones
 const host = document.createElement("div"); document.body.appendChild(host);
-createRoot(host).render(<ThirdwebProvider>{btnEl && createPortal(<Connect />, btnEl)}{rowEl && createPortal(<Row />, rowEl)}{idEl && createPortal(<IdSteps client={client} />, idEl)}</ThirdwebProvider>);
+createRoot(host).render(<ThirdwebProvider>{btnEl && createPortal(<Connect />, btnEl)}{rowEl && createPortal(<Row />, rowEl)}{idEl && createPortal(<IdSteps client={client} />, idEl)}{joinEl && createPortal(<JoinSteps client={client} />, joinEl)}</ThirdwebProvider>);
