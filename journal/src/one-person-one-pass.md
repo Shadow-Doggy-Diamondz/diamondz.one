@@ -1,7 +1,7 @@
 ---
 slug: one-person-one-pass
 title: One person, one pass.
-dek: zChain's new building blocks: an ID Pass that proves you're a real person without putting your ID on chain, a quest board that pays fans by rank, and a public log of what fans do.
+dek: zChain's new building blocks: an ID Pass that proves you're a real person without putting your ID on chain, a public log of media activity, and a quest board only verified people can place on.
 date: 2026-12-26
 publish: 2026-12-26T18:00:00Z
 kicker: The upgrades · 2 of 4
@@ -20,18 +20,18 @@ What goes on chain is a yes, and a fingerprint of the check. Your name, photo an
 
 ## The quest board
 
-The quest board is a contract that pays fans for what they do.
+The quest board is a contract that ranks fans on what they do. It's on testnet, so pots are test tokens for now.
 
-- A creator or a brand funds a pot in USDC and sets a rule, such as "listen 30 minutes to my show".
+- A creator funds a pot in testnet USDC and sets a rule, such as "listen 30 minutes to my show".
 - When the quest ends, the top verified fans split the pot by rank, top-heavy, and claim it themselves.
 - An hour after a pot is posted, it's locked: the funder can't pull it back once fans are working for it.
 - Every payout publishes its evidence, so anyone can check who placed and why.
 
-Only verified people can win. Fake accounts can sign up all they like; they never take a paid place.
+Only verified people can place. Fake accounts can sign up all they like; they never take a place on the board.
 
 ## The social log
 
-The social log is where fans' activity becomes public record. Likes, shares, comments and listening sessions are written to zChain every ten minutes as counts, never as content. A comment's text never leaves the app it was written in. Any contract can read the running totals, which is what lets the quest board, and anything else built on zChain, trust them.
+The social log is where fans' activity becomes public record. Likes, shares, comments and listening sessions are written to zChain every ten minutes as counts, never as content. A comment's text never leaves the app it was written in. Any contract can read the running totals, so anything built on zChain can use them. Today our own job writes those counts; the last article this week is about changing that.
 
 ## The details
 
@@ -40,6 +40,8 @@ The social log is where fans' activity becomes public record. Likes, shares, com
 - **Social log:** [0x602b869eEf1C9F0487F31776bad8Af3C4A173394](https://explorer.diamondz.one/address/0x602b869eEf1C9F0487F31776bad8Af3C4A173394)
 - **ID Pass (Fuji C-Chain):** [0x6bBbfce818397fBb809b5e82D3c2106B893dDea1](https://testnet.snowtrace.io/address/0x6bBbfce818397fBb809b5e82D3c2106B893dDea1)
 
-Tomorrow: what this looks like for fans, on ShadowTV.
+Building something? All of it is open to call on testnet: [start here](https://diamondz.one/build/).
+
+Tomorrow: the first app to use it, ShadowTV.
 
 [Get your ID Pass](https://diamondz.one/id/)
