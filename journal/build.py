@@ -128,6 +128,9 @@ def main():
     cards = "--no-cards" not in sys.argv
     arts = sorted((parse(os.path.join(ROOT, "src", f)) for f in os.listdir(os.path.join(ROOT, "src")) if f.endswith(".md")),
                   key=lambda a: (a["date"], a["title"]), reverse=True)
+    # scheduled articles ("publish: 2026-12-25T18:00:00Z") stay out of the site until that time (journal-release.py)
+    now = datetime.now(timezone.utc)
+    arts = [a for a in arts if not a.get("publish") or datetime.fromisoformat(a["publish"].replace("Z", "+00:00")) <= now]
     for a in arts:
         d = os.path.join(ROOT, a["slug"]); os.makedirs(d, exist_ok=True)
         url, img = f"{SITE}/journal/{a['slug']}/", f"{SITE}/journal/{a['slug']}/card.png"
