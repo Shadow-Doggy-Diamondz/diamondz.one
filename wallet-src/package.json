@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build:js": "esbuild src/wallet.jsx --bundle --format=esm --splitting --outdir=../build/wallet --target=es2020 --jsx=automatic --minify --define:process.env.NODE_ENV=\\\"production\\\"",
-    "build": "npm run build:js && node -e \"const fs=require('fs'),c=require('crypto');const v=c.createHash('sha256').update(fs.readFileSync('../build/wallet/wallet.js')).digest('hex').slice(0,10);const p='../build/index.html';fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/wallet\\/wallet\\.js(\\?v=[0-9a-f]+)?\\\"/,'wallet/wallet.js?v='+v+'\\\"'))\""
+    "build": "npm run build:js && node -e \"const fs=require('fs'),c=require('crypto');const v=c.createHash('sha256').update(fs.readFileSync('../build/wallet/wallet.js')).digest('hex').slice(0,10);for(const p of ['../build/index.html','../id/index.html'])fs.writeFileSync(p,fs.readFileSync(p,'utf8').replace(/wallet\\/wallet\\.js(\\?v=[0-9a-f]+)?\\\"/,'wallet/wallet.js?v='+v+'\\\"'))\""
   },
   "dependencies": {
     "react": "18.3.1",

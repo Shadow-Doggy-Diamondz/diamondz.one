@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zChain ID Pass · zChain</title>
+<meta name="description" content="Prove you're a real person once, and every app on zChain can trust it without seeing your ID. Get a pass, do a 2-minute check, send the stamp to zChain.">
+<link rel="canonical" href="https://diamondz.one/id/"><meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/id/"><meta property="og:title" content="zChain ID Pass: one person, one pass">
+<meta property="og:description" content="A real-person stamp on your wallet, checked once with Didit, kept on zChain as a yes, never as your ID."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/brand/zchain-coin-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* Figma ji5Vd1emXmITnBnrkx2Uf9 node 23:2 (owner picked option A "build sheet", 12-24) */
+:root{--vel:#F4F4F0;--ink:#1E2229;--pen:#2F6FDB;--red:#D93A22;--ok:#1F7A45;--rule:#C9CDD3;--mute:#5D6470}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--vel);color:var(--ink);font:16px/1.55 "IBM Plex Sans Condensed",system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(rgba(47,111,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,219,.07) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}.m{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sheet{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 0;gap:16px;flex-wrap:wrap}
+header.top a.b{font:700 26px "IBM Plex Sans Condensed";text-decoration:none;letter-spacing:-.01em}header.top nav{display:flex;gap:20px;flex-wrap:wrap;font:500 13px "IBM Plex Mono"}header.top nav a{text-decoration:none}header.top nav a:hover{text-decoration:underline}
+.wc{min-height:46px;display:inline-flex}
+.frame{border:2px solid var(--ink);margin:28px 0;background:rgba(244,244,240,.9)}
+.title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 26px;border-bottom:2px solid var(--ink);font:600 12px "IBM Plex Mono";letter-spacing:.12em}
+.title span:last-child{color:var(--mute);font-weight:500;letter-spacing:.08em}
+.hero{padding:30px 26px 26px;display:flex;flex-direction:column;gap:14px}
+h1{font:400 clamp(56px,8vw,104px)/.92 "Instrument Serif",Georgia,serif;margin:0;letter-spacing:-.01em}
+.lede{margin:0;max-width:640px;font-size:20px;color:rgba(30,34,41,.82)}
+.wrow{display:grid;grid-template-columns:minmax(0,2.2fr) repeat(4,minmax(0,1fr)) auto;border-top:1.5px solid var(--ink);font:500 12px "IBM Plex Mono";background:#fff}
+.wrow>div{border-right:1.5px solid var(--ink);padding:8px 10px}.wrow>div:last-child{border-right:0}.wrow b{display:block;font:600 14px "IBM Plex Mono";margin-top:2px;overflow-wrap:anywhere}
+.wrow b.ok{color:var(--ok)}.wrow b.bad{color:var(--red)}.wrow .act{display:flex;align-items:center}
+.wrow .act a,.wrow .act button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--ink);color:var(--vel);font:600 13px "IBM Plex Mono";cursor:pointer;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.st{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;border-right:1.5px solid var(--ink)}.st:last-child{border-right:0}
+.st.now{background:#fff}
+.st header{display:flex;justify-content:space-between;align-items:center}
+.st header b{font:600 44px/1 "IBM Plex Sans Condensed"}.st.done header b{color:var(--ok)}.st.now header b{color:var(--red)}.st.later header b{color:var(--mute)}
+.tag{font:600 10px "IBM Plex Mono";letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;color:#fff;background:var(--rule)}
+.st.done .tag{background:var(--ok)}.st.now .tag{background:var(--red)}.st.later .tag{color:var(--ink)}
+.st h3{font:600 24px/1.1 "IBM Plex Sans Condensed";margin:0}.st p{margin:0;font-size:15px;color:rgba(30,34,41,.78)}
+.ib{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:2px solid var(--ink);background:var(--vel);color:var(--ink);font:600 13px "IBM Plex Mono";letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ib.p{background:var(--ink);color:var(--vel)}.ib:disabled{opacity:.45;cursor:not-allowed}
+.ib:focus-visible,a:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.hint{font:500 12px "IBM Plex Mono";color:var(--mute)}.note{font:500 13px "IBM Plex Mono"}.note.ok{color:var(--ok)}
+.msg{margin:0;padding:12px 26px;border-top:1.5px solid var(--rule);font:500 13px "IBM Plex Mono";color:var(--mute)}.msg.bad{color:var(--red)}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.spec div{padding:16px 20px 20px;border-right:1px solid var(--rule)}.spec div:last-child{border-right:0}
+.spec small{display:block;font:500 10px "IBM Plex Mono";letter-spacing:.12em;color:var(--mute);margin-bottom:6px}.spec p{margin:0;font-size:15px}
+footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.steps,.spec{grid-template-columns:minmax(0,1fr)}.st{border-right:0;border-bottom:1.5px solid var(--ink)}.spec div{border-right:0;border-bottom:1px solid var(--rule)}.wrow{grid-template-columns:repeat(2,minmax(0,1fr))}.wrow>div{border-bottom:1px solid var(--rule)}}
+</style></head><body>
+<div class="sheet">
+<header class="top"><a class="b" href="/">zChain</a><nav><a href="/build/">Build</a><a href="/cut/">Cut</a><a href="https://shadowtv.diamondz.one/quests">Quests</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav><span id="wallet-connect" class="wc"></span></header>
+<main class="frame">
+ <div class="title"><span>SHEET 07 · ZCHAIN ID PASS</span><span>TESTNET · AVALANCHE FUJI → ZCHAIN</span></div>
+ <section class="hero">
+  <h1>One person.<br>One pass.</h1>
+  <p class="lede">Prove you're a real person once, and every app on zChain can trust it, without ever seeing your ID. Quests on ShadowTV only pay verified people.</p>
+ </section>
+ <div id="wallet-row"></div>
+ <div id="id-steps"><div class="steps"><section class="st now"><header><b>01</b><span class="tag">Now</span></header><h3>Get a pass</h3><p>Connect your wallet to start.</p></section><section class="st later"><header><b>02</b><span class="tag">Next</span></header><h3>Prove it's you</h3><p>A 2-minute check with Didit.</p></section><section class="st later"><header><b>03</b><span class="tag">Next</span></header><h3>Send it to zChain</h3><p>One transaction on Fuji.</p></section></div></div>
+ <section class="spec" aria-label="How it works">
+  <div><small>WHAT GOES ON CHAIN</small><p>A yes stamp (KYC_VERIFIED) on your wallet and a fingerprint of the check. No name, no photo, no number.</p></div>
+  <div><small>ONE PERSON, ONE WALLET</small><p>The same ID or the same person on a second wallet is refused.</p></div>
+  <div><small>WHO CAN READ IT</small><p>Any app on zChain asks yes or no: ShadowTV quests, the Cut, compliant tokens.</p></div>
+  <div><small>PRIVACY</small><p>Didit runs the check. We get only the result. ShadowTV quest boards show a verified fan's handle and minutes.</p></div>
+ </section>
+</main>
+<footer><span>zChain testnet · ID Pass <span class="m">0x6bBbfce818397fBb809b5e82D3c2106B893dDea1</span> on Fuji</span><span><a href="/build/">Build on zChain →</a></span></footer>
+</div>
+<script type="module" src="/build/wallet/wallet.js?v=990e165881"></script>
+</body></html>

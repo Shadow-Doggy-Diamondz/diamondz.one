@@ -9,6 +9,7 @@ import { createThirdwebClient, defineChain, getContract, readContract } from "th
 import { avalancheFuji } from "thirdweb/chains";
 import { ThirdwebProvider, ConnectButton, useActiveAccount, useActiveWalletChain, useSwitchActiveWalletChain, lightTheme } from "thirdweb/react";
 import { createWallet, inAppWallet } from "thirdweb/wallets";
+import { IdSteps } from "./id.jsx";
 
 const client = createThirdwebClient({ clientId: "b1c4d85a2601e8268c98039ccb1de1db" });
 const zchain = defineChain({ id: 878317, name: "zChain Testnet", rpc: "https://rpc.diamondz.one", testnet: true,
@@ -61,6 +62,7 @@ function Row() {
 }
 
 // one provider for both spots, so they share the same connection
-const btnEl = document.getElementById("wallet-connect"), rowEl = document.getElementById("wallet-row");
+const btnEl = document.getElementById("wallet-connect"), rowEl = document.getElementById("wallet-row"), idEl = document.getElementById("id-steps");
+if (idEl) idEl.replaceChildren(); // the static placeholder steps give way to the live ones
 const host = document.createElement("div"); document.body.appendChild(host);
-createRoot(host).render(<ThirdwebProvider>{btnEl && createPortal(<Connect />, btnEl)}{rowEl && createPortal(<Row />, rowEl)}</ThirdwebProvider>);
+createRoot(host).render(<ThirdwebProvider>{btnEl && createPortal(<Connect />, btnEl)}{rowEl && createPortal(<Row />, rowEl)}{idEl && createPortal(<IdSteps client={client} />, idEl)}</ThirdwebProvider>);
