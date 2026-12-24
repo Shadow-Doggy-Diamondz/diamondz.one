@@ -32,9 +32,9 @@ ul{padding-left:20px;margin:0 0 14px;max-width:66ch}li{margin:6px 0}.never{borde
 </style></head><body>
 <header class="w top"><a href="/">zChain</a><nav><a href="/build/">Build</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav></header>
 <main class="w"><div class="frame"><div class="hero"><div><h1>Run a zChain validator</h1>
-<p class="lede">You keep one small server online. It checks every zChain block and votes on it. You need about an hour, most of it waiting, and no money or wallet.</p>
-<p>zChain is an Avalanche chain on the Fuji test network. Today one node, ours, runs it. Yours would be the second, and the first run by someone else.</p><p><b>Write to us before you start</b> at <a href="mailto:labz@diamondz.one?subject=Running%20a%20zChain%20validator">labz@diamondz.one</a>. We approve each validator ourselves.</p><div class="ai"><h3>Let your AI walk you through it</h3><p>Copy the guide, paste it into Claude, ChatGPT or any other assistant, and ask it to start at step 1.</p><button id="ai">Copy guide for AI</button> <a href="ai.txt">Plain text</a></div></div>
-<svg viewBox="0 0 420 330" role="img" aria-label="A diamond showing voting power: zChain's node has 404 of 424, about 95 percent. Your node starts with 20, about 5 percent."><path d="M120 50H300L370 120 210 290 50 120Z" fill="#fff" stroke="#1E2229" stroke-width="2.5"/><path d="M300 50 370 120H290L265 50Z" fill="#D93A22"/><path d="M50 120H370M120 50 150 120 210 290 290 120 265 50" fill="none" stroke="#1E2229" stroke-width="1.6"/><text class="big" x="220" y="165" text-anchor="middle">404</text><text x="220" y="188" text-anchor="middle">our node</text><text class="big" x="372" y="62">20</text><text x="372" y="84">yours</text><text x="210" y="320" text-anchor="middle">Voting power at the start: about 95% and 5%</text></svg></div>
+<p class="lede">You keep one small server online. It checks every zChain block and votes on it. You need about an hour, most of it waiting, and a browser wallet such as MetaMask. No money.</p>
+<p>zChain is an Avalanche chain on the Fuji test network. Today one node, ours, runs it. Yours would be the second, and the first run by someone else.</p><p><b>Write to us before you start</b> at <a href="mailto:labz@diamondz.one?subject=Running%20a%20zChain%20validator">labz@diamondz.one</a>. We approve each validator ourselves, and one can join per day.</p><div class="ai"><h3>Let your AI walk you through it</h3><p>Copy the guide, paste it into Claude, ChatGPT or any other assistant, and ask it to start at step 1.</p><button id="ai">Copy guide for AI</button> <a href="ai.txt">Plain text</a></div></div>
+<svg viewBox="0 0 420 330" role="img" aria-label="A diamond showing voting power: zChain's node has 404 of 414, about 98 percent. Your node has 10, about 2 percent."><path d="M120 50H300L370 120 210 290 50 120Z" fill="#fff" stroke="#1E2229" stroke-width="2.5"/><path d="M300 50 370 120H290L265 50Z" fill="#D93A22"/><path d="M50 120H370M120 50 150 120 210 290 290 120 265 50" fill="none" stroke="#1E2229" stroke-width="1.6"/><text class="big" x="220" y="165" text-anchor="middle">404</text><text x="220" y="188" text-anchor="middle">our node</text><text class="big" x="372" y="62">10</text><text x="372" y="84">yours</text><text x="210" y="320" text-anchor="middle">Voting power at the start: about 98% and 2%</text></svg></div>
 <dl><div><dt>Server</dt><dd>2 cores, 4 GB memory, 100 GB disk</dd></div><div><dt>System</dt><dd>Ubuntu 22.04, Intel or AMD (64-bit)</dd></div><div><dt>Internet</dt><dd>25 Mbps, port 9651 open</dd></div><div><dt>Your cost</dt><dd>The server only</dd></div></dl>
 <section class="step"><div class="no">1</div><div><h2>Get a server and open one port</h2>
 <p>Any cloud server or home machine that stays on works. Use a fresh one, not a computer that holds your wallets.</p>
@@ -101,7 +101,7 @@ for U in http://127.0.0.1:9650/ext/bc/Z6w5aW4C73w58w9RcL29aTADgEHCXcYPvGPcg5pkFZ
   curl -s -X POST -H 'content-type: application/json' -d "$Q" $U; echo
 done</pre></div>
 <p>Both lines should show the same <code>result</code>.</p></div></section>
-<section class="step"><div class="no">5</div><div><h2>Back up your node's identity, then send us its public details</h2>
+<section class="step"><div class="no">5</div><div><h2>Back up your node's identity, then show its public details</h2>
 <p>Three files make your node yours. Without them, a rebuilt server is a different node and has to be approved again.</p>
 <div class="code"><span>Make a backup file</span><button>Copy</button><pre tabindex="0">sudo tar -czf ~/zchain-identity.tar.gz -C /var/lib/zchain/data staking
 sudo chown $USER ~/zchain-identity.tar.gz &amp;&amp; chmod 600 ~/zchain-identity.tar.gz</pre></div>
@@ -109,20 +109,25 @@ sudo chown $USER ~/zchain-identity.tar.gz &amp;&amp; chmod 600 ~/zchain-identity
 <div class="code"><span>Show the public details</span><button>Copy</button><pre tabindex="0">curl -s -X POST -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"info.getNodeID","params":{}}' \
   http://127.0.0.1:9650/ext/info</pre></div>
-<p>Email the whole answer to labz@diamondz.one. It holds your <code>nodeID</code>, <code>publicKey</code> and <code>proofOfPossession</code>, and all three are safe to share.</p>
+<p>Copy the whole answer. You paste it on the sign-up page in step 6. It holds your <code>nodeID</code>, <code>publicKey</code> and <code>proofOfPossession</code>, and all three are safe to share.</p>
 <div class="never"><p><b>Never send the backup file or anything from the <code>staking</code> folder.</b> We will never ask for those, or for a password, a wallet key or access to your server.</p></div></div></section>
-<section class="step"><div class="no">6</div><div><h2>We add you</h2>
-<p>We check that your node answers, approve it on zChain's validator list with a weight of 20, and pay its test AVAX fee to Avalanche. You don't sign or pay for anything. When we tell you it's done, look for yourself:</p>
+<section class="step"><div class="no">6</div><div><h2>Join on the sign-up page</h2>
+<p>Open <a href="join/">the sign-up page</a> in the browser that has your wallet. Your wallet needs a little test AVAX for fees: <a href="/build/#s4">the Build page</a> gives you enough.</p>
+<ul><li><b>Check your node.</b> Paste the answer from step 5. The page tells you when our node has met yours.</li>
+<li><b>Get test SDM.</b> Connect your wallet, then run the command the page shows on your node's server. We send 100,000 test SDM to your wallet.</li>
+<li><b>Ask us to approve you.</b> The page writes the request with your wallet and node in it. Email it to us, and we write back.</li>
+<li><b>Stake and join.</b> Once you're approved, press the button and confirm up to four steps in your wallet. We register your node and pay its test AVAX fee to Avalanche.</li></ul>
+<p>The sign-up page shows when you're in. To look for yourself:</p>
 <div class="code"><span>Am I on the list?</span><button>Copy</button><pre tabindex="0">curl -s -X POST -H 'content-type: application/json' \
   -d '{"jsonrpc":"2.0","id":1,"method":"platform.getCurrentValidators","params":{"subnetID":"ZgGUEzEFrLSvUuMa4nXUz1qxtxzdsNp6BMaPqyhZYcuCeAS8g"}}' \
   http://127.0.0.1:9650/ext/bc/P</pre></div>
-<p>Find your <code>nodeID</code> with <code>"weight":"20"</code>. You're a zChain validator.</p></div></section>
+<p>Find your <code>nodeID</code> with <code>"weight":"10"</code>. You're a zChain validator.</p></div></section>
 <section class="two"><div><h2>Looking after it</h2><ul>
 <li><b>Stay online.</b> Short restarts are fine. At this weight zChain keeps going without you.</li>
 <li><b>Update when we ask.</b> Repeat step 2 with the new version and checksums we send, then run <code>sudo systemctl restart zchain</code>. Always change both files together.</li>
 <li><b>Something wrong?</b> Email us the last lines of <code>sudo journalctl -u zchain -n 50 --no-pager</code>.</li></ul></div>
-<div><h2>Leaving</h2><p>Leave whenever you like. Tell us first so we can take you off the list, then run <code>sudo systemctl disable --now zchain</code>.</p>
-<h2>What this is and isn't</h2><p>This is a test network. The coins have no value and running a validator pays nothing today. Staking SDM to become a validator is being tested and isn't open.</p></div></section>
+<div><h2>Leaving</h2><p>You can leave on <a href="join/">the sign-up page</a> 14 days after joining. To leave sooner, write to us and we take you off the list. Either way your whole stake comes back. Once it has, run <code>sudo systemctl disable --now zchain</code>.</p>
+<h2>What this is and isn't</h2><p>This is a test network. The coins have no value, including the test SDM you stake and any test reward. We can remove a node that harms the network, and its stake goes back to its owner.</p></div></section>
 </div></main>
 <footer class="w">Chain ID 878317. Explorer: <a href="https://explorer.diamondz.one">explorer.diamondz.one</a>. Hardware figures are Avalanche's minimums for a validator of its own chain, from its <a href="https://build.avax.network/docs/nodes/system-requirements">system requirements</a>. Checked against our node on December 24, 2026.</footer>
 <script>{document.querySelectorAll('.code button').forEach(b=>b.addEventListener('click',async()=>{const p=b.parentElement.querySelector('pre');try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>b.textContent='Copy',1800)}))

@@ -1,14 +1,14 @@
 // diamondz.one/build/validator/join: a person puts their own node on zChain's validator list, from their own wallet.
 //   01 Your node: paste its answer; the helper checks the proof and whether our node has met it (/api/validators/check)
 //   02 Test SDM: 100,000 test SDM from the helper, asked for by a command on the node's own server, once per node
-//   03 Stake and join: up to four transactions on Fuji. The rules live in ValidatorGate, not here.
+//   03 Stake and join: while the gate is by approval, first a request to us (this wallet with this node), then up to four transactions on Fuji. The rules live in ValidatorGate, not here.
 // After that the helper (relay.mjs) carries the messages to the P-Chain and back.
 import { useEffect, useState } from "react";
 import { getContract, prepareContractCall, readContract, sendAndConfirmTransaction } from "thirdweb";
 import { avalancheFuji } from "thirdweb/chains";
 import { useActiveAccount, useActiveWalletChain, useSwitchActiveWalletChain } from "thirdweb/react";
 
-const TSDM = "0x9FbDA73015Dff069e6FedE3272E516e3CaeA81a0", STSDM = "0x9f007da43a80e6191c2Bf344C9792b378cA80BBe", STAKING = "0xbee2d8D2f0bd8C3E74d4abdf77d50043b33Db31D", LIST = "0x2beC67eEAD9Cb9f7e048D411644E727e6Db082BE";
+const TSDM = "0x9FbDA73015Dff069e6FedE3272E516e3CaeA81a0", STSDM = "0x9f007da43a80e6191c2Bf344C9792b378cA80BBe", STAKING = "0xbee2d8D2f0bd8C3E74d4abdf77d50043b33Db31D", LIST = "0x2beC67eEAD9Cb9f7e048D411644E727e6Db082BE", GATE = "0x60B15d2470D463C6409ea350C9d7CFaC9DDE7828";
 const HELPER = "0xc71b13a6fbba820dda2c41ad11ef73a3a3284089", DISABLER = "0x1e8cd32fc986230fe4f4e58f1630b9de12972d86"; // P-Chain owners of the balance we pay, and of the off switch
 const STAKE = 100000n * 10n ** 18n, DAYS14 = 14n * 86400n, API = "/api/validators", LINK = "https://testnet.snowtrace.io/address/";
 const BAL = "function balanceOf(address) view returns (uint256)", ALLOW = "function allowance(address,address) view returns (uint256)", OK = "function approve(address,uint256) returns (bool)";
@@ -24,7 +24,7 @@ const saved = () => { try { return localStorage.getItem("zval-answer") || ""; } 
 
 export function JoinSteps({ client }) {
   const account = useActiveAccount(), chain = useActiveWalletChain(), switchChain = useSwitchActiveWalletChain(), me = account?.address;
-  const [text, setText] = useState(saved), [node, setNode] = useState(null), [st, setSt] = useState(null), [down, setDown] = useState(false), [bal, setBal] = useState(null), [mine, setMine] = useState([]), [busy, setBusy] = useState(""), [msg, setMsg] = useState(""), [tick, setTick] = useState(0), [copied, setCopied] = useState(false);
+  const [text, setText] = useState(saved), [node, setNode] = useState(null), [st, setSt] = useState(null), [down, setDown] = useState(false), [bal, setBal] = useState(null), [mine, setMine] = useState([]), [busy, setBusy] = useState(""), [msg, setMsg] = useState(""), [tick, setTick] = useState(0), [copied, setCopied] = useState(""), [okd, setOkd] = useState(null);
   const c = (address) => getContract({ client, chain: avalancheFuji, address });
 
   useEffect(() => {
@@ -37,6 +37,13 @@ export function JoinSteps({ client }) {
     };
     load(); const t = setInterval(load, 15000); return () => { live = false; clearInterval(t); };
   }, [me, tick]);
+
+  // Has the owner approved exactly this wallet with this node and key? Read from the gate itself. The approval is used up by joining, so also ask the list whether this node has signed up already.
+  useEffect(() => {
+    let live = true; if (!me || !node) { setOkd(null); return; }
+    const k = `${me}${node.nodeID}`, look = async () => { try { const key = await readContract({ contract: c(GATE), method: "function approvalKey(address,bytes,bytes) view returns (bytes32)", params: [me, node.nodeHex, node.key] }), yes = await readContract({ contract: c(GATE), method: "function approved(bytes32) view returns (bool)", params: [key] }), id = await readContract({ contract: c(LIST), method: "function getNodeValidationID(bytes) view returns (bytes32)", params: [node.nodeHex] }); if (live) setOkd({ k, yes, listed: BigInt(id) !== 0n }); } catch { /* network busy: keep the last answer */ } };
+    look(); const t = setInterval(look, 15000); return () => { live = false; clearInterval(t); };
+  }, [me, node, tick]);
 
   const run = async (label, f, chainNeeded = true) => { setBusy(label); setMsg(""); try { if (chainNeeded && chain?.id !== avalancheFuji.id) await switchChain(avalancheFuji); await f(); } catch (e) { setMsg(plain(e)); } finally { setBusy(""); setTick((x) => x + 1); } };
   const send = (address, method, params) => sendAndConfirmTransaction({ account, transaction: prepareContractCall({ contract: c(address), method, params }) });
@@ -53,8 +60,10 @@ export function JoinSteps({ client }) {
   const leave = (x, force) => run("leave" + x.id, () => send(STAKING, `function ${force ? "forceInitiateValidatorRemoval" : "initiateValidatorRemoval"}(bytes32,bool,uint32)`, [x.id, false, 0]));
 
   const active = mine.filter((x) => !x.done && x.status < 4), here = node && active.find((x) => x.nodeID === node.nodeID), ready = bal && bal.for === me;
-  const nodeOk = node?.reached === "yes" && (!node.taken || here), funded = ready && bal.sdm + bal.st >= STAKE, open = st?.live && st?.open && !st?.paused, wait = st?.nextJoin && st.nextJoin * 1000 > Date.now();
-  const s1 = nodeOk ? "done" : "now", s2 = !nodeOk ? "later" : funded || here ? "done" : "now", s3 = here ? "done" : nodeOk && funded ? "now" : "later";
+  const nodeOk = node?.reached === "yes" && (!node.taken || here), funded = ready && bal.sdm + bal.st >= STAKE, known = okd?.k === `${me}${node?.nodeID}`, approved = known && okd.yes, signed = known && okd.listed && !here, byUs = st?.live && !st.paused && !st.open, open = st?.live && !st?.paused && (st?.open || approved), wait = st?.nextJoin && st.nextJoin * 1000 > Date.now();
+  const s1 = nodeOk ? "done" : "now", s2 = !nodeOk ? "later" : funded || here || signed ? "done" : "now", s3 = here ? "done" : nodeOk && (funded || signed) ? "now" : "later", asking = s3 === "now" && byUs && known && !approved && !signed;
+  const request = asking ? `Please approve my zChain validator.\n\nWallet: ${me}\nNode: ${node.nodeID}\nPublic key: ${node.key}\n\nAbout me and my server:\n` : "";
+  const copy = (k, t) => navigator.clipboard.writeText(t).then(() => setCopied(k), () => setMsg("Copy it by hand: select the text and copy."));
   const gift = node && me ? `curl -4 -s https://diamondz.one/api/validators/test-sdm -H 'content-type: application/json' -d @- <<'EOF'\n${JSON.stringify({ wallet: me, answer: { nodeID: node.nodeID, nodePOP: { publicKey: node.key, proofOfPossession: node.pop } } })}\nEOF` : "";
   const Tag = ({ s }) => <span className="tag">{s === "done" ? "Done" : s === "now" ? "Now" : "Next"}</span>;
   const btn = (k, label, onClick, primary, off) => <button type="button" className={`ib${primary ? " p" : ""}`} disabled={!!busy || off} onClick={onClick}>{busy === k || (k === "join" && busy.startsWith("join")) ? "Working…" : label}</button>;
@@ -62,10 +71,10 @@ export function JoinSteps({ client }) {
   return (
     <>
       {down && <p className="msg bad" role="alert">Our helper isn't answering right now, so you can't join this minute. Validators already on the list keep running.</p>}
-      {st && !open && <p className="msg shut">{st.live && st.paused ? "Joining is paused for the moment." : st.live ? "Joining is by approval right now. Write to labz@diamondz.one." : "Joining isn't open yet. You can set up your node and check it here today."}</p>}
+      {st && (!st.live || st.paused || byUs) && <p className="msg shut">{byUs ? "We approve each validator ourselves right now. Check your node first, get your test SDM, then ask us in step 03." : st.live ? "Joining is paused for the moment." : "Joining isn't open yet. You can set up your node and check it here today."}</p>}
       <div className="steps">
         <section className={`st ${s1}`}><header><b>01</b><Tag s={s1} /></header><h3>Check your node</h3>
-          <p>On your server, run the "Your node's details" command from <a href="../">the guide</a> and paste the whole answer here. It holds nothing secret.</p>
+          <p>On your server, run the "Show the public details" command from step 5 of <a href="../">the guide</a> and paste the whole answer here. It holds nothing secret.</p>
           <label htmlFor="answer">Your node's answer</label>
           <textarea id="answer" rows="6" spellCheck="false" value={text} onChange={(e) => { setText(e.target.value); setNode(null); }} placeholder='{"jsonrpc":"2.0","result":{"nodeID":"NodeID-…' />
           {btn("check", "Check my node", check, !nodeOk, !text.trim())}
@@ -73,7 +82,7 @@ export function JoinSteps({ client }) {
         </section>
         <section className={`st ${s2}`}><header><b>02</b><Tag s={s2} /></header><h3>Get test SDM</h3>
           <p>You stake 100,000 test SDM. It has no value, and it comes back when you leave. Run this on your node's server and we send the whole amount to your wallet.</p>
-          {s2 === "now" && me && <><pre id="gift" tabIndex="0">{gift}</pre>{btn("copy", copied ? "Copied" : "Copy the command", () => navigator.clipboard.writeText(gift).then(() => setCopied(true), () => setMsg("Select the command and copy it by hand.")), true)}</>}
+          {s2 === "now" && me && <><pre id="gift" tabIndex="0">{gift}</pre>{btn("copy", copied === "gift" ? "Copied" : "Copy the command", () => copy("gift", gift), true)}</>}
           {s2 === "now" && !me && <p className="note">Connect your wallet to get the command.</p>}
           {ready && <p className="note">You have {fmt(bal.sdm)} test SDM{bal.st > 0n ? ` and ${fmt(bal.st)} ready to stake` : ""}.</p>}
           <small className="hint">Your wallet also needs a little test AVAX for fees: <a href="/build/#s4">get some on the Build page</a>.</small>
@@ -81,8 +90,13 @@ export function JoinSteps({ client }) {
         <section className={`st ${s3}`}><header><b>03</b><Tag s={s3} /></header><h3>Stake and join</h3>
           <p>Your wallet asks you to confirm up to four steps on Avalanche Fuji. Then we register your node and pay its first two weeks. That takes a few minutes.</p>
           {busy.startsWith("join") && busy.length === 5 && <p className="note" role="status">Step {busy[4]} of 4: confirm in your wallet.</p>}
-          {s3 === "now" && btn("join", "Stake and join", join, true, !open || wait || !ready || !st)}
-          {s3 === "now" && open && wait && <p className="note">One node can join per day. Next place: {when(st.nextJoin)}.</p>}
+          {asking && <><p className="note">First we approve this wallet with this node. Send us this:</p><pre id="request" tabIndex="0">{request.trim()}</pre>
+            {btn("mail", "Email the request", () => { window.location.href = `mailto:labz@diamondz.one?subject=${encodeURIComponent("Approve my zChain validator")}&body=${encodeURIComponent(request)}`; }, true)} {btn("copyreq", copied === "request" ? "Copied" : "Copy it", () => copy("request", request))}
+            <p className="note">We write back to you. This step opens by itself once you're approved.</p></>}
+          {signed && <p className="note" role="status">This node is signed up. If you just joined, it appears below in a minute or two.</p>}
+          {s3 === "now" && approved && byUs && !signed && <p className="note ok">You're approved.</p>}
+          {s3 === "now" && !signed && !asking && (known || !byUs) && btn("join", "Stake and join", join, true, !open || wait || !ready || !st)}
+          {s3 === "now" && !signed && !asking && open && wait && <p className="note">One node can join per day. Next place: {when(st.nextJoin)}.</p>}
           {here && <p className="note ok">You're on the list. Follow it below.</p>}
         </section>
       </div>
