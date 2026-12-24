@@ -95,7 +95,7 @@ export function IdSteps({ client }) {
           ) : (
             <>
               <p>Stake {fuji ? `${fmt(fuji.quote, 18, 0)} ` : ""}test SDM for 6 months (you get it back), or pay 5 test USDC once. It covers the identity check. On Avalanche Fuji.</p>
-              {lowGas && <small className="hint">You need a little test AVAX on Fuji first: get it free from the <a href={FAUCET} target="_blank" rel="noreferrer">Avalanche faucet</a>.</small>}
+              {lowGas && <><Btn k="gas" primary onClick={() => run("gas", async () => { const j = await signed("gas"); if (!j.ok) throw new Error(j.error || "No gas sent"); })}>Get test gas</Btn><small className="hint">Free, once per wallet: a little test AVAX for these steps. Or use the <a href={FAUCET} target="_blank" rel="noreferrer">Avalanche faucet</a>.</small></>}
               {!lowGas && fuji && fuji.quote > 0n && fuji.sdm < fuji.quote && <Btn k="sdm" onClick={() => run("sdm", () => send(SDM, "function faucet()", []))}>Get 10,000 test SDM</Btn>}
               {!lowGas && fuji && fuji.quote > 0n && fuji.sdm >= fuji.quote && <Btn k="stake" primary onClick={() => run("stake", async () => {
                 if (fuji.sdmAllow < fuji.quote) await send(SDM, "function approve(address,uint256) returns (bool)", [PASS, fuji.quote]);
