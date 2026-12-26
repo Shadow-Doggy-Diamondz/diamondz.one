@@ -268,15 +268,78 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
  .grp{border-right:0!important;padding-left:0!important;border-bottom:1px solid #4a3768}
  .chains{grid-template-columns:minmax(0,1fr)}
 }
+
+/* phone menu */
+.acts{display:flex;gap:8px;align-items:center}
+.mbtn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:2px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);font:600 15px Geist,system-ui,sans-serif;cursor:pointer}
+.mbtn i{width:16px;height:7px;border-block:2px solid currentColor}
+.mbtn:focus-visible,.mclose:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px 16px 28px;border:0;background:var(--ink);color:var(--paper);overflow-y:auto}
+.menu[open]{display:flex;flex-direction:column}
+.mtop{display:flex;justify-content:space-between;align-items:center}
+.mtop .brand{font:italic 400 30px/1 Fraunces,Georgia,serif;text-decoration:none}
+.mclose{min-height:44px;padding:0 16px;border:0;border-radius:2px;background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1.5px #6f5c92;font:600 15px Geist,system-ui,sans-serif;cursor:pointer}
+.mlinks{display:grid;margin:auto 0;padding:20px 0}
+.mlinks a{padding:9px 0;font:300 clamp(28px,5.2svh,40px)/1.12 Fraunces,serif;letter-spacing:-.02em;text-decoration:none}
+.menu .btn{background:var(--ember);color:var(--deep);justify-content:center;flex:none;min-height:52px}
+html:has(.menu[open]){overflow:hidden}
+
+/* phones: the site's rows stay rows, and you swipe them */
+@media(max-width:760px){
+ .mbtn{display:inline-flex}
+ nav{padding-block:12px}nav .brand{font-size:28px}
+ .acts .btn{padding:0 14px}
+ .band{padding-block:52px}
+ .hero{min-height:760px}
+ .define{top:76px;font-size:14px;line-height:1.45}
+ .hl{font-size:clamp(44px,14.4vw,60px)}
+ .chip{margin-bottom:12px}.pitch p{font-size:16px;margin-bottom:14px}
+ .prod h2,.rec h2,.week h2,.safe h2{margin-bottom:26px}
+ .groups,.pipe,.rnd-grid,.jrposts,.tvposts,.qs,.offers,.lx ol{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:0;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .groups::-webkit-scrollbar,.pipe::-webkit-scrollbar,.rnd-grid::-webkit-scrollbar,.jrposts::-webkit-scrollbar,.tvposts::-webkit-scrollbar,.qs::-webkit-scrollbar,.offers::-webkit-scrollbar,.lx ol::-webkit-scrollbar{display:none}
+ .groups>*,.pipe>*,.rnd-grid>*,.jrposts>*,.tvposts>*,.qs>*,.offers>*,.lx ol>*{scroll-snap-align:start}
+ .groups>*,.pipe>*,.rnd-grid>*{padding:22px 22px 8px 0!important;border-bottom:0!important}
+ .groups>.grp+.grp,.pipe>.stage+.stage,.rnd-grid>article+article{padding-left:22px!important}
+ .grp:not(:last-child){border-right:1px solid #4a3768!important}
+ .stage:not(:last-child){border-right:1px solid #3c2a5a!important}
+ .rnd-grid article:not(:last-child){border-right:1px solid rgba(0,0,0,.14)}
+ .grp h3{margin-bottom:16px}.item{margin-bottom:22px}
+ .jrpost,.tvpost,.qs>*,.offers>*{padding-right:26px;border-bottom:0}
+ .offer b{font-size:60px}.offer{display:flex;flex-direction:column;align-items:flex-start}.offer .btn{margin-top:auto}
+ .lx .grid{gap:28px}.lx .lede{margin-bottom:20px}
+ .lx li{display:block;padding:14px 22px 14px 0;border-bottom:0}.lx li b{display:block;margin-bottom:4px}
+ .lxform{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .post{padding:16px 18px}.post .text{min-height:0}
+ .reads{grid-template-columns:repeat(4,minmax(0,1fr))}.reads b{font-size:16px}
+ .rec .wrap{gap:32px}
+ .chains{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin-top:24px}.chains b{font-size:30px}.chains span{font-size:13px;line-height:1.4;display:block;margin-top:6px}
+ .cl{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;padding-top:26px}
+ .cl .mark{grid-column:1/-1;width:200px;margin:-61px 0 -62px -36px}
+ .cl h3{font-size:22px}.cl p{font-size:14px;line-height:1.5}.cl a.t{font-size:14px}
+ .cl .badges{grid-column:1/-1;flex-wrap:nowrap;gap:12px}.cl .badges a{flex:1}.cl .badges img{width:100%;height:auto}
+ .how .lede{font-size:16px;margin-bottom:28px}
+ .how .nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;padding-top:22px}
+ .how .nums b{font-size:clamp(18px,5.8vw,26px);white-space:nowrap;letter-spacing:-.02em}.how .nums span{font-size:13px;line-height:1.35;display:block;margin-top:6px}
+ .how .nums{grid-template-columns:minmax(0,.95fr) minmax(0,.85fr) minmax(0,1.2fr)}
+ .jr .lede,.tv .lede,.road .lede,.rnd .lede{margin-bottom:24px}
+ .how .note{overflow-wrap:anywhere}
+ .step{grid-template-columns:56px minmax(0,1fr);gap:4px 12px;padding:15px 0}.step h3{font-size:21px}
+ .tvl .wrap{gap:32px}.tvl .big{margin-top:0}
+ .code pre{max-height:170px;overflow:auto}
+ .tvl .wrap.llama{display:none}
+ footer .wrap{gap:28px}
+}
+@media(max-width:350px){.hero{min-height:810px}.acts .btn{padding:0 11px;font-size:14px}.mbtn{padding:0 11px;font-size:14px}}
 </style>
 </head>
 <body>
-<div class="bar" id="bar"><a class="brand" href="#top">zChain</a><span class="mid" id="barmid">One chain you can check.</span><a class="btn" href="https://dex.diamondz.one">Open the Dex</a></div>
+<div class="bar" id="bar"><a class="brand" href="#top">zChain</a><span class="mid" id="barmid">One chain you can check.</span><span class="acts"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><button type="button" class="mbtn" aria-haspopup="dialog" aria-controls="menu"><i aria-hidden="true"></i>Menu</button></span></div>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="mtop"><a class="brand" href="#top">zChain</a><button type="button" class="mclose" autofocus>Close</button></div><div class="mlinks"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div><a class="btn" href="https://dex.diamondz.one">Open the Dex</a></dialog>
 <header class="hero" id="top">
  <nav>
   <a class="brand" href="#top">zChain</a>
   <div class="links"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
-  <a class="btn" href="https://dex.diamondz.one">Open the Dex</a>
+  <span class="acts"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><button type="button" class="mbtn" aria-haspopup="dialog" aria-controls="menu"><i aria-hidden="true"></i>Menu</button></span>
  </nav>
  <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
  <h1 class="hl" id="h1a">One chain</h1>
@@ -463,7 +526,7 @@ async function tvl(api) {
  <div class="wrap">
   <h2>This week on zChain.</h2>
   <div class="offers">
-   <div class="offer"><b>1,000 dogs</b><span class="when cd" data-at="1798131600" data-open="Minting is open now">Opens soon</span><h3>Doggy Diamondz PFP, drop 1</h3><p>Minting opens Christmas Eve, December 24 at 17:00 UTC. $5, or $2.50 in SDM, our token. Each exact dog can be minted once.</p><a class="btn" href="https://dex.diamondz.one/pfp">Build your dog</a></div>
+   <div class="offer"><b>1,000 dogs</b><span class="when cd" data-at="1798131600" data-open="Minting is open now">Opens soon</span><h3>Doggy Diamondz PFP, drop 1</h3><p>Minting opened December 24. $5, or $2.50 in SDM, our token. Each exact dog can be minted once.</p><a class="btn" href="https://dex.diamondz.one/pfp">Build your dog</a></div>
    <div class="offer"><b>$100</b><span class="when cd" data-at="1798761600" data-pre="Ends in " data-open="The contest has ended">Ends soon</span><h3>Trading contest, ends New Year's Eve</h3><p>The highest % gain wins a $100 bond, then $50, $30 and $20 baskets. A $5 buy counts the same as a $5,000 one.</p><a class="btn" href="https://dex.diamondz.one/contest">Enter the contest</a></div>
   </div>
  </div>
@@ -572,6 +635,12 @@ const tick = () => {
  });
 };
 tick(); const cdTimer = setInterval(tick, 30000);
+
+// phone menu
+const menu = document.getElementById('menu');
+document.querySelectorAll('.mbtn').forEach(b => b.addEventListener('click', () => menu.showModal()));
+menu.addEventListener('click', e => { if (e.target.closest('a,.mclose')) menu.close(); });
+matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 
 // sticky buy bar once the stone is behind you
 const bar = document.getElementById('bar');
@@ -715,7 +784,7 @@ else {
    const D = Math.min(r.height * (wide ? .74 : .46), r.width * (wide ? .44 : .82)) * dpr;
    const fov = .55, dist = 4.2, s = (D / 2) / H * 2 * dist * Math.tan(fov / 2) / 1.0;
    const dEl = document.querySelector('.define'), topA = dEl.offsetTop + dEl.offsetHeight + 14;
-   const cyFrac = wide ? .5 : (topA + h1a.offsetHeight + D / dpr * .5 + 4) / r.height; const off = [0, (.5 - cyFrac) * 2];
+   const cyFrac = wide ? .5 : (topA + h1a.offsetHeight + D / dpr * .34 + 10) / r.height; const off = [0, (.5 - cyFrac) * 2];
    const Pm = M.persp(fov, W / H, .1, 20), Mm = M.model(yaw, pitch, s, dist);
    // headline around the stone
    const gemL = r.width / 2 - D / dpr * .5, gemR = r.width / 2 + D / dpr * .5, midY = r.height * cyFrac;
@@ -724,7 +793,7 @@ else {
     h1b.style.right = ''; h1b.style.left = (gemR - D / dpr * .07) + 'px'; h1b.style.top = (midY + 4) + 'px';
    } else {
     h1a.style.right = ''; h1a.style.left = '16px'; h1a.style.top = topA + 'px';
-    h1b.style.left = ''; h1b.style.right = '16px'; h1b.style.top = (midY + D / dpr * .5) + 'px';
+    h1b.style.left = ''; h1b.style.right = '16px'; h1b.style.top = (midY + D / dpr * .34 + 6) + 'px';
    }
    // mesh pass at cell resolution
    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, cw, ch); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
