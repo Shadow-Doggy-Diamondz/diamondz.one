@@ -140,7 +140,7 @@ The person does this in the browser that has their wallet, such as MetaMask: htt
 
 1. Get a little test AVAX for fees on https://diamondz.one/build/ (Avalanche Fuji).
 2. Paste the answer from step 5 and check the node. If the team's node hasn't met it yet, check that port 9651 is open and the node is synced, then wait.
-3. Connect the wallet. The page shows a curl command: run it on the node's server, exactly as shown. It only works from there. It sends 100,000 test SDM to the wallet.
+3. Earn 100,000 test SDM: do quests ("facets") on zChain testnet at https://diamondz.one/cut/, pass the ID check, claim at https://diamondz.one/cut/rewards/ (claims open December 30, 2026), then move it from zChain to Avalanche Fuji on the same page. Use the wallet that will stake.
 4. Email the request the page writes to labz@diamondz.one and wait for the approval.
 5. Press "Stake and join" and confirm up to four steps in the wallet.
 

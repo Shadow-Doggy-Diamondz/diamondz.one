@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every cut pays · zChain testnet rewards</title>
+<meta name="description" content="Cut facets on zChain testnet and claim test SDM. A full diamond earns 120,000. A validator spot takes 100,000.">
+<link rel="canonical" href="https://diamondz.one/cut/rewards/"><meta property="og:type" content="website"><meta property="og:url" content="https://diamondz.one/cut/rewards/"><meta property="og:title" content="Every cut pays · zChain testnet">
+<meta property="og:description" content="Cut facets, claim test SDM. A full diamond earns 120,000."><meta property="og:image" content="https://diamondz.one/brand/zchain-og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="icon" href="/brand/zchain-coin-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("cut-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* day = build sheet (option A) · night = night stone (option B) */
+:root{--bg:#F4F4F0;--ink:#1E2229;--mute:#5D6470;--line:#C9CDD3;--frame:#1E2229;--hot:#D93A22;--soft:#F6C8BE;--ok:#1F7A45;--pen:#2F6FDB;--card:#FFFFFF;
+--disp:"IBM Plex Sans Condensed",system-ui,sans-serif;--body:"IBM Plex Sans Condensed",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--fw:700;--bw:2px;--r:0px;
+--t1:#D93A22;--t2:#D93A22;--t3:#D93A22;--t4:#D93A22;--t5:#D93A22}
+:root[data-theme=dark]{--bg:#06060A;--ink:#E8EBF0;--mute:#878D9C;--line:#23252F;--frame:#23252F;--hot:#E8EBF0;--soft:rgba(232,235,240,.16);--ok:#7DFFB2;--pen:#6AD7FF;--card:#0E0F15;
+--disp:"Instrument Serif",Georgia,serif;--body:"JetBrains Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace;--fw:400;--bw:1px;--r:999px;
+--t1:#6AD7FF;--t2:#7DFFB2;--t3:#F8FF7A;--t4:#FFC371;--t5:#FF6AD5}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#06060A;--ink:#E8EBF0;--mute:#878D9C;--line:#23252F;--frame:#23252F;--hot:#E8EBF0;--soft:rgba(232,235,240,.16);--ok:#7DFFB2;--pen:#6AD7FF;--card:#0E0F15;
+--disp:"Instrument Serif",Georgia,serif;--body:"JetBrains Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace;--fw:400;--bw:1px;--r:999px;
+--t1:#6AD7FF;--t2:#7DFFB2;--t3:#F8FF7A;--t4:#FFC371;--t5:#FF6AD5}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;transition:background .3s,color .3s}
+body.day{background-image:linear-gradient(rgba(47,111,219,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(47,111,219,.07) 1px,transparent 1px);background-size:24px 24px}
+a{color:inherit}code,.m{font-family:var(--mono)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;flex-wrap:wrap}
+header .b{font:var(--fw) 26px var(--disp);text-decoration:none}body.night header .b{font-style:italic}
+header nav{display:flex;gap:22px;flex-wrap:wrap;font:500 13px var(--mono)}header nav a{text-decoration:none;color:var(--mute)}header nav a[aria-current]{color:var(--hot)}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:transparent;color:var(--ink);font:500 13px var(--mono);cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border:var(--bw) solid var(--ink);border-radius:var(--r);background:var(--ink);color:var(--bg);font:600 14px var(--mono);cursor:pointer;text-decoration:none}
+.btn.o{background:transparent;color:var(--ink)}body.night .btn.o{border-color:var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+
+.day-only{display:block}body.night .day-only{display:none!important}body.day .night-only{display:none!important}
+.sheet{border:var(--bw) solid var(--frame);margin:0 0 28px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+body.night .sheet{border:0;border-top:1px solid var(--line);margin:0;background:transparent}body.night .sheet.first{border-top:0}
+.right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#wallet-connect{min-height:46px}
+.tabs{display:inline-flex;margin:0 0 28px;border:var(--bw) solid var(--ink);font:600 14px var(--mono)}.tabs a{padding:0 22px;min-height:44px;display:flex;align-items:center;text-decoration:none}.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+body.night .tabs{border:0;gap:28px;margin:18px 0 0}body.night .tabs a{padding:0;color:var(--mute)}body.night .tabs a[aria-current]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+h1{font:var(--fw) clamp(52px,6vw,84px)/1 var(--disp);letter-spacing:-.02em;margin:0}body.night h1{font-size:clamp(64px,9vw,128px);line-height:.92;letter-spacing:-.025em}
+h2{font:var(--fw) clamp(30px,3vw,40px)/1.05 var(--disp);margin:0;text-wrap:balance}body.night h2{font-size:clamp(36px,3.8vw,52px)}
+.lede,.sub{color:var(--mute);margin:0;max-width:60ch}.lede{font-size:18px}body.night .lede{font-size:15px;line-height:1.65}
+.fine{color:var(--mute);font-size:15px;margin:0}body.night .fine{font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,560fr) minmax(0,780fr)}body.night .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;padding:18px 0 64px}
+.pay{padding:34px;border-right:var(--bw) solid var(--frame);display:flex;flex-direction:column;gap:20px;align-items:stretch}body.night .pay{padding:0;border:0;gap:26px}
+.ready{border:var(--bw) solid var(--ink);background:var(--card);padding:22px;font:600 14px var(--mono)}.ready b{display:block;font:700 clamp(64px,7vw,96px)/1.05 var(--disp);color:var(--hot);font-variant-numeric:tabular-nums;letter-spacing:-.02em}.ready span{color:var(--mute)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}.acts .btn{flex:1 1 240px;min-height:56px;font-size:15px}body.night .acts .btn{flex:0 1 auto;min-height:50px;font-size:14px;padding:0 26px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.say{font:14px/1.5 var(--mono);margin:0;overflow-wrap:anywhere}.say:empty{display:none}.say.bad{color:#B3261E}body.night .say.bad{color:#FF9C8F}.say.good{color:var(--ok)}
+.slip{padding:34px}.slip table{margin-top:26px}table{width:100%;border-collapse:collapse}th,td{padding:14px 0;border-top:1px solid var(--line);text-align:right;font:500 17px var(--mono);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+thead th{font:600 13px var(--mono);color:var(--mute);border-top:0;padding-top:0}tbody tr:first-child>*{border-top:2px solid var(--ink)}tbody th{font:600 21px var(--disp)}tr.tot>*{border-top:2px solid var(--ink)}tr.tot td{font-weight:700;font-size:20px}tr.tot th{font-size:24px}tr.dim>*{color:var(--mute)}
+.stone{position:relative;width:min(100%,520px);margin:0 auto}.stone svg{width:100%;height:auto;display:block}.stone div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:500 14px var(--mono);color:#6AD7FF;text-align:center}
+.stone b{font:400 clamp(56px,8vw,104px)/1 var(--disp);color:var(--ink);letter-spacing:-.02em}.stone b.long{font-size:clamp(44px,5.6vw,78px)}
+.tb{display:grid;grid-template-columns:minmax(0,560fr) repeat(3,minmax(0,260fr));border-top:var(--bw) solid var(--frame);font:600 12px var(--mono);color:var(--mute)}.tb div{padding:14px 16px;border-right:var(--bw) solid var(--frame)}.tb div:last-child{border:0}.tb b{display:block;font-size:15px;color:var(--ink);overflow-wrap:anywhere;margin-top:3px}.tb b.ok{color:var(--ok)}
+.pad{padding:36px 34px}body.night .pad{padding:52px 0}
+.rule{position:relative;margin:58px 0 34px}.rule .t{height:38px;border:2px solid var(--ink);background:var(--card)}.rule .t i{display:block;height:100%;background:var(--hot);width:0;transition:width .6s cubic-bezier(.16,1,.3,1)}
+.rule .k{height:18px;background:repeating-linear-gradient(90deg,var(--ink) 0 1.5px,transparent 1.5px calc((100% - 1.5px)/24));opacity:.75}.rule ol{list-style:none;margin:6px 0 0;padding:0;display:flex;justify-content:space-between;font:500 13px var(--mono);color:var(--mute)}.rule li{width:0;display:flex;justify-content:center;white-space:nowrap}.rule li:first-child{justify-content:flex-start}.rule li:last-child{justify-content:flex-end}.rule li.v{color:var(--pen)}
+.rule .m{position:absolute;left:83.333%;top:-24px;height:80px;border-left:3px solid var(--pen)}.rule .m span{position:absolute;right:12px;top:-4px;white-space:nowrap;font:600 14px var(--mono);color:var(--pen)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}.bars{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));gap:4px;align-items:end;height:190px;margin:40px 0 30px}.bars i{border:1px solid var(--c);border-radius:3px;opacity:.5}.bars i.on{background:var(--c);opacity:1}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;font:14px var(--mono)}.keys h3{font:400 30px/1.1 var(--disp);margin:0 0 8px;display:flex;align-items:center;gap:10px}.keys h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--c)}.keys p{margin:0 0 4px}.keys p+p{color:var(--mute)}
+.split{display:grid;grid-template-columns:minmax(0,760fr) minmax(0,580fr)}.split>*+*{border-left:var(--bw) solid var(--frame)}body.night .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;padding:52px 0}body.night .split>*+*{border:0}
+.mv{padding:36px 34px;display:flex;flex-direction:column;gap:16px}body.night .mv{order:2;background:var(--card);border-radius:20px;padding:36px 32px;gap:20px}
+.legs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}.leg{border:var(--bw) solid var(--ink);background:var(--card);padding:14px 16px;font:500 13px var(--mono);color:var(--mute)}.leg b{display:block;font:700 26px/1.2 var(--disp);color:var(--ink)}body.night .leg{border:0;padding:0}body.night .leg b{font:700 17px/1.5 var(--mono)}body.night .leg small{display:none}.leg small{font-size:12px;font-weight:600}
+.flip{width:48px;height:48px;border:var(--bw) solid var(--ink);background:var(--bg);color:var(--ink);font:700 18px var(--mono);cursor:pointer;border-radius:var(--r)}body.night .flip{border-color:var(--line)}
+.amt{display:flex;gap:12px;flex-wrap:wrap}.amt label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.box{flex:1 1 260px;display:flex;border:var(--bw) solid var(--ink);background:var(--card);border-radius:var(--r)}body.night .box{border-color:var(--line);flex-basis:100%}.box input{flex:1;min-height:54px;padding:0 18px;border:0;background:none;color:var(--ink);font:600 18px var(--mono);border-radius:inherit}.box button{border:0;background:none;color:var(--pen);font:600 14px var(--mono);padding:0 18px;cursor:pointer}
+.amt .btn{flex:0 1 200px;min-height:56px}body.night .amt .btn{flex:1 1 100%;min-height:52px}
+.uses{padding:36px 34px}.uses ul{list-style:none;margin:20px 0 0;padding:0}.uses li{padding:16px 0;border-top:1px solid var(--line)}.uses b{display:block;font:600 21px var(--disp)}.uses a{text-underline-offset:4px}.uses span{color:var(--mute)}
+.door{display:flex;flex-direction:column;gap:22px}.door .t{height:12px;border-radius:99px;background:#1A1C24;overflow:hidden}.door .t i{display:block;height:100%;background:#6AD7FF;border-radius:99px;width:0}.door p{margin:0}
+footer{font:12px var(--mono);color:var(--mute);padding:20px 0 34px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}body.night footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,body.night .hero,.split,body.night .split{grid-template-columns:minmax(0,1fr)}body.night .hero{padding-bottom:44px}.pay{border-right:0;border-bottom:var(--bw) solid var(--frame)}.split>*+*{border-left:0;border-top:var(--bw) solid var(--frame)}.tb{grid-template-columns:repeat(3,minmax(0,1fr))}.tb div:first-child{grid-column:1/-1;border-right:0;border-bottom:var(--bw) solid var(--frame)}.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.bars{gap:2px;height:130px}body.night .split{gap:44px}}
+@media(max-width:560px){.pay,.slip,.pad,.mv,.uses{padding:24px 18px}body.night .mv{padding:26px 20px}header nav{order:3;width:100%}.tb{grid-template-columns:minmax(0,1fr)}.tb div,.tb div:first-child{border-right:0;border-bottom:1px solid var(--line)}th,td{font-size:15px}tbody th{font-size:18px}thead th{font-size:11px}tr.tot th{font-size:20px}tr.tot td{font-size:16px}.legs{grid-template-columns:minmax(0,1fr)}.flip{justify-self:center;transform:rotate(90deg)}.rule li:nth-child(even){visibility:hidden}.rule li.v{visibility:visible}.rule li:last-child,.rule li:nth-child(5){visibility:hidden}thead th+th{padding-left:8px}thead th{vertical-align:bottom}.amt .btn{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap">
+<header><a class="b" href="/">zChain</a><nav><a href="/build/">Build</a><a href="/cut/" aria-current="page">Cut</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav><div class="right"><button class="tog" id="tog" type="button" aria-label="Switch day or night look"></button><div id="wallet-connect"></div></div></header>
+<nav class="tabs" aria-label="Cut pages"><a href="/cut/" id="t-cut">Your diamond</a><a href="/cut/rewards/" aria-current="page">Rewards</a></nav>
+<main>
+<section class="sheet first" aria-label="Claim">
+ <div class="hero">
+  <div class="pay">
+   <h1><span class="day-only">Every<br>cut pays.</span><span class="night-only">The stone<br>pays you.</span></h1>
+   <p class="lede"><span class="day-only">Each facet you cut on zChain testnet earns test SDM. Verified testers claim it here, any time, as often as they like.</span><span class="night-only">Every facet you cut on zChain testnet drops test SDM into your diamond. Verified testers take it out here.</span></p>
+   <div class="ready day-only"><span class="r-lbl"></span><b class="r-num">0</b>test SDM</div>
+   <div class="acts"><button class="btn" id="claim" type="button">Connect wallet</button><a class="btn o night-only" href="#move" style="display:inline-flex">Move it to Fuji</a></div>
+   <p class="say" id="say" role="status"></p>
+   <p class="fine" id="fine">Test tokens with no value. You need a little ZCHN for the fee; <a href="/build/#s4">the faucet</a> gives you 5.</p>
+  </div>
+  <div class="slip day-only"><h2>What you’ve earned</h2><table><thead><tr><th scope="col">Track</th><th scope="col">Facets cut</th><th scope="col">Each pays</th><th scope="col">Earned</th></tr></thead><tbody id="slip"></tbody></table></div>
+  <div class="stone night-only"><svg id="crown" viewBox="0 0 400 400" role="img" aria-label="Your diamond, crown view"></svg><div><b class="r-num">0</b><span class="r-lbl"></span></div></div>
+ </div>
+ <div class="tb day-only" id="tb"><div>Tester<b id="b-a"></b></div><div>In your wallet<b id="b-w"></b></div><div>ID check<b id="b-v"></b></div><div>Claims close<b id="b-e"></b></div></div>
+</section>
+<section class="sheet pad day-only"><h2 class="toGo"></h2><p class="sub" style="margin-top:8px">Hold 100,000 test SDM and you can apply to run a zChain validator. A full diamond earns 120,000.</p>
+ <div class="rule"><div class="t"><i class="fill" data-of="120000"></i></div><div class="k"></div><ol><li>0</li><li>20,000</li><li>40,000</li><li>60,000</li><li>80,000</li><li class="v">100,000</li><li>120,000</li></ol><div class="m"><span>Validator spot</span></div></div></section>
+<section class="sheet pad night-only"><div class="head"><h2>Taller bars pay more</h2><span class="fine" id="sum"></span></div><div class="bars" id="bars" aria-hidden="true"></div><div class="keys" id="keys"></div></section>
+<section class="sheet"><div class="split">
+ <div class="mv" id="move"><h2><span class="day-only">Move it between zChain and Fuji</span><span class="night-only">Move it between chains</span></h2>
+  <div class="legs"><div class="leg"><small>From</small><b id="l-from"></b><span id="l-fb"></span></div><button class="flip" id="flip" type="button" aria-label="Swap direction">⇄</button><div class="leg"><small>To</small><b id="l-to"></b><span id="l-tb"></span></div></div>
+  <form class="amt" id="mv"><label for="amt">Amount of test SDM to move</label><div class="box"><input id="amt" inputmode="decimal" autocomplete="off" placeholder="0"><button type="button" id="max">Max</button></div><button class="btn" id="go" type="submit">Move</button></form>
+  <p class="say" id="msay" role="status"></p><p class="fine">Usually arrives in about 20 seconds. Same amount on the other side, no bridge fee.</p></div>
+ <div class="uses day-only"><h2>What to do with it</h2><ul><li><b><a href="/build/validator/">Apply to run a validator</a></b><span>100,000 test SDM staked on Fuji. Every operator is approved by hand.</span></li><li><b><a href="/build/">Pay people on zChain</a></b><span>It moves like any token, so use it in the apps you’re building.</span></li><li><b><a href="https://explorer.diamondz.one/address/0x0f70821f135fbf1FC0157F0ab9edb4Af041324ac" rel="noopener">Build with it</a></b><span>A live test token to point your contract at.</span></li></ul></div>
+ <div class="door night-only" style="display:flex"><h2>100,000 gets you to the validator door</h2><div class="t"><i class="fill" data-of="100000"></i></div><p class="m" id="d-go"></p><p class="fine">Stake 100,000 test SDM on Fuji and you can <a href="/build/validator/">apply to run a zChain validator</a>. Every operator is approved by hand. A full diamond earns 120,000.</p></div>
+</div></section>
+</main>
+<footer><span>zChain testnet. Test SDM, ZCHN and test USDC have no value; the chain can be reset while we build.</span><span><a href="https://explorer.diamondz.one/address/0x730d86179AC7D1291dA58698B5df3C56b70Fa658" rel="noopener">Rewards contract</a></span></footer>
+</div>
+<script type="module">
+const $ = id => document.getElementById(id), all = s => document.querySelectorAll(s);
+const TR = ["Start","Money","Prove","Build","Bring people"], TC = t => `var(--t${TR.indexOf(t)+1})`, E18 = 10n ** 18n;
+const PAY = { Start: 500, Money: 1000, Prove: 2500, Build: 3000, "Bring people": 2500 };
+const nf = n => Number(n).toLocaleString("en-US"), units = v => v == null ? "…" : (Number(v / 10n ** 14n) / 1e4).toLocaleString("en-US", { maximumFractionDigits: 4 });
+let data = null, list = null, chain = {}, me = null, connected = null, busy = false, busyFor = null, toFuji = true;
+
+const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+const night = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+function applyTheme(){ document.body.classList.toggle("night", night()); document.body.classList.toggle("day", !night()); $("tog").textContent = night() ? "☀ Day" : "☾ Night"; dispatchEvent(new Event("cut:theme")); render(); }
+$("tog").addEventListener("click", () => { root.dataset.theme = night() ? "light" : "dark"; try { localStorage.setItem("cut-theme", root.dataset.theme) } catch(e){} applyTheme(); });
+mq.addEventListener("change", applyTheme);
+
+/* geometry: crown 33 + pavilion 24 = 57 */
+const P = (r,d) => [Math.cos(d*Math.PI/180)*r, Math.sin(d*Math.PI/180)*r];
+const Tt=i=>P(.55,i*45),S=i=>P(.8,i*45+22.5),G=j=>P(1,j*22.5),L=i=>P(.6,i*45+22.5);
+const crown=[[0,1,2,3,4,5,6,7].map(Tt)],pav=[];
+for(let i=0;i<8;i++)crown.push([Tt(i),Tt((i+1)%8),S(i)]);
+for(let i=0;i<8;i++)crown.push([Tt(i),S((i+7)%8),G(2*i),S(i)]);
+for(let i=0;i<8;i++){crown.push([S(i),G(2*i),G(2*i+1)]);crown.push([S(i),G(2*i+1),G((2*i+2)%16)])}
+for(let i=0;i<8;i++)pav.push([[0,0],L((i+7)%8),G(2*i),L(i)]);
+for(let i=0;i<8;i++){pav.push([L(i),G(2*i),G(2*i+1)]);pav.push([L(i),G(2*i+1),G((2*i+2)%16)])}
+
+// what this wallet has: the posted list decides what can be claimed; the live score shows what is on its way
+function state(){
+  const row = list?.wallets?.[me], score = data?.scores?.[me], cut = new Set([...(row?.cut || []), ...(score?.cut || [])]);
+  const facets = data?.facets || [], earned = facets.filter(f => cut.has(f.n)).reduce((n, f) => n + (PAY[f.track] || 0), 0);
+  const listed = row ? BigInt(row.earned) : 0n, claimed = chain.claimed ?? null, ready = row && claimed != null && listed > claimed ? listed - claimed : 0n;
+  const start = data ? Date.parse(data.season.start + "T00:00:00Z") : 0, end = chain.end ? Number(chain.end) * 1000 : 0;
+  return { row, cut, facets, earned, claimed, ready, kyc: !!(row || score?.kyc), before: Date.now() < start, start, over: end && Date.now() > end, end, soon: row ? BigInt(earned) * E18 > listed : false };
+}
+const day = t => new Date(t).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+function render(){
+  const s = state(), dark = night(), claimed = Number((s.claimed || 0n) / E18), facets = s.facets;
+  const show = !me ? 120000 : s.ready > 0n ? Number(s.ready / E18) : s.row ? 0 : s.earned, lbl = !me ? "for a full diamond" : s.ready > 0n ? "ready to claim" : s.row ? (s.soon ? "ready; more on its way" : "ready to claim") : "earned so far";
+  const wait = me && !(s.ready > 0n) && (!data || (s.row && s.claimed == null)), big = wait ? "…" : nf(show), got = me && !data ? "…" : nf(s.earned), took = me && s.claimed == null ? "…" : nf(claimed); // never show a number we haven't read
+  all(".r-num").forEach(e => { e.textContent = big; e.classList.toggle("long", big.length > 6) }); all(".r-lbl").forEach(e => { const l = wait ? "checking" : lbl; e.textContent = dark ? l : l[0].toUpperCase() + l.slice(1) });
+  // the one button: whatever this wallet has to do next
+  const b = $("claim"); b.disabled = busy; b.dataset.do = "";
+  let note = "";
+  if (!connected) { b.textContent = "Connect wallet"; b.dataset.do = "connect" }
+  else if (s.over) { b.textContent = "Claims are closed"; b.disabled = true }
+  else if (chain.paused) { b.textContent = "Claims are paused"; b.disabled = true; note = "We paused claims while we check something. What you earned is safe." }
+  else if (s.ready > 0n) { b.textContent = `Claim ${units(s.ready)} test SDM`; b.dataset.do = "claim" }
+  else if (wait) { b.textContent = data ? "Checking your claim" : "Loading your facets"; b.disabled = true; note = "This tries again every minute." }
+  else if (!s.cut.size) { b.textContent = "Cut your first facet"; b.dataset.do = "cut" }
+  else if (!s.kyc) { b.textContent = "Pass the ID check to claim"; b.dataset.do = "id" }
+  else if (s.before) { b.textContent = `Claims open ${new Date(s.start).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"UTC"})}`; b.disabled = true; note = "Everything you cut before then counts." }
+  else if (!s.row || s.soon) { b.textContent = "Adding up your facets"; b.disabled = true; note = "New facets are ready to claim within about 20 minutes." }
+  else { b.textContent = "Cut more facets"; b.dataset.do = "cut"; note = "You’ve claimed everything you’ve earned so far." }
+  if (!busy && !$("say").dataset.keep) { $("say").className = "say"; $("say").textContent = note }
+  // day: pay slip
+  const rows = TR.map(t => { const fs = facets.filter(f => f.track === t), n = fs.filter(f => s.cut.has(f.n)).length; return { t, n, of: fs.length, open: fs.some(f => f.open), sum: n * PAY[t] } });
+  $("slip").innerHTML = rows.map(r => `<tr class="${r.open || !facets.length ? "" : "dim"}"><th scope="row">${r.t}</th><td>${!facets.length ? "…" : r.open || r.n ? `${r.n} of ${r.of}` : "Week 2"}</td><td>${nf(PAY[r.t])}</td><td>${nf(r.sum)}</td></tr>`).join("") +
+    `<tr class="tot"><th scope="row">Total earned</th><td>${s.cut.size} of 57</td><td></td><td>${got}</td></tr><tr class="dim"><th scope="row">Already claimed</th><td></td><td></td><td>${took}</td></tr>`;
+  $("b-a").textContent = me || "Connect a wallet"; $("b-w").textContent = me ? units(chain.onZ) + " test SDM" : "—"; $("b-v").textContent = !me ? "—" : s.kyc ? "Verified" : "Not yet"; $("b-v").className = s.kyc && me ? "ok" : ""; $("b-e").textContent = s.end ? day(s.end) : "April 10, 2027";
+  const left = Math.max(0, 100000 - s.earned); all(".toGo").forEach(e => e.textContent = !me || !data ? "100,000 gets you a validator spot" : left ? `${nf(s.earned)} down, ${nf(left)} to a validator spot` : `${nf(s.earned)} earned. That covers a validator spot.`);
+  all(".fill").forEach(e => e.style.width = Math.min(100, s.earned / Number(e.dataset.of) * 100) + "%");
+  $("d-go").textContent = me && !data ? "Loading your facets" : left ? `${nf(s.earned)} earned · ${nf(left)} to go` : `${nf(s.earned)} earned · enough to apply`;
+  // night: the stone and the bars
+  const col = f => TC(f.track), byN = new Map(facets.map(f => [f.n, f]));
+  $("crown").innerHTML = `<defs><radialGradient id="glow"><stop offset="0" stop-color="#6AD7FF" stop-opacity=".22"/><stop offset="1" stop-color="#06060A" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="200" fill="url(#glow)"/>` +
+    crown.map((p, k) => { const f = byN.get(k + 1), on = s.cut.has(k + 1) && f; return `<polygon points="${p.map(([x, y]) => `${(200 + x * 190).toFixed(1)},${(200 + y * 190).toFixed(1)}`).join(" ")}" style="fill:${on ? col(f) : "rgba(255,255,255,.03)"}" fill-opacity="${on ? .8 : 1}" stroke="rgba(232,235,240,.5)" stroke-linejoin="round"/>` }).join("") + `<circle cx="200" cy="200" r="103" fill="${s.cut.has(1) ? "#103040" : "#0C1720"}"/>`;
+  $("bars").innerHTML = facets.map(f => `<i class="${s.cut.has(f.n) ? "on" : ""}" style="--c:${col(f)};height:${28 + (PAY[f.track] - 500) / 2500 * 72}%"></i>`).join("");
+  $("keys").innerHTML = rows.map(r => `<div style="--c:${TC(r.t)}"><h3>${r.t}</h3><p>${nf(PAY[r.t])} a facet</p><p>${r.open || r.n ? `${r.n} of ${r.of} cut` : "Opens in week 2"}</p></div>`).join("");
+  $("sum").textContent = me ? `${s.cut.size} of 57 cut · ${got} earned · ${took} claimed` : "57 facets · 120,000 for all of them";
+  // moving
+  const z = ["zChain", chain.onZ], f = ["Avalanche Fuji", chain.onF], [from, to] = toFuji ? [z, f] : [f, z];
+  $("l-from").textContent = from[0]; $("l-to").textContent = to[0]; $("l-fb").textContent = me ? units(from[1]) + " test SDM" : ""; $("l-tb").textContent = me ? units(to[1]) + " test SDM" : "";
+  $("go").disabled = busy; const a = $("amt").value.trim(); $("go").textContent = !connected ? "Connect wallet" : amount(a) ? `Move ${units(amount(a))}` : "Move";
+  $("t-cut").href = "/cut/" + (me ? "#" + me : "");
+}
+function amount(v){ if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(v)) v = v.replace(/,/g, ""); if (!/^\d{1,9}(\.\d{1,18})?$/.test(v)) return 0n; const [w, d = ""] = v.split("."); return BigInt(w) * E18 + BigInt(d.padEnd(18, "0")) }
+
+const why = e => { const t = String(e?.message || e) + String(e?.data || "") + String(e?.cause?.message || ""); return e?.code === 4001 || /reject|denied|cancel/i.test(t) ? "You closed it in your wallet. Nothing was sent." : /insufficient funds|gas required|exceeds the balance/i.test(t) ? "Your wallet needs a little of that chain’s coin for the fee. The faucet on the Build page gives you some."
+  : /NotOnList|0x37c6d5cf/i.test(t) ? "The list was just updated. Wait a minute and claim again." : /NotVerified|0xa95362b5/i.test(t) ? "zChain can’t see your ID check yet. Open your ID Pass, then try again." : "That didn’t go through. Nothing was claimed or moved unless your wallet shows it. Try again in a minute." };
+const tell = (id, text, kind = "", hash, ex = "https://explorer.diamondz.one/tx/") => { if (busy && busyFor !== connected) return; const e = $(id); e.className = "say " + kind; e.textContent = text; e.dataset.keep = "1"; if (hash) { const a = document.createElement("a"); a.href = ex + hash; a.rel = "noopener"; a.target = "_blank"; a.textContent = "See it"; e.append(" ", a) } };
+async function run(id, job){ if (busy) return; busy = true; busyFor = connected; render(); try { await job() } catch (e) { console.warn(e); tell(id, why(e), "bad") } busy = false; await loadChain() }
+
+$("claim").addEventListener("click", () => { const d = $("claim").dataset.do;
+  if (d === "connect") return zr.connect(); if (d === "cut") return location.assign("/cut/#" + me); if (d === "id") return location.assign("/id/");
+  if (d === "claim") run("say", async () => { const s = state(), n = units(s.ready); tell("say", "Confirm the claim in your wallet."); const h = await zr.claim(s.row.earned, s.row.proof); tell("say", `${n} test SDM is in your wallet.`, "good", h) }) });
+$("flip").addEventListener("click", () => { toFuji = !toFuji; $("amt").value = ""; render() });
+$("max").addEventListener("click", () => { const v = toFuji ? chain.onZ : chain.onF; if (v) { const w = v / E18, d = (v % E18).toString().padStart(18, "0").replace(/0+$/, ""); $("amt").value = w + (d ? "." + d : "") } render() });
+$("amt").addEventListener("input", render);
+$("mv").addEventListener("submit", e => { e.preventDefault(); if (!connected) return zr.connect(); const n = amount($("amt").value.trim()), have = toFuji ? chain.onZ : chain.onF, dir = toFuji;
+  if (!n) return tell("msay", "Type how much to move.", "bad"); if (have == null) return tell("msay", "Your balance didn’t load. Try again in a minute.", "bad"); if (n > have) return tell("msay", `You have ${units(have)} test SDM on ${dir ? "zChain" : "Fuji"}.`, "bad");
+  run("msay", async () => { tell("msay", "Check your wallet."); const r = await zr.move(dir, n, t => tell("msay", t)), ex = dir ? undefined : "https://testnet.snowtrace.io/tx/"; $("amt").value = "";
+    tell("msay", r.arrived ? `${units(n)} test SDM arrived on ${dir ? "Fuji" : "zChain"}.` : "It’s sent and still on its way. Your balance here updates when it lands.", r.arrived ? "good" : "", r.hash, ex) }) });
+
+async function loadChain(){ const who = me; if (!window.zr) return; const c = await zr.read(who); if (who === me) { chain = c; render() } }
+async function load(){ const get = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null); const [d, l] = await Promise.all([get("/cut/scores.json"), get("/cut/rewards.json")]); if (d) data = d; if (l) list = l; if (!data && !busy) { tell("say", "Scores didn’t load. This tries again every minute.", "bad"); $("say").dataset.keep = "scores" } else if (data && $("say").dataset.keep === "scores") delete $("say").dataset.keep; render(); loadChain() }
+function who(a){ a = (a || "").toLowerCase(); me = /^0x[0-9a-f]{40}$/.test(a) ? a : null; chain = { end: chain.end, paused: chain.paused }; delete $("say").dataset.keep; $("msay").textContent = ""; render(); loadChain() }
+addEventListener("zchain:wallet", e => { const a = e.detail.address, was = connected; connected = a; if (a) who(a); else if (was) who(""); else { render(); loadChain() } });
+addEventListener("hashchange", () => { if (!connected) who(location.hash.slice(1)) });
+who(location.hash.slice(1)); applyTheme(); load(); setInterval(() => { if (!busy) load() }, 60000);
+</script>
+<script type="module" src="/cut/rewards/app/rewards.js"></script>
+</body></html>

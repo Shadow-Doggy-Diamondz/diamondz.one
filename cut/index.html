@@ -76,9 +76,12 @@ td.n{font:600 16px var(--mono);color:var(--hot)}td code{font-size:12px;overflow-
 footer{font:12px var(--mono);color:var(--mute);padding:6px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.hero,body.night .hero{grid-template-columns:minmax(0,1fr);direction:ltr}.draw{border-right:0;border-bottom:var(--bw) solid var(--frame)}.tracks{grid-template-columns:minmax(0,1fr)}.trk{border-right:0}.split{grid-template-columns:minmax(0,1fr)}.tb{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .cells{grid-template-columns:repeat(19,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){body{transition:none}}
+.tabs{display:inline-flex;margin:0 0 28px;border:var(--bw) solid var(--ink);font:600 14px var(--mono)}.tabs a{padding:0 22px;min-height:44px;display:flex;align-items:center;text-decoration:none}.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+body.night .tabs{border:0;gap:28px;margin:18px 0 0}body.night .tabs a{padding:0;color:var(--mute)}body.night .tabs a[aria-current]{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 </style></head><body>
 <div class="wrap">
 <header><a class="b" href="/">zChain</a><nav><a href="/build/">Build</a><a href="/cut/" aria-current="page">Cut</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a></nav><button class="tog" id="tog" type="button" aria-label="Switch day or night look"></button></header>
+<nav class="tabs" aria-label="Cut pages"><a href="/cut/" aria-current="page">Your diamond</a><a href="/cut/rewards/" id="t-rw">Rewards</a></nav>
 
 <section class="sheet" aria-label="Your diamond">
  <div class="hero">
@@ -111,10 +114,10 @@ footer{font:12px var(--mono);color:var(--mute);padding:6px 0 30px;display:flex;j
   <div><b>Doggy Diamondz PFP traits</b><span>Diamond-cut traits for the top 500.</span></div>
   <div><b>First in line for the Solidara test bond</b><span>Verified testers buy first.</span></div>
   <div><b>Builder spotlight</b><span>A Journal feature and an X post for wanted-list apps.</span></div>
-  <p class="pool">An SDM pool for verified testers will be announced before mainnet.</p>
+  <p class="pool">Every facet earns test SDM. <a href="/cut/rewards/">See what you’ve earned</a></p>
  </div>
 </div></section>
-<footer><span>zChain testnet. ZCHN and test USDC have no value; the chain can be reset while we build.</span><span><a href="/build/">How to build on zChain</a></span></footer>
+<footer><span>zChain testnet. ZCHN, test USDC and test SDM have no value; the chain can be reset while we build.</span><span><a href="/build/">How to build on zChain</a></span></footer>
 </div>
 <script>
 {
@@ -156,7 +159,7 @@ function render(){
   $("s-cut").textContent = cut.size; $("bar").style.width = (cut.size/57*100).toFixed(1)+"%";
   $("s-rank").textContent = rank ? "#"+rank : "—"; $("s-of").textContent = `of ${data.testers.toLocaleString("en-US")} testers`;
   $("s-kyc").textContent = me ? (me.kyc ? "yes" : "not yet") : "—";
-  $("tb-a").textContent = me ? me.a : "connect a wallet"; $("tb-f").textContent = `${cut.size} / 57`; $("tb-r").textContent = rank ? `#${rank} of ${data.testers}` : "—";
+  $("t-rw").href = "/cut/rewards/" + (me ? "#" + me.a : ""); $("tb-a").textContent = me ? me.a : "connect a wallet"; $("tb-f").textContent = `${cut.size} / 57`; $("tb-r").textContent = rank ? `#${rank} of ${data.testers}` : "—";
   $("tb-v").textContent = me ? (me.kyc ? "Yes" : "Not yet · facet 21") : "—"; $("tb-u").textContent = "block #" + data.block;
   const nb = $("next"); nb.innerHTML = `<div class="k"></div><h2></h2><p></p><div class="plus">+1 facet · counts automatically</div>`;
   nb.querySelector(".k").textContent = nf ? `NEXT · FACET ${nf.n} · ${nf.track.toUpperCase()}` : "ALL OPEN FACETS CUT";
