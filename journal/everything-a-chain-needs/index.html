@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything a chain needs. · zChain Journal</title><meta name="description" content="Our Avalanche L1 now runs on our own node, with our own RPC, explorer and relayer, money moving in and out, and live Chainlink prices."><link rel="canonical" href="https://diamondz.one/journal/everything-a-chain-needs/">
+<meta property="og:type" content="article"><meta property="og:url" content="https://diamondz.one/journal/everything-a-chain-needs/"><meta property="og:title" content="Everything a chain needs. · zChain Journal"><meta property="og:description" content="Our Avalanche L1 now runs on our own node, with our own RPC, explorer and relayer, money moving in and out, and live Chainlink prices.">
+<meta property="og:image" content="https://diamondz.one/journal/everything-a-chain-needs/card.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@DiamondzShadoM">
+<link rel="alternate" type="application/rss+xml" title="zChain Journal" href="https://diamondz.one/journal/feed.xml"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 170'%3E%3Cpath d='M48 8h104l44 46-96 108L4 54z' fill='%232a1846'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300;1,9..144,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light;--paper:#ede7f3;--ink:#2a1846;--deep:#160a28;--ember:#ff7a3d;--mute:#5b4b73;--line:#cbbfd9}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Geist,system-ui,sans-serif}
+a{color:inherit}a:focus-visible,.btn:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px max(5vw,16px);border-bottom:1px solid var(--line)}
+nav .brand{font:italic 400 28px/1 Fraunces,Georgia,serif;text-decoration:none}nav .links{display:flex;gap:26px;flex-wrap:wrap}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px}nav .links a:hover,nav .links a[aria-current]{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:15px;border-radius:2px}
+.kick{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#b4471a}
+article{max-width:720px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
+article h1{font:300 clamp(44px,6.2vw,84px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:18px 0 24px}
+.dek{font:italic 300 clamp(20px,2.2vw,25px)/1.45 Fraunces,Georgia,serif;color:var(--mute);margin:0 0 28px}
+.by{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:14px 0;border-block:1px solid var(--line);margin-bottom:44px}
+article h2{font:400 clamp(26px,2.8vw,34px)/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:52px 0 14px}
+article p{margin:0 0 20px}article ul{margin:0 0 24px;padding:0;list-style:none;border-top:1px solid var(--line)}
+article li{padding:12px 0 12px 22px;border-bottom:1px solid var(--line);position:relative}
+article li::before{content:"";position:absolute;left:0;top:22px;width:8px;height:8px;background:var(--ember)}
+article p a,article li a{text-decoration-color:var(--ember);text-underline-offset:3px;overflow-wrap:anywhere}
+.cta{margin-top:40px}.more{border-top:1px solid var(--line);margin-top:72px;padding-top:28px}
+.more h3{font:italic 400 22px Fraunces,serif;margin:0 0 12px}.more a{display:block;padding:10px 0;font:400 22px/1.25 Fraunces,serif;text-decoration:none}
+.more a:hover{color:var(--ember)}
+.list{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,112px) max(5vw,16px) 96px}
+.list h1{font:300 clamp(56px,8vw,128px)/.95 Fraunces,Georgia,serif;letter-spacing:-.035em;margin:0 0 18px}
+.list .lede{max-width:560px;color:var(--mute);margin:0 0 56px;font-size:18px}
+.entries{border-top:1.5px solid var(--ink)}
+.entry{display:grid;grid-template-columns:160px minmax(0,1fr) 120px;gap:32px;padding:30px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.entry time,.entry .rt{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:10px}
+.entry .rt{text-align:right}.entry b{display:block;font:300 clamp(30px,3.4vw,46px)/1.05 Fraunces,serif;letter-spacing:-.02em}
+.entry p{margin:10px 0 0;color:var(--mute);max-width:680px}.entry:hover b{color:var(--ember)}
+.press{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:88px;padding-top:28px;border-top:1px solid var(--line)}
+.press h2{font:400 30px/1.1 Fraunces,serif;margin:0 0 12px}.press p{margin:0 0 12px;color:var(--mute)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}.entry .rt{text-align:left;padding-top:0}.press{grid-template-columns:minmax(0,1fr)}}</style></head><body><nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/" aria-current="page">Journal</a><a href="/#receipts">Receipts</a></div></nav>
+<article><div class="kick">The chain · 1 of 4</div><h1>Everything a chain needs.</h1><p class="dek">Our Avalanche L1 now runs on our own node, with our own RPC, explorer and relayer, money moving in and out, and live Chainlink prices.</p>
+<div class="by"><span>zChain Journal</span><time datetime="2026-12-25">December 25, 2026</time><span>2 min read</span></div>
+<p>zChain went live on Avalanche’s Fuji testnet on December 23. A launch is the easy part. The real work is everything a chain needs before anyone can build on it: a node you control, an RPC developers can hit, an explorer, a way to move money in and out, and prices you can trust. In the two days since, zChain got all of it.</p>
+<h2>It runs on our own node</h2>
+<p>zChain launched with a validator managed by Avalanche’s Builder Console. On launch day we added our own node, raised its weight step by step (the Validator Manager lets each change move at most 20% of the total), then removed the managed one. zChain now runs on our node alone. Nobody else can stop it, and nobody else sets its rules.</p>
+<h2>Developers get the basics, done properly</h2>
+<ul><li><b>RPC.</b> https://rpc.diamondz.one for everyone, https://dev-rpc.diamondz.one with tracing for builders. Both sit behind a gateway with a method allowlist and per-address limits, so nothing reaches the node that shouldn’t.</li><li><b>Explorer.</b> <a href="https://explorer.diamondz.one" rel="noopener">explorer.diamondz.one</a>, our own Blockscout, with verified contracts.</li><li><b>Faucet.</b> 5 test ZCHN a day from the <a href="https://diamondz.one/build/">Build page</a>, enough for hundreds of transactions.</li><li><b>Fees.</b> The minimum base fee is 0.01 gwei. A transaction costs a fraction of a cent of test gas.</li></ul>
+<h2>Money moves both ways</h2>
+<p>zChain talks to the rest of Avalanche with Interchain Messaging (ICM), and we run our own ICM relayer, so messages don’t wait on anyone else’s infrastructure.</p>
+<ul><li><b>USDC comes in</b> from Avalanche’s C-Chain over Avalanche’s token bridge, and from Base through Chainlink CCIP and then the same bridge.</li><li><b>ZCHN goes out.</b> Wrapped ZCHN now bridges to the C-Chain as “zChain ZCHN”. Our first transfer arrived in about ten seconds.</li></ul>
+<p>With both directions live, Avalanche’s own Builder Console now shows zChain fully configured and healthy.</p>
+<h2>Prices you can build on</h2>
+<p>Every hour, Chainlink’s AVAX/USD price, and gold and silver mirrored from Chainlink’s Avalanche feeds, are published to zChain over ICM. Contracts on zChain read them like any Chainlink feed. A watchdog alerts us if a newer price hasn’t arrived within two hours.</p>
+<h2>The details</h2>
+<ul><li><b>EVM chain ID:</b> 878317</li><li><b>RPC:</b> https://rpc.diamondz.one</li><li><b>Explorer:</b> <a href="https://explorer.diamondz.one" rel="noopener">explorer.diamondz.one</a></li><li><b>USDC on zChain:</b> <a href="https://explorer.diamondz.one/address/0x0271468f8c1a09c88f517c13eeee38d6be7aedc5" rel="noopener">0x0271468f8c1a09c88f517c13eeee38d6be7aedc5</a></li><li><b>Wrapped ZCHN on zChain:</b> <a href="https://explorer.diamondz.one/address/0x8B0e8894B16d685A7586A55cb9e76B0fFcEb096c" rel="noopener">0x8B0e8894B16d685A7586A55cb9e76B0fFcEb096c</a></li><li><b>zChain ZCHN on the C-Chain:</b> <a href="https://testnet.snowtrace.io/address/0x0BDdac7f2BcDD2E1C13d8F563A877E4c3025D205" rel="noopener">0x0BDdac7f2BcDD2E1C13d8F563A877E4c3025D205</a></li></ul>
+<p>Tomorrow: the building blocks we put on top, starting with a way to prove you’re one real person.</p>
+<p class="cta"><a class="btn" href="https://diamondz.one/build/">Build on zChain →</a></p>
+<div class="more"><h3>More from the Journal</h3><a href="/journal/a-jury-for-scam-coins/">A jury for scam coins.</a><a href="/journal/zchain-is-live-on-avalanche/">zChain is live.</a><a href="/journal/one-chain-for-everything-we-build/">One chain for everything we build.</a><a href="/journal/a-zero-knowledge-proof-on-stellar/">A zero-knowledge proof, checked on Stellar.</a><a href="/journal/dont-dump-it-bond-it/">Don’t dump it. Bond it.</a><a href="/journal/a-coin-backed-by-nvidia/">A new coin, backed by Nvidia.</a><a href="/journal/give-to-causes-you-can-check/">A gift should travel like a sealed letter.</a><a href="/journal/quicknode-picked-us/">QuickNode picked us.</a><a href="/journal/">All articles →</a></div></article><footer><span>zChain · Doggy Diamondz · Solidara · Crypto 4 A Cause</span><span><a href="/journal/feed.xml">RSS</a> · <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a></span></footer></body></html>
