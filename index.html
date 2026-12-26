@@ -284,6 +284,19 @@ footer small{color:#a99bc2;font-size:13px;display:block;text-align:right}
 .menu .btn{background:var(--ember);color:var(--deep);justify-content:center;flex:none;min-height:52px}
 html:has(.menu[open]){overflow:hidden}
 
+/* small laptops: the headline fits beside the stone */
+@media(min-width:1001px) and (max-width:1365px){.hl{font-size:5.8vw}}
+@media(min-width:1366px) and (max-width:1599px){.hl{font-size:6.4vw}}
+/* tablets: headline above and below the stone, links in the menu */
+@media(max-width:1000px){
+ nav .links,.cap,.tag,#lines{display:none}
+ .mbtn{display:inline-flex}
+ .hero{min-height:900px}
+ .define{top:92px;right:max(5vw,16px);max-width:520px}
+ .hl{font-size:clamp(76px,11vw,108px)}
+ .pitch{max-width:560px}
+}
+
 /* phones: the site's rows stay rows, and you swipe them */
 @media(max-width:760px){
  .mbtn{display:inline-flex}
@@ -640,7 +653,7 @@ tick(); const cdTimer = setInterval(tick, 30000);
 const menu = document.getElementById('menu');
 document.querySelectorAll('.mbtn').forEach(b => b.addEventListener('click', () => menu.showModal()));
 menu.addEventListener('click', e => { if (e.target.closest('a,.mclose')) menu.close(); });
-matchMedia('(min-width:761px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
+matchMedia('(min-width:1001px)').addEventListener('change', e => { if (e.matches && menu.open) menu.close(); });
 
 // sticky buy bar once the stone is behind you
 const bar = document.getElementById('bar');
@@ -778,22 +791,22 @@ else {
 
   const t0 = performance.now(); let intro = reduce ? 0 : 1;
   const frame = now => {
-   const t = (now - t0) / 1000, r = hero.getBoundingClientRect(), wide = r.width > 760;
+   const t = (now - t0) / 1000, r = hero.getBoundingClientRect(), wide = r.width > 1000, pad = r.width > 760 ? r.width * .05 : 16;
    mx += (tx - mx) * .05; my += (ty - my) * .05;
    const yaw = (reduce ? .6 : t * .22) + mx * .9, pitch = .42 + my * .22;
    const D = Math.min(r.height * (wide ? .74 : .46), r.width * (wide ? .44 : .82)) * dpr;
    const fov = .55, dist = 4.2, s = (D / 2) / H * 2 * dist * Math.tan(fov / 2) / 1.0;
-   const dEl = document.querySelector('.define'), topA = dEl.offsetTop + dEl.offsetHeight + 14;
+   const pitchEl = document.querySelector('.pitch'), dEl = document.querySelector('.define'), topA = dEl.offsetTop + dEl.offsetHeight + 14;
    const cyFrac = wide ? .5 : (topA + h1a.offsetHeight + D / dpr * .34 + 10) / r.height; const off = [0, (.5 - cyFrac) * 2];
    const Pm = M.persp(fov, W / H, .1, 20), Mm = M.model(yaw, pitch, s, dist);
    // headline around the stone
    const gemL = r.width / 2 - D / dpr * .5, gemR = r.width / 2 + D / dpr * .5, midY = r.height * cyFrac;
    if (wide) {
     h1a.style.left = ''; h1a.style.right = (r.width - gemL - D / dpr * .05) + 'px'; h1a.style.top = (midY - h1a.offsetHeight * 1.02) + 'px';
-    h1b.style.right = ''; h1b.style.left = (gemR - D / dpr * .07) + 'px'; h1b.style.top = (midY + 4) + 'px';
+    h1b.style.right = ''; h1b.style.left = (gemR - D / dpr * .07) + 'px'; h1b.style.top = (midY + D / dpr * .075) + 'px';
    } else {
-    h1a.style.right = ''; h1a.style.left = '16px'; h1a.style.top = topA + 'px';
-    h1b.style.left = ''; h1b.style.right = '16px'; h1b.style.top = (midY + D / dpr * .34 + 6) + 'px';
+    h1a.style.right = ''; h1a.style.left = pad + 'px'; h1a.style.top = topA + 'px';
+    h1b.style.left = ''; h1b.style.right = pad + 'px'; h1b.style.top = (midY + D / dpr * .34 + 6) + 'px';
    }
    // mesh pass at cell resolution
    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, cw, ch); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -816,10 +829,10 @@ else {
    if (wide) G.anc.forEach((a, i) => {
     const e = M.apply(Mm, a[0]), c = M.apply(Pm, e); const x = (c[0] / c[3] + off[0]) * .5 + .5, y = 1 - ((c[1] / c[3] + off[1]) * .5 + .5);
     const n = M.apply(Mm, a[1], 0), facing = -(n[0] * e[0] + n[1] * e[1] + n[2] * e[2]) / Math.hypot(e[0], e[1], e[2]) / (Math.hypot(n[0], n[1], n[2]) || 1);
-    const ax = x * r.width, ay = y * r.height, left = ax < r.width / 2, lx2 = left ? ax - 60 : ax + 60, ly2 = left ? Math.max(ay + 38, midY + 44) : Math.min(ay - 64, midY - 52);
+    const ax = x * r.width, ay = y * r.height, left = ax < r.width / 2, lx2 = left ? ax - 60 : ax + 60, ly2 = left ? Math.min(Math.max(ay + 38, midY + 44), pitchEl.offsetTop - 48) : Math.min(ay - 64, midY - 52);
     const tg = document.getElementById('tag' + i), ln = document.getElementById('ln' + i);
     tg.className = 'tag' + (left ? ' l' : ''); tg.style.top = (ly2 - 14) + 'px';
-    if (left) { tg.style.left = ''; tg.style.right = (r.width - lx2 + 5) + 'px'; } else { tg.style.right = ''; tg.style.left = (lx2 - 5) + 'px'; }
+    if (left) { tg.style.left = ''; tg.style.right = Math.min(r.width - lx2 + 5, r.width - tg.offsetWidth - 8) + 'px'; } else { tg.style.right = ''; tg.style.left = Math.min(lx2 - 5, r.width - tg.offsetWidth - 8) + 'px'; }
     const op = Math.max(0, Math.min(1, (facing + .05) * 4)); tg.style.opacity = op;
     ln.setAttribute('x1', ax); ln.setAttribute('y1', ay); ln.setAttribute('x2', lx2); ln.setAttribute('y2', ly2); ln.setAttribute('opacity', op);
    });
