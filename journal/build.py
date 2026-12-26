@@ -146,7 +146,7 @@ def stamp_footers():
     for f in FOOT_PAGES:
         p = os.path.join(os.path.dirname(ROOT), f); s = open(p, encoding="utf-8").read()
         n, k = re.subn(r"<!-- foot:start -->.*?<!-- foot:end -->", lambda _: FOOT_MENU, s, flags=re.S)
-        if k != 1: raise SystemExit(f"{f}: expected one foot marker pair, found {k}")
+        if k != 1: print(f"WARNING {f}: expected one foot marker pair, found {k}; footer left as is"); continue  # never block an article
         if n != s: open(p, "w", encoding="utf-8").write(n)
 
 def main():
