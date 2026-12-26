@@ -67,7 +67,7 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
 .wrow b.ok{color:#1f7a45}.wrow b.bad{color:var(--red)}.wrow.wrong{outline:2px solid var(--red);outline-offset:-2px}
 .wrow .act{display:flex;align-items:center}.wrow .act a,.wrow .act button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--ink);color:var(--vel);font:600 13px "IBM Plex Mono";text-decoration:none;cursor:pointer}
 @media(max-width:900px){.wrow{grid-template-columns:repeat(2,minmax(0,1fr))}.wrow>div{border-bottom:1px solid var(--rule)}}
-@media(max-width:760px){#s2>table,#s2>table tbody,#s2>table tr,#s2>table td{display:block;width:auto;height:auto}#s2>table thead{display:none}#s2>table tr{padding:14px 0;border-bottom:1px solid var(--rule)}#s2>table td{padding:3px 0;border:0;text-align:left;overflow-wrap:anywhere;white-space:normal}#s2>table td *{white-space:normal;overflow-wrap:anywhere}}
+@media(max-width:760px){.stk,.stk tbody,.stk tr,.stk td{display:block;width:auto;height:auto}.stk thead{display:none}.stk tr{padding:14px 0;border-bottom:1px solid var(--rule)}.stk td{padding:3px 0;border:0;text-align:left;overflow-wrap:anywhere;white-space:normal}.stk td *{white-space:normal;overflow-wrap:anywhere}}
 </style></head><body>
 <div class="sheet">
 <header class="top"><a class="b" href="/">zChain</a><nav><a href="#docs">Docs</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a><a href="/build/validator/">Run a validator</a></nav><span id="wallet-connect" class="wc"></span></header>
@@ -117,7 +117,7 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
 
 <div class="frame" id="s2">
  <div class="sec"><h2>Interfaces</h2><p class="sub">What a contract on zChain can call today. Red figures are read off the chain.</p>
-  <table><thead><tr><th>Part</th><th>Address</th><th>Reading</th><th>Call</th></tr></thead><tbody>
+  <table class="stk"><thead><tr><th>Part</th><th>Address</th><th>Reading</th><th>Call</th></tr></thead><tbody>
    <tr><td>AVAX/USD price (Chainlink)</td><td><a href="https://explorer.diamondz.one/address/0x4bAd7c7257016f0b94144775f53C5BdF97219ED0" rel="noopener"><code>0x4bAd7c7257016f0b94144775f53C5BdF97219ED0</code></a></td><td class="v" id="i-price">—</td><td><code>latestPrice("AVAX/USD")</code></td></tr>
    <tr><td>USDC, 6 decimals</td><td><a href="https://explorer.diamondz.one/address/0x0271468f8c1a09c88f517c13eeee38d6be7aedc5" rel="noopener"><code>0x0271468f8c1a09c88f517c13eeee38d6be7aedc5</code></a></td><td class="v" id="i-usdc">—</td><td><code>totalSupply()</code></td></tr>
    <tr><td>KYC check</td><td><a href="https://explorer.diamondz.one/address/0xf2c311b13C671F16c2d8C0c94a546c2e58798b81" rel="noopener"><code>0xf2c311b13C671F16c2d8C0c94a546c2e58798b81</code></a></td><td class="v">yes / no</td><td><code>hasClaim(wallet, keccak256("KYC_VERIFIED"))</code></td></tr>
@@ -136,7 +136,7 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
 
 <div class="frame" id="s3">
  <div class="sec"><h2>Revision schedule: the testnet plan</h2><p class="sub">Each revision is a change to the chain. Stamped when it ships.</p>
-  <table><thead><tr><th>Rev</th><th>When</th><th>Change</th><th>Status</th></tr></thead><tbody id="revs"></tbody></table>
+  <table class="stk"><thead><tr><th>Rev</th><th>When</th><th>Change</th><th>Status</th></tr></thead><tbody id="revs"></tbody></table>
  </div>
 </div>
 
