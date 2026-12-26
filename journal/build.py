@@ -88,9 +88,27 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 @media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}.entry .rt{text-align:left;padding-top:0}.press{grid-template-columns:minmax(0,1fr)}}"""
 
 def nav(cur):
-    return f'<nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/"{" aria-current=\"page\"" if cur else ""}>Journal</a><a href="/#receipts">Receipts</a></div></nav>'
+    return f'<nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/"{" aria-current=\"page\"" if cur else ""}>Journal</a><a href="/#receipts">Receipts</a><a href="#docs">Docs</a></div></nav>'
 
-FOOT = '<footer><span>zChain · Doggy Diamondz · Solidara · Crypto 4 A Cause</span><span><a href="/journal/feed.xml">RSS</a> · <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a></span></footer>'
+# One footer menu for the whole site. main() writes it into every page in FOOT_PAGES, between the foot markers.
+GB = "https://diamondzshadowmovies.gitbook.io"
+FOOT_COLS = [
+    ("Docs", [("Build on zChain", "/build/"), ("Run a validator", "/build/validator/"), ("Doggy Diamondz docs", f"{GB}/doggy-diamondz/"),
+              ("Contract addresses", f"{GB}/doggy-diamondz/reference/contract-addresses"), ("Solidara papers", f"{GB}/solidara-papers/"),
+              ("Crypto 4 A Cause papers", f"{GB}/crypto-4-a-cause/")]),
+    ("Testnet", [("Explorer", "https://explorer.diamondz.one"), ("Test coins", "/build/#faucet"), ("ID Pass", "/id/"), ("The Cut", "/cut/"), ("Rewards", "/cut/rewards/")]),
+    ("Products", [("Doggy Diamondz Dex", "https://dex.diamondz.one"), ("Doggy Diamondz Vault", "https://vault.diamondz.one"), ("Solidara", "https://solidara.live"),
+                  ("Crypto 4 A Cause", "https://crypto4ac.com"), ("ShadowTV", "https://shadowtv.diamondz.one")]),
+    ("zChain", [("Journal", "/journal/"), ("Press", "/journal/#press"), ("X", "https://x.com/DiamondzShadoM"), ("Email", "mailto:labz@diamondz.one"), ("Studio", "https://diamondzshadow.net")]),
+]
+FOOT_CSS = """.ft{flex:1 0 100%;grid-column:1/-1;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:32px 28px;padding:36px 0 30px;font-family:inherit;font-size:15px;line-height:1.4;text-align:left}
+.ft b{display:block;font-weight:600;font-size:15px;margin:0 0 8px}.ft a{display:block;padding:5px 0;color:inherit;text-decoration:none}.ft a:hover,.ft a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#docs{scroll-margin-top:90px}@media(max-width:760px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft a{padding:11px 0}}"""
+FOOT_MENU = "<!-- foot:start --><style>" + FOOT_CSS + '</style><div class="ft" role="navigation" aria-label="Footer">' + "".join(
+    f'<div{" id=docs" if h == "Docs" else ""}><b>{h}</b>' + "".join(f'<a href="{u}"{" rel=noopener" if u.startswith("http") else ""}>{t}</a>' for t, u in ls) + "</div>"
+    for h, ls in FOOT_COLS) + "</div><!-- foot:end -->"
+FOOT_PAGES = ["index.html", "build/index.html", "build/validator/index.html", "cut/index.html", "cut/rewards/index.html", "id/index.html"]
+FOOT = f'<footer>{FOOT_MENU}<span>zChain · Doggy Diamondz · Solidara · Crypto 4 A Cause</span><span><a href="/journal/feed.xml">RSS</a> · <a href="https://x.com/DiamondzShadoM" rel="noopener">@DiamondzShadoM</a></span></footer>'
 
 def human(d):
     y, m, dd = map(int, d.split("-"))
@@ -124,7 +142,15 @@ def render_card(a, out):
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60)
     os.unlink(tmp)
 
+def stamp_footers():
+    for f in FOOT_PAGES:
+        p = os.path.join(os.path.dirname(ROOT), f); s = open(p, encoding="utf-8").read()
+        n, k = re.subn(r"<!-- foot:start -->.*?<!-- foot:end -->", lambda _: FOOT_MENU, s, flags=re.S)
+        if k != 1: raise SystemExit(f"{f}: expected one foot marker pair, found {k}")
+        if n != s: open(p, "w", encoding="utf-8").write(n)
+
 def main():
+    stamp_footers()
     cards = "--no-cards" not in sys.argv
     arts = sorted((parse(os.path.join(ROOT, "src", f)) for f in os.listdir(os.path.join(ROOT, "src")) if f.endswith(".md")),
                   key=lambda a: (a["date"], a["title"]), reverse=True)

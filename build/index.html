@@ -67,9 +67,10 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
 .wrow b.ok{color:#1f7a45}.wrow b.bad{color:var(--red)}.wrow.wrong{outline:2px solid var(--red);outline-offset:-2px}
 .wrow .act{display:flex;align-items:center}.wrow .act a,.wrow .act button{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--ink);background:var(--ink);color:var(--vel);font:600 13px "IBM Plex Mono";text-decoration:none;cursor:pointer}
 @media(max-width:900px){.wrow{grid-template-columns:repeat(2,minmax(0,1fr))}.wrow>div{border-bottom:1px solid var(--rule)}}
+@media(max-width:760px){#s2>table,#s2>table tbody,#s2>table tr,#s2>table td{display:block;width:auto;height:auto}#s2>table thead{display:none}#s2>table tr{padding:14px 0;border-bottom:1px solid var(--rule)}#s2>table td{padding:3px 0;border:0;text-align:left;overflow-wrap:anywhere;white-space:normal}#s2>table td *{white-space:normal;overflow-wrap:anywhere}}
 </style></head><body>
 <div class="sheet">
-<header class="top"><a class="b" href="/">zChain</a><nav><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a><a href="/build/validator/">Run a validator</a></nav><span id="wallet-connect" class="wc"></span></header>
+<header class="top"><a class="b" href="/">zChain</a><nav><a href="#docs">Docs</a><a href="/journal/">Journal</a><a href="https://explorer.diamondz.one" rel="noopener">Explorer</a><a href="#s1">1 Arrangement</a><a href="#s2">2 Interfaces</a><a href="#s3">3 Revisions</a><a href="#s4">4 Notes</a><a href="/build/validator/">Run a validator</a></nav><span id="wallet-connect" class="wc"></span></header>
 
 <div class="frame" id="s1"><div class="zone" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
  <div class="hero">
@@ -158,7 +159,9 @@ footer{font:500 12px "IBM Plex Mono";color:var(--mute);padding:0 0 28px;display:
   </div>
  </div></div>
 </div>
-<footer><span>zChain testnet. ZCHN and test USDC have no value; the chain can be reset while we build.</span><span id="mode"></span></footer>
+<footer><!-- foot:start --><style>.ft{flex:1 0 100%;grid-column:1/-1;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:32px 28px;padding:36px 0 30px;font-family:inherit;font-size:15px;line-height:1.4;text-align:left}
+.ft b{display:block;font-weight:600;font-size:15px;margin:0 0 8px}.ft a{display:block;padding:5px 0;color:inherit;text-decoration:none}.ft a:hover,.ft a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#docs{scroll-margin-top:90px}@media(max-width:760px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft a{padding:11px 0}}</style><div class="ft" role="navigation" aria-label="Footer"><div id=docs><b>Docs</b><a href="/build/">Build on zChain</a><a href="/build/validator/">Run a validator</a><a href="https://diamondzshadowmovies.gitbook.io/doggy-diamondz/" rel=noopener>Doggy Diamondz docs</a><a href="https://diamondzshadowmovies.gitbook.io/doggy-diamondz/reference/contract-addresses" rel=noopener>Contract addresses</a><a href="https://diamondzshadowmovies.gitbook.io/solidara-papers/" rel=noopener>Solidara papers</a><a href="https://diamondzshadowmovies.gitbook.io/crypto-4-a-cause/" rel=noopener>Crypto 4 A Cause papers</a></div><div><b>Testnet</b><a href="https://explorer.diamondz.one" rel=noopener>Explorer</a><a href="/build/#faucet">Test coins</a><a href="/id/">ID Pass</a><a href="/cut/">The Cut</a><a href="/cut/rewards/">Rewards</a></div><div><b>Products</b><a href="https://dex.diamondz.one" rel=noopener>Doggy Diamondz Dex</a><a href="https://vault.diamondz.one" rel=noopener>Doggy Diamondz Vault</a><a href="https://solidara.live" rel=noopener>Solidara</a><a href="https://crypto4ac.com" rel=noopener>Crypto 4 A Cause</a><a href="https://shadowtv.diamondz.one" rel=noopener>ShadowTV</a></div><div><b>zChain</b><a href="/journal/">Journal</a><a href="/journal/#press">Press</a><a href="https://x.com/DiamondzShadoM" rel=noopener>X</a><a href="mailto:labz@diamondz.one">Email</a><a href="https://diamondzshadow.net" rel=noopener>Studio</a></div></div><!-- foot:end --><span>zChain testnet. ZCHN and test USDC have no value; the chain can be reset while we build.</span><span id="mode"></span></footer>
 </div>
 <script>
 {

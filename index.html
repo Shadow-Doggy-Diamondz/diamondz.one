@@ -343,15 +343,16 @@ html:has(.menu[open]){overflow:hidden}
  footer .wrap{gap:28px}
 }
 @media(max-width:350px){.hero{min-height:810px}.acts .btn{padding:0 11px;font-size:14px}.mbtn{padding:0 11px;font-size:14px}}
+@media(min-width:901px) and (max-width:1180px){.hero nav .links{gap:16px;flex-wrap:nowrap;font-size:14px}.hero nav .links a{white-space:nowrap}.hero nav .btn{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="bar" id="bar"><a class="brand" href="#top">zChain</a><span class="mid" id="barmid">One chain you can check.</span><span class="acts"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><button type="button" class="mbtn" aria-haspopup="dialog" aria-controls="menu"><i aria-hidden="true"></i>Menu</button></span></div>
-<dialog class="menu" id="menu" aria-label="Menu"><div class="mtop"><a class="brand" href="#top">zChain</a><button type="button" class="mclose" autofocus>Close</button></div><div class="mlinks"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div><a class="btn" href="https://dex.diamondz.one">Open the Dex</a></dialog>
+<dialog class="menu" id="menu" aria-label="Menu"><div class="mtop"><a class="brand" href="#top">zChain</a><button type="button" class="mclose" autofocus>Close</button></div><div class="mlinks"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#docs">Docs</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div><a class="btn" href="https://dex.diamondz.one">Open the Dex</a></dialog>
 <header class="hero" id="top">
  <nav>
   <a class="brand" href="#top">zChain</a>
-  <div class="links"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
+  <div class="links"><a href="#products">Products</a><a href="/journal/">Journal</a><a href="#zchain">zChain testnet</a><a href="/build/">Build</a><a href="#docs">Docs</a><a href="#rnd">R&amp;D</a><a href="#roadmap">Roadmap</a><a href="#tvl">TVL</a><a href="https://diamondzshadow.net">Studio</a></div>
   <span class="acts"><a class="btn" href="https://dex.diamondz.one">Open the Dex</a><button type="button" class="mbtn" aria-haspopup="dialog" aria-controls="menu"><i aria-hidden="true"></i>Menu</button></span>
  </nav>
  <p class="define"><b>zChain</b>, n. The chain that runs Doggy Diamondz, Solidara and Crypto 4 A Cause. Every contract on it is public, so anyone can check it.</p>
@@ -565,6 +566,9 @@ async function tvl(api) {
 
 <footer class="band">
  <div class="wrap">
+  <!-- foot:start --><style>.ft{flex:1 0 100%;grid-column:1/-1;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:32px 28px;padding:36px 0 30px;font-family:inherit;font-size:15px;line-height:1.4;text-align:left}
+.ft b{display:block;font-weight:600;font-size:15px;margin:0 0 8px}.ft a{display:block;padding:5px 0;color:inherit;text-decoration:none}.ft a:hover,.ft a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+#docs{scroll-margin-top:90px}@media(max-width:760px){.ft{grid-template-columns:repeat(2,minmax(0,1fr))}.ft a{padding:11px 0}}</style><div class="ft" role="navigation" aria-label="Footer"><div id=docs><b>Docs</b><a href="/build/">Build on zChain</a><a href="/build/validator/">Run a validator</a><a href="https://diamondzshadowmovies.gitbook.io/doggy-diamondz/" rel=noopener>Doggy Diamondz docs</a><a href="https://diamondzshadowmovies.gitbook.io/doggy-diamondz/reference/contract-addresses" rel=noopener>Contract addresses</a><a href="https://diamondzshadowmovies.gitbook.io/solidara-papers/" rel=noopener>Solidara papers</a><a href="https://diamondzshadowmovies.gitbook.io/crypto-4-a-cause/" rel=noopener>Crypto 4 A Cause papers</a></div><div><b>Testnet</b><a href="https://explorer.diamondz.one" rel=noopener>Explorer</a><a href="/build/#faucet">Test coins</a><a href="/id/">ID Pass</a><a href="/cut/">The Cut</a><a href="/cut/rewards/">Rewards</a></div><div><b>Products</b><a href="https://dex.diamondz.one" rel=noopener>Doggy Diamondz Dex</a><a href="https://vault.diamondz.one" rel=noopener>Doggy Diamondz Vault</a><a href="https://solidara.live" rel=noopener>Solidara</a><a href="https://crypto4ac.com" rel=noopener>Crypto 4 A Cause</a><a href="https://shadowtv.diamondz.one" rel=noopener>ShadowTV</a></div><div><b>zChain</b><a href="/journal/">Journal</a><a href="/journal/#press">Press</a><a href="https://x.com/DiamondzShadoM" rel=noopener>X</a><a href="mailto:labz@diamondz.one">Email</a><a href="https://diamondzshadow.net" rel=noopener>Studio</a></div></div><!-- foot:end -->
   <div><h2>zChain is built by Shadow Diamondz, the studio behind our games and films.</h2><a class="more" href="https://diamondzshadow.net">Visit the studio</a></div>
   <small>Prices move both ways. Nothing here is financial advice. © 2026 zChain.</small>
  </div>
