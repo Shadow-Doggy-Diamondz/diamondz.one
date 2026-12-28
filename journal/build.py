@@ -88,7 +88,7 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 @media(max-width:760px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}.entry .rt{text-align:left;padding-top:0}.press{grid-template-columns:minmax(0,1fr)}}"""
 
 def nav(cur):
-    return f'<nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/"{" aria-current=\"page\"" if cur else ""}>Journal</a><a href="/#receipts">Receipts</a><a href="#docs">Docs</a></div></nav>'
+    return f'<nav><a class="brand" href="/">zChain</a><div class="links"><a href="/#products">Products</a><a href="/build/">Build</a><a href="/journal/"{" aria-current=\"page\"" if cur else ""}>Journal</a><a href="/#receipts">Receipts</a></div></nav>'
 
 # One footer menu for the whole site. main() writes it into every page in FOOT_PAGES, between the foot markers.
 GB = "https://diamondzshadowmovies.gitbook.io"
